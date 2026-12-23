@@ -1,0 +1,47 @@
+/* Supplied logo palette. Plain system fonts: the Tengoku Mix lettering copies the game's letter shapes. */
+:root{--ink:#233319;--paper:#fbfff2;--blue:#5b8b18;--cyan:#edf7bf;--orange:#bf2325;--line:#acc779;--muted:#435a2d}
+.masthead,.cluebook-tools .tool-masthead{background:#eff8c9;color:#273b15;border-color:#3b5415;border-top-color:#bf2325}
+.brand,.cluebook-tools .tool-brand{display:block;width:330px;max-width:100%;white-space:normal;transform:none;padding:0;border:0;text-decoration:none}
+.brand img,.cluebook-tools .tool-brand img{display:block;width:100%;height:auto;max-width:100%}
+.brand span,.cluebook-tools .tool-brand span{display:block;color:#365016;margin:3px 0 0;padding:0;font:700 11px 'MS PGothic',Tahoma,Arial,sans-serif;letter-spacing:2px}
+.masthead nav,.cluebook-tools .tool-masthead nav{border-top-color:#7f9c3c;margin-top:9px}
+.masthead nav a,.cluebook-tools .tool-masthead nav a{background:#d9eb86;color:#294013;border-left-color:#bf2325;border-bottom-color:#6b8b24}
+.masthead nav a:hover,.cluebook-tools .tool-masthead nav a:hover{background:#f5ffca;color:#263b12}
+.masthead nav a[aria-current],.cluebook-tools .tool-masthead nav a[aria-current]{background:#bf2325;color:#fff;border-left-color:#eff8c9;border-bottom-color:#4b1618}
+h1,.plan-hero h1,.cluebook-tools h1{font-family:'MS Gothic',sans-serif;font-weight:400;font-size:38px;line-height:1.3;text-transform:none!important;letter-spacing:-.075em;word-spacing:.12em;color:#c1dc25;-webkit-text-stroke:1px #314716;paint-order:stroke fill}
+h1 em,.cluebook-tools h1 em{color:#c52b29;-webkit-text-stroke-color:#5b1515;letter-spacing:inherit}
+h2,.cluebook-tools h2,.panel h2,.plan-content h2,.section-title,.scope h2{font-family:'MS Gothic',sans-serif;font-weight:400;text-transform:none!important;letter-spacing:-.055em;word-spacing:.08em;line-height:1.4}
+.panel h2,.section-title,.scope h2,.plan-content h2,.cluebook-tools .card>h2,.cluebook-moves .listhead>h2{color:#e7f5b4;-webkit-text-stroke:.35px #233319;paint-order:stroke fill}
+.format-strip strong,.cluebook-tools .tool-issue strong{font-family:'MS Gothic',sans-serif;font-weight:400;text-transform:none;letter-spacing:-.055em;line-height:1.35;color:#324b16}
+.cluebook-moves .modebar button{font-family:'MS Gothic',sans-serif;font-weight:400;text-transform:none;letter-spacing:-.055em;word-spacing:.08em}
+.kicker,.cluebook-tools .kicker{border-left-color:#bf2325}
+.tool-title-row,.cluebook-tools .tool-title-row,.intro,.plan-hero{border-bottom-color:#bf2325}
+.format-strip{background:#ecf6bc}.cluebook-tools .tool-issue{background:#ecf6bc}
+.cluebook-tools button.active:hover{background:#e8f4ac;color:#263b12}
+@media(max-width:500px){.brand,.cluebook-tools .tool-brand{width:260px}.brand span,.cluebook-tools .tool-brand span{font-size:10px}h1,.plan-hero h1,.cluebook-tools h1{font-size:32px}.masthead nav a,.cluebook-tools .tool-masthead nav a{padding:6px 7px 5px}}
+h1,.plan-hero h1,.cluebook-tools h1{font-family:'Arial Black',Arial,sans-serif;font-weight:900;letter-spacing:-.02em;word-spacing:0;-webkit-text-stroke:0;color:#2c5816}
+h1 em,.cluebook-tools h1 em{-webkit-text-stroke:0;font-style:normal;color:#bf2325}
+/* Actual 10-pixel game glyphs, with native border/fill masks in a COLR font. */
+h2,.cluebook-tools h2,.panel h2,.plan-content h2,.section-title,.scope h2,.format-strip strong,.cluebook-tools .tool-issue strong,.cluebook-moves .modebar button{
+ font-family:'MS PGothic',Tahoma,sans-serif!important;font-weight:400;font-size:16px;line-height:1.55;letter-spacing:-.04em;word-spacing:-.08em;text-transform:uppercase!important;-webkit-text-stroke:0;paint-order:normal
+}
+.cluebook-tools .card>h2,.cluebook-moves .listhead>h2,.cluebook-moves #characterName,.panel h2,.plan-content h2{-webkit-text-stroke:0;font-size:16px}
+.cluebook-moves .modebar button{font-size:14px;letter-spacing:-.04em}
+.format-strip strong,.cluebook-tools .tool-issue strong{font-size:13px}
+@media(max-width:500px){h2,.cluebook-tools h2,.panel h2,.plan-content h2,.section-title,.scope h2{font-size:14px!important}.format-strip strong{font-size:12px}}
+.native-profile-heading .profile-a11y{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.native-profile-heading .profile-ink{display:inline;font-style:normal;font-size:inherit;line-height:inherit}
+.native-profile-heading .profile-word{display:inline-block;max-width:100%;height:auto;margin:0 .4em .05em 0;vertical-align:middle;overflow:visible;shape-rendering:crispEdges}
+.native-profile-heading .profile-word:last-child{margin-right:0}
+.native-profile-heading .profile-border{fill:#314914}
+.native-profile-heading .profile-fill{fill:#f2ffd0}
+.native-profile-heading{text-transform:none!important;letter-spacing:0!important;-webkit-text-stroke:0!important}
+.plain-headings :is(h2,h3,.tool-issue strong,.format-strip strong,.modebar button){letter-spacing:0!important;word-spacing:.3em!important}
+.plan-content h3.native-profile-heading{font:14px/1.6 'MS PGothic',Tahoma,sans-serif}
+
+/* Hand-off to the BUST2.BIN builder (build-queue.js): banner under each tool's title and the send button. */
+.build-banner{margin:0 0 12px;padding:7px 9px;border:2px solid #192613;border-left:9px solid #bf2325;background:#fff6cf;font:bold 12px/1.5 'MS PGothic',Tahoma,sans-serif;color:#192613}
+.build-banner a{margin-left:6px;color:#bf2325}
+.send-build{margin-left:6px}
+.send-note{display:block;font:11px/1.5 'Courier New',monospace;margin-top:4px}.send-note[data-kind=error]{color:#a01010}.send-note[data-kind=ok]{color:#2f6116}
+

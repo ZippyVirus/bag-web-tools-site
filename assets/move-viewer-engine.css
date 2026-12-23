@@ -1,0 +1,28 @@
+/* Play tab controls, and the native command row immediately below the dancer. */
+.practice-panel { font-size: 13px; }
+.practice-intro { margin: 0 0 8px; font-weight: bold; }
+.practice-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.practice-fields input, .practice-fields select { width: 100%; box-sizing: border-box; margin: 3px 0 0; }
+.viewer-grid .practice-fields [hidden], .practice-strip[hidden] { display: none; }
+.practice-audio { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 9px 0; }
+.practice-audio input[type="range"] { width: 85px; padding: 0; vertical-align: middle; }
+.practice-score { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 8px 0; border: 1px solid #5e7835; background: #fafff1; }
+.practice-score div { padding: 4px; text-align: center; }
+.practice-score div + div { border-left: 1px dotted #5e7835; }
+.practice-score dt { color: #2f6116; font-size: 13px; }
+.practice-score dd { margin: 1px 0 0; font: bold 13px 'Courier New', monospace; }
+.practice-result { padding: 5px; margin: 0 0 8px; border-left: 3px solid #bf2325; background: #f0ffd9; }
+.practice-note, .practice-keys { margin: 5px 0; }
+.practice-keys { line-height: 1.7; }
+.practice-keys kbd { border: 1px solid #5e7835; background: #fafff1; padding: 0 3px; }
+.practice-strip { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 6px; background: #142016; color: #fff; border: 3px solid #192613; overflow: hidden; container-type: inline-size; }
+.practice-strip:focus { outline: 2px solid #bf2325; outline-offset: 2px; }
+.practice-strip canvas {
+  display: block;
+  justify-self: center;
+  /* Scale the square PS1 pixels in whole steps, using the panel's content width. */
+  width: max(var(--hud-width), round(down, 100cqw, var(--hud-width)));
+  height: auto;
+  image-rendering: pixelated;
+}
+.practice-strip-caption { display: flex; gap: 4px 12px; justify-content: space-between; flex-wrap: wrap; padding: 3px 8px; font: 13px 'Courier New', monospace; }

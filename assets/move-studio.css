@@ -1,0 +1,24 @@
+/* Moves workbench: the Commands tab of the 3D viewer (assets/move-studio.js). Builds on move-viewer.css. */
+.cmd-modes,.cmd-groups{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0}
+.cmd-modes button,.cmd-groups button{flex:1;font:bold 12px 'MS PGothic',Tahoma,sans-serif;padding:5px;background:#e0e6d6;border:2px solid #fff;border-radius:0}
+.cmd-modes button.active,.cmd-groups button.active{background:#192613;color:#fff}
+.cmd-list{display:flex;flex-direction:column;gap:2px;max-height:min(42vh,420px);overflow:auto}
+.cmd-list button{display:grid;grid-template-columns:34px 1fr auto;gap:6px;align-items:center;background:#567d17;color:#fff;border:1px solid #fbfff5;border-radius:0;text-align:left;font:12px 'MS PGothic',Tahoma,sans-serif;padding:3px 6px}
+.cmd-list button:hover{background:#6e9d23}
+.cmd-list button[aria-pressed=true]{background:#bf2325;border-color:#192613}
+.cmd-list button.changed{border-left:6px solid #ffd23f}
+.cmd-list .id{font:bold 11px 'Courier New',monospace;color:#dcf2b9}.cmd-list button[aria-pressed=true] .id{color:#fff}
+.cmd-list em{font:normal 11px 'Courier New',monospace;color:#ffe27a}
+.cmd-sequence{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.cmd-token{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 3px;background:#fbfff5;border:1px solid #192613;border-radius:0;font:17px 'Segoe UI Symbol',system-ui,sans-serif;line-height:1;color:#192613}
+.cmd-token.circle{color:#bf2325}.cmd-token.cross{color:#1d5fb4}.cmd-token.triangle{color:#16794c}.cmd-token.square{color:#9b2f9b}
+.cmd-editor .cmd-sequence{padding:6px 0;min-height:56px}
+.cmd-editor .cmd-sequence>div{display:flex;flex-direction:column;align-items:center}
+.cmd-editor button.cmd-token{min-width:34px;height:36px;font-size:24px;cursor:pointer}
+.cmd-editor button.cmd-token.selected{outline:3px solid #bf2325;outline-offset:2px}
+.stepnumber{font:10px 'Courier New',monospace;color:#4d6429;margin-bottom:2px}
+.cmd-palette{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.cmd-palette button{height:40px;padding:2px;border-radius:0}
+.cmd-palette .cmd-token{border:0;background:none;font-size:24px}
+.cmd-editor .cmd-original{opacity:.85;min-height:0}
+.cmd-editor details{padding-top:6px;font-size:12px}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moves &amp; 3D · BAG Web Tools</title><link rel="icon" href="assets/bag2-logo.webp"><link rel="stylesheet" href="assets/studio.css"><link rel="stylesheet" href="assets/logo-theme.css"><link rel="stylesheet" href="assets/move-viewer.css"><link rel="stylesheet" href="assets/move-viewer-combos.css"><link rel="stylesheet" href="assets/move-studio.css"><link rel="stylesheet" href="assets/move-viewer-engine.css"><link rel="stylesheet" href="assets/move-viewer-extras.css"></head>
+<body><header class="masthead"><a href="index.html" class="brand"><img src="assets/bag2-logo.webp" alt="Bust a Groove 2"> <span>BAG WEB TOOLS</span></a><nav aria-label="Development tools"><a href="BAG2_Lettering_Studio.html">Lettering</a><a href="BAG2_Move_Viewer.html" aria-current="page">Moves &amp; 3D</a><a href="BAG2_Mod_Builder.html">BUST2.BIN builder</a><a href="BAG_Asset_Studio.html">Assets</a></nav></header>
+<main><div class="issue-line"><span>DEVELOPMENT FIELD GUIDE</span><span>MOVES &amp; 3D WORKBENCH / VOL. 02</span></div>
+<section class="intro"><div><p class="kicker">BUST A MOVE / DANCER PLAYBACK</p><h1>Move <em>workbench</em></h1><p class="lede">PICK A DANCER → WATCH OR CHANGE ITS MOVES, EDIT ITS COMMANDS → BUILD BUST2.BIN</p></div><div class="format-strip"><div><strong>BAG1</strong><span>Bust a Groove, 14 dancers, USA and Japan</span></div><div><strong>BAG2</strong><span>The CE game archive, editable</span></div><div><strong>DS2001</strong><span>Dance Summit 2001, 32 dancers</span></div><small>Ported from israelocker's BAG2JP Move Viewer, including his BAG1 and Dance Summit conversions. Rendering runs in your browser with WebGL.</small></div></section>
+
+<section class="viewer-grid" aria-label="Move viewer">
+<div class="panel data-panel"><h2><span>01</span> Game data</h2>
+<div id="dataSummary" class="source-summary">Loading the hosted CE game data…</div>
+<progress id="dataProgress" hidden></progress>
+<div class="actions"><button id="loadHosted" type="button">Reload hosted data</button><label class="file-button">Open BUST2.BIN and SLUS_011.59 from my disc<input id="ownFile" type="file" accept=".bin,.59" multiple></label></div>
+<div class="actions"><button id="download" class="primary" type="button" disabled>Download BUST2.BIN</button></div>
+<p id="editSummary" class="small">No move changes yet.</p>
+<div class="actions"><button id="saveEdits" type="button" disabled>Save changes (.json)</button><label class="file-button">Load changes<input id="loadEdits" type="file" accept=".json,application/json"></label></div>
+<p class="small">Move changes are saved in this browser and the BUST2.BIN builder picks them up automatically, together with every other tool's changes. The download here is a quick BUST2.BIN with only your move changes. Nothing you open here is uploaded.</p>
+<p id="status" role="status" aria-live="polite">Starting…</p></div>
+
+<div class="panel dancer-panel"><h2><span>02</span> Dancer</h2>
+<div class="game-tabs" role="tablist" aria-label="Game"><button type="button" role="tab" data-game="bag1" aria-selected="false">Bust a Groove</button><button type="button" role="tab" data-game="bag2" aria-selected="true">Bust a Groove 2</button><button type="button" role="tab" data-game="ds2001" aria-selected="false">Dance Summit 2001</button></div>
+<p id="gameNote" class="small game-note"></p>
+<label for="search">Find a dancer</label><input id="search" type="search" placeholder="Search dancers…">
+<select id="characterSelect" class="mobile-select" aria-label="Dancer"></select>
+<div id="characters" class="pick-list" aria-label="Dancers"></div>
+<div class="two"><div id="costumeWrap"><label for="costume" id="costumeLabel">Costume</label><select id="costume"></select></div><div id="sideWrap"><label for="side">Player copy</label><select id="side"><option value="0">Player 1</option><option value="1">Player 2</option></select></div></div>
+<div id="dancerDetails" class="details"></div>
+<div class="actions"><button id="exportModel" type="button">Save dancer (.bust2)</button></div></div>
+
+<div class="panel stage-panel"><h2><span>03</span> 3D preview</h2>
+<div class="view-wrap"><canvas id="view" aria-label="3D preview of the selected dancer and move"></canvas>
+<p id="mapNotice" class="map-notice" hidden>This dancer's bone map comes from Community Edition code that the viewer cannot replay yet, so it shows the rest pose.</p></div>
+<script defer src="assets/bag2-effects.js"></script>
+<p class="clip-title"><strong id="clipTitle">No clip selected</strong> <span id="clipMeta"></span> <span id="clipEffect" hidden></span></p>
+<div class="transport"><button id="play" type="button" class="primary" disabled>Play</button><input id="frame" type="range" min="0" max="0" value="0" step="1" aria-label="Frame" disabled><span id="frameReadout" class="readout">No clip selected</span></div>
+<div class="transport-options">
+<label title="Tempo of the dance. Each clip is stretched to its bars at this tempo, as the game does with a song's beat.">BPM <input id="bpm" type="number" min="40" max="240" step="1" value="113" style="width:5em"></label>
+<label class="check"><input id="loop" type="checkbox" checked> Loop</label>
+<label class="check" title="Perspective 3D camera. Untick for the flat (orthographic) view of the original desktop viewer."><input id="perspective" type="checkbox" checked> 3D perspective</label>
+<label class="check" title="Off: the pose changes 30 times per second. On: 60 times per second, with in-between poses blended. The clip takes the same time either way."><input id="fps60" type="checkbox"> 60 fps (off = 30 fps)</label>
+</div>
+<div class="actions camera"><button id="viewFront" type="button">Front</button><button id="viewBack" type="button">Back</button><button id="viewLeft" type="button">Left</button><button id="viewRight" type="button">Right</button><button id="resetCamera" type="button">Reset view</button><button id="copyLink" type="button">Copy link</button><span id="cameraReadout" class="readout"></span></div>
+<div id="extrasControls" class="extras-controls"></div>
+<div class="sliders"><label>Turn <input id="yawSlider" type="range" min="0" max="359" step="1" value="180"></label><label>Tilt <input id="pitchSlider" type="range" min="-75" max="75" step="1" value="0"></label><label>Zoom <input id="zoomSlider" type="range" min="0.35" max="3.5" step="0.05" value="1"></label></div>
+<p class="small">Mouse: left drag moves the dancer, right drag (or Shift + drag) turns and tilts, wheel zooms, double-click resets. Touch: one finger turns, two fingers pinch and move. Keys: Space plays or pauses, comma and period step one frame.</p></div>
+
+<div class="panel moves-panel"><h2><span>04</span> Moves</h2>
+<div class="panel-tabs" role="tablist" aria-label="Moves views"><button type="button" role="tab" data-tab="tabMoves" aria-selected="true">Moves</button><button type="button" role="tab" data-tab="tabCombos" aria-selected="false">Combos</button><button type="button" role="tab" data-tab="tabSim" aria-selected="false">Simulator</button><button type="button" role="tab" data-tab="tabCommands" aria-selected="false">Commands</button></div>
+<div id="tabCombos" class="tab-pane" role="tabpanel" hidden><p class="small">Loading the combo grid…</p></div>
+<div id="tabSim" class="tab-pane" role="tabpanel" hidden><p class="small">Loading the simulator…</p></div>
+<div id="tabCommands" class="tab-pane commands" role="tabpanel" hidden>
+<p id="cmdNote" class="small">Loading the commands…</p>
+<div id="cmdBody" hidden>
+<div id="cmdModes" class="cmd-modes" role="group" aria-label="Command mode"></div>
+<p id="cmdModeHelp" class="small"></p>
+<div id="cmdGroups" class="cmd-groups" role="group" aria-label="Move group"></div>
+<p id="cmdInfo" class="small"></p>
+<div id="cmdList" class="cmd-list" aria-label="Commands"></div>
+<div class="edit-box cmd-editor">
+<h3 id="cmdTitle">Command</h3>
+<p id="cmdHelp" class="small"></p>
+<div class="actions"><button id="cmdPlay" type="button">Play its dance</button><span id="cmdClip" class="small"></span></div>
+<div id="cmdSequence" class="cmd-sequence" aria-label="Editable input sequence"></div>
+<p id="cmdPaletteHelp" class="small"></p>
+<div id="cmdPalette" class="cmd-palette" aria-label="Input buttons"></div>
+<div class="actions"><button id="cmdAdd" type="button">+ Add step</button><button id="cmdInsert" type="button">Insert before</button><button id="cmdRemove" type="button">Remove step</button><button id="cmdLeft" type="button">Move left</button><button id="cmdRight" type="button">Move right</button></div>
+<p id="cmdValidation" class="edit-check" role="status"></p>
+<h3>Original inputs</h3>
+<div id="cmdOriginal" class="cmd-sequence cmd-original"></div>
+<div class="actions"><button id="cmdResetMove" type="button">Reset this move</button><button id="cmdUndo" type="button">Undo</button><button id="cmdRedo" type="button">Redo</button></div>
+<h3>Put your changes in BUST2.BIN</h3>
+<p class="small">Send your changes to the BUST2.BIN builder: it checks every player and costume copy against the game data and writes the new inputs into BUST2.BIN with the other tools' changes. Export the JSON to keep a copy or load it here later.</p>
+<div class="actions"><button id="cmdSend" type="button" class="primary">Send changes to the BUST2.BIN builder</button></div>
+<div class="actions"><button id="cmdExportChanges" type="button">Export changes</button><button id="cmdExportAll" type="button">Export all moves</button><label class="file-button">Load exported changes<input id="cmdImport" type="file" accept="application/json,.json"></label><button id="cmdResetAll" type="button">Reset all changes</button></div>
+<p id="cmdSave" class="small" role="status"></p>
+<p id="cmdNotice" class="edit-check" role="status" aria-live="polite"></p>
+<details><summary>Source and import details</summary><p id="cmdSource" class="small"></p></details>
+<p class="small">This edits dance input sequences, not animations, timing, scores or move progression. Read inputs from left to right. Changes stay in this browser when storage is available; export JSON to keep a portable copy.</p>
+</div></div></div>
+<div id="tabMoves" class="tab-pane" role="tabpanel">
+<div class="two"><div><label for="role">Show</label><select id="role"><option value="">All clips</option></select></div><div><label for="moveSearch">Find</label><input id="moveSearch" type="search" placeholder="WAIT, FEVER, 42…"></div></div>
+<div class="view-toggle" role="radiogroup" aria-label="List order"><label class="check"><input type="radio" name="moveView" value="role" checked> By role</label><label class="check"><input type="radio" name="moveView" value="slot"> By slot</label><span class="readout cols">Request · Slot · Frames</span></div>
+<div id="moves" class="move-list" aria-label="Clips"></div>
+<div class="actions"><button id="exportClip" type="button" disabled>Save this clip (.bust2)</button></div>
+<p class="small">Clip names come from the game's own motion tables, kept only where the clip's length matches this archive.</p>
+<div class="edit-box" id="editBox">
+<h3>Change this slot</h3>
+<p id="editTarget" class="edit-target">Pick a clip above to choose the slot.</p>
+<label for="sourceBank">Take a clip from</label><select id="sourceBank"></select>
+<label for="sourceClip">Clip</label><select id="sourceClip"></select>
+<div class="actions"><button id="previewSource" type="button">Preview it here</button><button id="assignCopy" type="button" class="primary">Put it in this slot</button><button id="assignSwap" type="button" title="Trade places with the selected clip of this dancer">Swap the two</button></div>
+<p id="editCheck" class="edit-check" role="status" aria-live="polite"></p>
+<h3>Changes for this costume</h3>
+<ol id="editList" class="edit-list"></ol>
+<p id="editMargin" class="small"></p>
+<div class="actions"><button id="undoEdit" type="button">Undo last</button><button id="clearEdits" type="button">Clear this costume</button></div>
+<p class="small">Banks keep their exact size, so a clip only fits where the bank has room. Copies from another dancer need the same skeleton and bone map; hits, sounds and root movement come with the clip and are unverified in game.</p>
+<div id="trimSlot"></div>
+</div></div></div>
+</section>
+
+<section class="bottom-grid"><div><h2 class="section-title">What this shows</h2><div class="features"><div><b>MODEL</b><span>The dancer's native model, textures and colours, decoded from BUST2.BIN without conversion.</span></div><div><b>MOTION</b><span>The clip's compressed rotation and root tracks, applied through the bone map the character's own code sets up.</span></div><div><b>LIMITS</b><span>Lighting is an approximation tuned against gameplay footage. Hand and prop swaps, clip blending and the stage are not shown yet.</span></div></div></div><aside class="scope"><h2>Credits and notes</h2><p>The model, motion and pose decoders and the renderer are a web port of israelocker's BAG2JP Move Viewer, checked against its Python output on the CE archive.</p><p>The hosted data is the current CE candidate build. Saved .bust2 files open in the Asset Studio.</p><a href="BUST_FORMAT_SPEC.md">Read the .bust2 format specification ↗</a></aside></section>
+</main><footer>BAG2 CE DEVELOPMENT TOOLS <span>Native assets · explicit provenance · browser-local files</span></footer>
+<script src="assets/bust-package.js"></script><script src="assets/local-bust2.js"></script><script src="assets/local-catalog.js"></script><script src="assets/local-source.js"></script><script src="assets/build-queue.js"></script><script src="assets/bag2-model.js"></script><script src="assets/bag2-motion.js"></script><script src="assets/bag2-pose.js"></script><script src="assets/bag2-viewport.js"></script><script src="assets/bag2-motion-edit.js"></script><script src="assets/move-viewer.js"></script><script src="assets/move-viewer-extras.js"></script><script src="assets/move-viewer-combos.js"></script><script src="assets/move-studio-core.js"></script><script src="assets/move-studio.js"></script><script src="assets/profile-headings.js"></script><script type="module" src="assets/move-viewer-engine.js"></script></body></html>

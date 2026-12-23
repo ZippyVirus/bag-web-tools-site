@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BUST2.BIN Builder · BAG Web Tools</title><link rel="stylesheet" href="assets/studio.css"><link rel="stylesheet" href="assets/logo-theme.css"><link rel="stylesheet" href="assets/move-viewer.css"><link rel="stylesheet" href="assets/mod-builder.css"></head>
+<body><header class="masthead"><a href="index.html" class="brand"><img src="assets/bag2-logo.webp" alt="Bust a Groove 2"> <span>BAG WEB TOOLS</span></a><nav aria-label="Development tools"><a href="BAG2_Lettering_Studio.html">Lettering</a><a href="BAG2_Move_Viewer.html">Moves &amp; 3D</a><a href="BAG2_Mod_Builder.html" aria-current="page">BUST2.BIN builder</a><a href="BAG_Asset_Studio.html">Assets</a></nav></header>
+<main><div class="issue-line"><span>DEVELOPMENT FIELD GUIDE</span><span>BUST2.BIN BUILDER / VOL. 01</span></div>
+<section class="intro"><div><p class="kicker">BUST A MOVE / FINAL ASSEMBLY</p><h1>BUST2.BIN <em>builder</em></h1><p class="lede">EVERY TOOL'S CHANGES → ONE BUST2.BIN</p></div><div class="format-strip"><div><strong>TOOLS</strong><span>Lettering, Moves &amp; 3D and asset packages arrive here</span></div><div><strong>EXTRACT</strong><span>Download any file from BUST2.BIN, edit it, import it back</span></div><div><strong>.BUST2</strong><span>Save all your changes, songs included, as one mod file</span></div><small>Replacing existing content works now. Adding new dancers, stages and songs comes through the mod file and the CE build.</small></div></section>
+
+<section class="queue-panel panel" aria-label="Sent from other tools"><h2><span>00</span> Sent from other tools</h2><p class="small">Textures from the Lettering Studio, command edits from the Moves &amp; 3D workbench (Commands tab) and packages from the Asset Studio wait here. Move changes from the 3D viewer are included automatically (see My changes).</p><div id="queueList" class="queue-list"><p class="small">Nothing sent yet.</p></div></section>
+<section class="mod-grid" aria-label="BUST2.BIN builder">
+<div class="panel"><h2><span>01</span> Game data</h2>
+<div id="dataSummary" class="source-summary">Loading the hosted CE game data…</div>
+<progress id="dataProgress" hidden></progress>
+<div class="actions"><button id="loadHosted" type="button">Reload hosted data</button><label class="file-button">Open BUST2.BIN and SLUS_011.59 from my disc<input id="ownFile" type="file" accept=".bin,.59" multiple></label></div>
+<p id="status" role="status" aria-live="polite">Starting…</p></div>
+
+<div class="panel"><h2><span>02</span> What to replace</h2>
+<div class="panel-tabs" role="tablist" aria-label="Target kind"><button type="button" role="tab" data-kind="dancers" aria-selected="true">Dancers</button><button type="button" role="tab" data-kind="stages" aria-selected="false">Stages</button><button type="button" role="tab" data-kind="songs" aria-selected="false">Songs</button><button type="button" role="tab" data-kind="archive" aria-selected="false">Any row</button></div>
+<div id="pickDancers" class="pick-pane">
+<div class="two"><div><label for="dancer">Dancer</label><select id="dancer"></select></div><div><label for="dancerCostume">Costume</label><select id="dancerCostume"></select></div></div>
+<div id="dancerParts" class="part-list"></div></div>
+<div id="pickStages" class="pick-pane" hidden><label for="stage">Stage</label><select id="stage"></select><div id="stageParts" class="part-list"></div></div>
+<div id="pickSongs" class="pick-pane" hidden><label for="song">Song</label><select id="song"></select><p class="small">Songs are XA audio files on the disc, outside BUST2.BIN. A replacement is saved in the mod file; the CE build places it on the disc when it imports the mod.</p><div class="part-list"><button type="button" class="part" id="songTarget">Replace this song</button></div></div>
+<div id="pickArchive" class="pick-pane" hidden><div class="two"><div><label for="rowFilter">Find a row</label><input id="rowFilter" type="search" placeholder="Row number or type (DFS_, TIM…)"></div><div><label for="rowPage">Rows</label><select id="rowPage"></select></div></div><div id="rowList" class="part-list rows"></div><div id="memberList" class="part-list"></div></div>
+</div>
+
+<div class="panel"><h2><span>03</span> Import</h2>
+<div id="targetBox" class="target-box">Pick something to replace.</div>
+<div id="currentPreview" class="preview-row"></div>
+<div class="actions"><button id="extractRaw" type="button" hidden>Download this file</button><button id="extractPng" type="button" hidden>Download as PNG</button></div>
+<label class="drop" for="importFile"><strong>SELECT YOUR FILE</strong><span id="importHint">A .bust2 package, a native file, a PNG for textures, or XA/WAV audio for songs</span><input id="importFile" type="file"></label>
+<div id="timOptions" class="tim-options" hidden><label class="check"><input type="radio" name="timMode" value="keep-palette" checked> Keep the game's palette (safe)</label><label class="check"><input type="radio" name="timMode" value="new-palette"> New palette for this texture's colour row</label><label>Colour row <select id="clutRow"></select></label></div>
+<div id="importCheck" class="import-check" role="status" aria-live="polite"></div>
+<div id="importPreview" class="preview-row"></div>
+<div class="actions"><button id="addChange" type="button" class="primary" disabled>Add to my changes</button></div></div>
+
+<div class="panel changes-panel"><h2><span>04</span> My changes</h2>
+<ol id="changeList" class="change-list"></ol>
+<div id="planSummary" class="source-summary">No changes yet.</div>
+<label class="check"><input type="checkbox" id="includeMoves" checked> Include move changes made in the 3D viewer for this archive</label>
+<label for="modName">Mod name</label><input id="modName" maxlength="120" value="My BAG2 CE mod">
+<div class="actions"><button id="downloadBin" type="button" class="primary" disabled>Download BUST2.BIN</button><button id="downloadBundle" type="button" disabled>Save mod file (.bust2)</button><label class="file-button">Load a mod file<input id="loadBundle" type="file" accept=".bust2"></label><button id="clearChanges" type="button" disabled>Clear all</button></div>
+<p class="small">Replacements that fit a row's existing space are written in place; larger ones are appended to the end of the archive and the row is pointed at them, so nothing else moves. Growth uses the disc's free space (the CE build checks the 71-minute limit). Model rows load into a fixed memory region, and textures upload to fixed places in video memory: the builder warns when a change could break either.</p></div>
+</section>
+
+<section class="bottom-grid"><div><h2 class="section-title">How every tool reaches BUST2.BIN</h2><div class="features"><div><b>BUST2.BIN</b><span>Models, textures, motion banks, stages and any archive member: applied here and downloaded as one file for the CE build workflow.</span></div><div><b>MOD FILE</b><span>One .bust2 file (bust-mod/v1) with every replacement, song audio and the Moves &amp; 3D workbench's move changes, each with its target and checksum. Load it back here later, open it in the Asset Studio, or give it to the CE build to apply to a newer candidate.</span></div><div><b>LATER</b><span>New dancers, stages and songs need executable tables, so they come through the mod file once the CE build imports it.</span></div></div></div><aside class="scope"><h2>Checks</h2><p>Every file is validated against what it replaces: texture size, colour depth and video-memory position; model structure and skeleton; stage package layout; .bust2 checksums.</p><a href="BUST_FORMAT_SPEC.md">Read the .bust2 format specification ↗</a></aside></section>
+</main><footer>BAG2 CE DEVELOPMENT TOOLS <span>Native assets · explicit provenance · browser-local files</span></footer>
+<script src="assets/bust-package.js"></script><script src="assets/local-catalog.js"></script><script src="assets/local-source.js"></script><script src="assets/build-queue.js"></script><script src="assets/bag2-model.js"></script><script src="assets/bag2-motion.js"></script><script src="assets/bag2-motion-edit.js"></script><script src="assets/bag2-archive-edit.js"></script><script src="assets/mod-builder.js"></script><script src="assets/profile-headings.js"></script></body></html>

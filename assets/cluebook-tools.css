@@ -1,0 +1,390 @@
+@import url('period-type.css');
+
+/* Ultimate Cluebook-inspired tool chrome. Never changes canvas/export colours. */
+:root {
+  color-scheme: light;
+  --ink: #192613;
+  --paper: #fbfff5;
+  --blue: #86cb17;
+  --cyan: #edf7de;
+  --orange: #bf2325;
+  --line: #c3d2ac;
+  --muted: #5e6b48;
+  --lime: #609708;
+  font: 13px 'MS PGothic', Tahoma, Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+body.cluebook-tools { max-width: none; margin: 0; padding: 0; background-color: var(--paper); background-image: repeating-linear-gradient(90deg, transparent 0 7px, #19261308 7px 8px), repeating-linear-gradient(0deg, transparent 0 7px, #19261308 7px 8px); }
+.cluebook-tools * { box-sizing: border-box; }
+.cluebook-tools .tool-masthead {
+  display: flex; align-items: center; justify-content: space-between; gap: 25px;
+  margin: 0; padding: 12px max(20px, calc((100% - 1380px) / 2));
+  border: 0; border-top: 5px solid var(--orange); border-bottom: 3px double #c7ec8c; background: var(--ink); color: #fff;
+}
+.cluebook-tools .tool-brand {
+  flex-shrink: 0; font: 900 27px/1 'Arial Black', 'MS Gothic', sans-serif;
+  text-decoration: none; white-space: nowrap; color: #fff;
+}
+.cluebook-tools .tool-brand span {
+  display: block; margin-top: 6px; color: #bfee73;
+  font: 600 10px 'MS PGothic', Tahoma, Arial, sans-serif; letter-spacing: 2px;
+}
+.cluebook-tools .tool-masthead nav { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
+.cluebook-tools .tool-masthead nav a {
+  padding: 7px 11px; border: 1px solid #adc881; border-radius: 0; background: #294a18; color: #fff;
+  font-size: 12px; font-weight: 700; text-decoration: underline;
+}
+.cluebook-tools .tool-masthead nav a:hover { color: #c4ed83; }
+.cluebook-tools .tool-masthead nav a[aria-current] {
+  color: var(--ink); border-color: var(--orange); background: var(--orange);
+}
+.cluebook-tools .tool-intro { max-width: 1450px; margin: auto; padding: 0 20px 14px; }
+.cluebook-tools .issue-line {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+  border-bottom: 3px solid var(--ink); padding: 10px 0 7px;
+  font-size: 10px; letter-spacing: .7px; font-weight: 700;
+}
+.cluebook-tools .tool-title-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding-top: 12px;
+}
+.cluebook-tools .kicker { display: inline-block; padding: 3px 7px; font-size: 10px; font-weight: 800; letter-spacing: 1px; margin: 0 0 7px; background: var(--orange); color: var(--ink); }
+.cluebook-tools h1 {
+  font: 900 clamp(28px, 3vw, 39px)/1 'Arial Black', 'MS Gothic', sans-serif;
+  text-transform: uppercase; letter-spacing: -1px; margin: 0;
+}
+.cluebook-tools h1 em { font-style: normal; color: var(--blue); }
+.cluebook-tools .tool-intro .lede { max-width: 650px; font-size: 12px; line-height: 1.5; margin: 8px 0 0; }
+.cluebook-tools .tool-issue {
+  max-width: 260px; flex-shrink: 0; border-left: 5px solid var(--orange);
+  padding: 8px 12px; font-size: 11px; line-height: 1.5; color: var(--ink);
+  background: var(--cyan); box-shadow: none;
+}
+.cluebook-tools .tool-issue strong {
+  display: block; font: 800 21px 'Arial Black', 'MS Gothic', sans-serif;
+  text-transform: uppercase; color: var(--ink);
+}
+.cluebook-tools h2 {
+  font: 800 22px/1.1 'Arial Black', 'MS Gothic', sans-serif;
+  text-transform: uppercase; letter-spacing: .4px; color: var(--ink); margin: 0 0 12px;
+}
+.cluebook-tools label, .cluebook-tools .side label { color: var(--ink); font-size: 12px; font-weight: 700; }
+.cluebook-tools .muted, .cluebook-tools .small, .cluebook-tools #catalogInfo {
+  color: var(--muted); line-height: 1.65;
+}
+.cluebook-tools .eyebrow { color: #609708; font-size: 11px; font-weight: 700; letter-spacing: 1.3px; }
+.cluebook-tools .status, .cluebook-tools .count { color: #609708; }
+.cluebook-tools .warning { color: #bf2325; }
+.cluebook-tools .error { color: #bf2325; }
+.cluebook-tools a { color: #609708; text-underline-offset: 4px; }
+.cluebook-tools input, .cluebook-tools select, .cluebook-tools textarea {
+  min-width: 0; max-width: 100%; background: #fff; color: var(--ink);
+  border: 1px solid var(--ink); border-radius: 0; padding: 8px;
+  font-family: 'MS PGothic', Tahoma, Arial, sans-serif;
+}
+.cluebook-tools input[type=checkbox] { width: auto; accent-color: #609708; }
+.cluebook-tools textarea { font-size: 20px; }
+.cluebook-tools button, .cluebook-tools a.tab {
+  border: 1px solid var(--ink); border-radius: 0; background: #f9fcf4;
+  color: var(--ink); font: 700 12px 'MS PGothic', Tahoma, Arial, sans-serif;
+  padding: 7px 9px; touch-action: manipulation; box-shadow: none;
+}
+.cluebook-tools button:hover { border-color: var(--ink); background: #e1f0ca; }
+.cluebook-tools button:disabled { opacity: .42; }
+.cluebook-tools button.primary { background: var(--orange); border-color: var(--ink); color: var(--ink); box-shadow: none; }
+.cluebook-tools button.primary:hover { background: #dbffa2; }
+.cluebook-tools button.secondary { color: var(--ink); background: #eaffc8; }
+.cluebook-tools button.active {
+  border-color: var(--ink); background: var(--ink); color: #fff;
+  box-shadow: none;
+}
+.cluebook-tools button:focus-visible, .cluebook-tools a:focus-visible,
+.cluebook-tools input:focus-visible, .cluebook-tools select:focus-visible,
+.cluebook-tools textarea:focus-visible, .cluebook-tools summary:focus-visible {
+  outline: 3px solid #bf2325; outline-offset: 3px;
+}
+.cluebook-tools .card {
+  min-width: 0; background: var(--cyan); color: var(--ink);
+  border: 2px solid var(--ink); border-radius: 0; padding: 14px;
+  box-shadow: none;
+}
+.cluebook-tools details { border-top: 1px solid var(--line); padding-top: 15px; }
+.cluebook-tools summary { color: #365328; font-weight: 600; }
+.cluebook-tools summary:hover { color: #4e7b06; text-decoration: underline; }
+.cluebook-tools code, .cluebook-tools pre { font-family: 'Courier New', monospace; }
+.cluebook-lettering > main > .card > h2,
+.cluebook-moves .editor > h2,
+.cluebook-moves .listhead > h2 {
+  background: var(--ink); color: #fff; border-left: 6px solid var(--orange);
+  margin: -5px -5px 12px; padding: 6px 9px; font-size: 23px;
+  letter-spacing: 1px;
+}
+.cluebook-lettering > main > .card:first-child > h2::before { content: '01 / '; color: #c5f27d; }
+.cluebook-lettering > main > .card:nth-child(2) > h2::before { content: '02 / '; color: #c5f27d; }
+.cluebook-tools .divider { border-color: var(--line); }
+.cluebook-tools footer {
+  display: block; max-width: none; background: var(--ink); color: #d6e2c3;
+  margin: 34px 0 0; padding: 20px max(25px, calc((100% - 1240px) / 2));
+  font-size: 11px; line-height: 1.8;
+}
+/* Lettering: only the surroundings change; canvas, palettes and exports stay exact. */
+.cluebook-lettering > main {
+  display: grid; grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+  max-width: 1410px; margin: 0 auto; gap: 14px; padding: 16px;
+  background: var(--blue); border: 8px solid var(--ink); border-radius: 0;
+  background-image: radial-gradient(circle at 1px 1px, #ffffff40 1px, transparent 1.5px);
+  background-size: 8px 8px;
+}
+.cluebook-lettering .preview {
+  min-width: 0; border: 2px solid var(--ink); border-radius: 0;
+  background-color: #ecf0e5;
+  background-image: linear-gradient(45deg, #d5ddc9 25%, transparent 25%),
+    linear-gradient(-45deg, #d5ddc9 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d5ddc9 75%),
+    linear-gradient(-45deg, transparent 75%, #d5ddc9 75%);
+  padding: 20px;
+}
+.cluebook-lettering .glyphs { gap: 7px; }
+.cluebook-lettering .glyphs button {
+  min-width: 34px; padding: 7px 9px; border-color: var(--ink);
+  background: #f9fcf4; color: var(--ink);
+}
+.cluebook-lettering .glyphs button.rebuilt { color: #bf2325; border-color: #bf2325; background: #f1ffdb; }
+.cluebook-lettering .buttons button { flex-grow: 1; }
+.cluebook-lettering .row { min-width: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cluebook-lettering .row > div { min-width: 0; }
+/* Moves: blue printed workspace, cream labels and navy command boxes. */
+.cluebook-moves .layout {
+  display: grid; grid-template-columns: 200px minmax(280px, 1fr) minmax(300px, 370px);
+  max-width: 1450px; margin: 0 auto; padding: 14px; gap: 12px;
+  background: var(--blue); border: 8px solid var(--ink); border-radius: 0;
+  background-image: radial-gradient(circle at 1px 1px, #ffffff40 1px, transparent 1.5px);
+  background-size: 8px 8px;
+}
+.cluebook-moves .layout > * { min-width: 0; }
+.cluebook-moves .library { background: var(--cyan); border: 2px solid var(--ink); border-radius: 0; padding: 15px; }
+.cluebook-moves .side, .cluebook-moves .editor { top: 16px; }
+.cluebook-moves .side { padding: 12px; }
+.cluebook-moves .listhead { padding-bottom: 13px; }
+.cluebook-moves #characterName { font-size: 28px; margin-bottom: 9px; }
+.cluebook-moves .character { border: 0; border-bottom: 1px solid #cbdbb2; border-radius: 0; padding: 10px 7px; font-size: 12px; gap: 5px; }
+.cluebook-moves .character.active { border-radius: 0; }
+.cluebook-moves .character.active .count { color: #e4f6c7; }
+.cluebook-moves .modebar { gap: 6px; }
+.cluebook-moves .modebar button {
+  font: 800 20px/1 'Arial Black', 'MS Gothic', sans-serif;
+  letter-spacing: .4px; text-transform: uppercase; padding: 10px 8px;
+}
+.cluebook-moves .groups button { padding: 7px 8px; font-size: 11px; }
+.cluebook-moves .moves { padding: 4px 6px 4px 3px; gap: 7px; }
+.cluebook-moves .move {
+  min-width: 0; padding: 11px 8px; gap: 8px; background: #294e17; color: #fff;
+  border: 1px solid #f1fae2; border-radius: 0;
+}
+.cluebook-moves .move:hover { color: #fff; background: #4c6524; border-color: #fff; }
+.cluebook-moves .move.selected { background: #4c6622; border: 2px solid var(--orange); padding: 10px 7px; }
+.cluebook-moves .move.changed { box-shadow: none; }
+.cluebook-moves .move .id { min-width: 39px; color: #e1efcb; font-size: 11px; }
+.cluebook-moves .move small { color: #edffd1; font-size: 10px; }
+.cluebook-moves .sequence { min-width: 0; flex: 1; gap: 4px; }
+.cluebook-moves .token {
+  flex-shrink: 0; background: var(--ink); color: #fff;
+  border: 1px solid #d0dfb7; border-radius: 0; min-width: 29px; height: 31px;
+  font: 24px/1 'Segoe UI Symbol', system-ui, sans-serif;
+}
+.cluebook-moves .token.circle { color: #dfffab; }
+.cluebook-moves .token.cross { color: #e1fab9; }
+.cluebook-moves .token.triangle { color: #9fe3c0; }
+.cluebook-moves .token.square { color: #efbfea; }
+.cluebook-moves .sequence > .token:last-child,
+.cluebook-moves .original > .token:last-child,
+.cluebook-moves .edit-sequence > div:last-child > .token {
+  position: relative; border-color: var(--orange); box-shadow: none;
+}
+.cluebook-moves .sequence > .token:last-child::after {
+  content: '4'; position: absolute; right: -4px; top: -7px;
+  min-width: 13px; padding: 1px 2px; border-radius: 0;
+  background: var(--orange); color: var(--ink); font: 800 9px/1.2 'MS PGothic', Tahoma, Arial, sans-serif;
+}
+.cluebook-moves .edit-sequence .token { min-width: 42px; height: 48px; padding: 0 5px; font-size: 31px; }
+.cluebook-moves .edit-sequence .selected { outline-color: #609708; }
+.cluebook-moves .stepnumber { color: var(--muted); font-size: 11px; }
+.cluebook-moves .palette button { height: 50px; padding: 2px; }
+.cluebook-moves .palette button span { color: var(--ink); font-size: 28px; background: transparent; border: 0; }
+.cluebook-moves .palette button span.circle { color: #bf2325; }
+.cluebook-moves .palette button span.cross { color: #5b8617; }
+.cluebook-moves .palette button span.triangle { color: #176347; }
+.cluebook-moves .palette button span.square { color: #823c79; }
+.cluebook-moves .tools button { padding: 8px 9px; font-size: 11px; }
+.cluebook-moves .original { opacity: 1; }
+.cluebook-moves .empty { color: var(--muted); }
+@media (max-width: 1190px) {
+  .cluebook-tools .tool-intro { padding-inline: 24px; }
+  .cluebook-lettering > main { margin-inline: 24px; }
+  .cluebook-moves .layout { margin-inline: 24px; grid-template-columns: 170px minmax(220px, 1fr) minmax(280px, 330px); gap: 12px; padding: 14px; border-width: 8px; }
+  .cluebook-moves .card, .cluebook-moves .library { padding: 14px; }
+}
+@media (max-width: 980px) {
+  .cluebook-moves .layout { grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); }
+  .cluebook-moves .side { position: static; grid-column: 1 / -1; max-height: none; }
+  .cluebook-moves .characters { display: none; }
+  .cluebook-moves .mobile-select { display: block; }
+  .cluebook-moves .side input, .cluebook-moves .side label { display: none; }
+  .cluebook-moves .side select { margin: 0; }
+}
+@media (max-width: 800px) {
+  .cluebook-tools .tool-masthead { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .cluebook-tools .tool-masthead nav { gap: 16px; }
+  .cluebook-tools .tool-title-row { align-items: flex-start; }
+  .cluebook-tools .tool-issue { max-width: 200px; }
+  .cluebook-lettering > main { grid-template-columns: minmax(0, 1fr); padding: 14px; border-width: 7px; gap: 14px; }
+}
+@media (max-width: 700px) {
+  .cluebook-moves .layout { display: flex; flex-direction: column; margin-inline: 16px; border-width: 7px; padding: 10px; gap: 12px; }
+  .cluebook-moves .side { order: 0; }
+  .cluebook-moves .editor { position: static; order: 1; max-height: none; overflow: visible; }
+  .cluebook-moves .library { order: 2; }
+  .cluebook-moves .moves { max-height: 600px; }
+  .cluebook-moves .card, .cluebook-moves .library { padding: 15px; }
+}
+@media (max-width: 500px) {
+  .cluebook-tools .tool-masthead { padding: 18px 16px; }
+  .cluebook-tools .tool-masthead nav { gap: 10px 17px; }
+  .cluebook-tools .tool-masthead nav a { font-size: 12px; }
+  .cluebook-tools .tool-intro { padding: 0 16px 22px; }
+  .cluebook-tools .issue-line { font-size: 9px; letter-spacing: .6px; }
+  .cluebook-tools .tool-title-row { display: block; padding-top: 23px; }
+  .cluebook-tools .tool-issue { max-width: none; margin-top: 18px; }
+  .cluebook-tools .tool-issue strong { display: inline; font-size: 19px; margin-right: 7px; }
+  .cluebook-tools .tool-intro .lede { font-size: 13px; }
+  .cluebook-lettering > main { margin-inline: 16px; padding: 9px; border-width: 7px; }
+  .cluebook-tools .card { padding: 15px; }
+  .cluebook-lettering .preview { min-height: 230px; padding: 10px; }
+  .cluebook-lettering .buttons { gap: 7px; }
+  .cluebook-lettering .buttons button { padding: 11px 9px; font-size: 12px; }
+  .cluebook-tools footer { padding-inline: 18px; margin-top: 26px; }
+  .cluebook-moves .move .token { min-width: 27px; }
+  .cluebook-moves .move .id { min-width: 31px; }
+  .cluebook-moves .card, .cluebook-moves .library { padding: 13px; }
+  .cluebook-moves .exports button { overflow-wrap: anywhere; }
+}
+
+/* Match the portal's 2000s fan-site banner, link strip and native bevels. */
+body.cluebook-tools {
+  background-color: #cde4a9;
+  background-image: radial-gradient(#7ba438 .8px, transparent .8px);
+  background-size: 5px 5px;
+}
+.cluebook-tools .tool-masthead {
+  display: block; max-width: 1180px; margin: 10px auto 0; padding: 8px 12px;
+  background: #1e3910; border: 4px solid #a7d75a;
+}
+.cluebook-tools .tool-brand {
+  display: inline-block; font: 900 30px/1 'Arial Black', sans-serif;
+  letter-spacing: 1px;
+}
+.cluebook-tools .tool-brand span {
+  display: inline-block; margin: 0 0 0 10px;
+  font: bold 12px 'Courier New', monospace; letter-spacing: 1px; color: #bef368;
+}
+.cluebook-tools .tool-masthead nav {
+  gap: 0; margin-top: 8px; padding: 4px 0 0; border-block: 1px solid #a4c077;
+}
+.cluebook-tools .tool-masthead nav a {
+  padding: 5px 12px; margin-right: 3px; font: bold 12px 'MS PGothic', Tahoma, sans-serif;
+  background: #557b17; border: 1px solid #addc62; border-bottom: 3px solid #0f2206;
+}
+.cluebook-tools .tool-masthead nav a[aria-current] {
+  background: #dbffa2; color: #1e3910; border-color: #addc62; border-bottom: 3px solid #bf2325;
+}
+.cluebook-tools .tool-intro {
+  max-width: 1180px; padding: 0 16px 14px; background: #fbfff5;
+  border-inline: 4px solid #a7d75a;
+}
+.cluebook-tools .issue-line { font: bold 10px/1.4 'Courier New', monospace; letter-spacing: 0; padding: 7px 0; }
+.cluebook-tools .kicker { font: bold 11px 'Courier New', monospace; background: #254813; color: #fff; border-left: 8px solid #bf2325; padding: 2px 7px; }
+.cluebook-tools h1 { font: 900 36px/1.05 'Arial Black', sans-serif; letter-spacing: 0; text-shadow: none; }
+.cluebook-tools h1 em { color: #bf2325; }
+.cluebook-tools .tool-title-row { padding-top: 13px; }
+.cluebook-tools .tool-intro .lede { font: bold 12px/1.5 'MS PGothic', Tahoma, sans-serif; margin-top: 7px; }
+.cluebook-tools .tool-issue { background: #cfe9a6; border: 2px solid #2b5019; padding: 6px 9px; font: 11px/1.45 'Courier New', monospace; box-shadow: none; }
+.cluebook-tools .tool-issue strong { font-size: 20px; }
+.cluebook-tools button {
+  border: 2px solid #e3ecd4; background: #e0e6d6; color: #1e3910;
+  padding: 5px 9px; box-shadow: none;
+}
+.cluebook-tools button:active { border-style: solid; }
+.cluebook-tools button:hover { background: #e0fab6; }
+.cluebook-tools button.active:hover { background: #dbffa2; color: #1e3910; }
+.cluebook-tools button.primary { background: #326717; color: #fff; border-color: #b2d082; box-shadow: none; }
+.cluebook-tools button.primary:hover { background: #648b24; }
+.cluebook-tools input, .cluebook-tools select, .cluebook-tools textarea {
+  padding: 6px; border: 2px solid #d4dfc2; background: #fcfff8;
+}
+.cluebook-lettering > main, .cluebook-moves .layout {
+  max-width: 1180px; width: 100%; margin-inline: auto;
+  background-size: 6px 6px; border: 7px solid #203d11; padding: 12px; gap: 12px;
+  box-shadow: none;
+}
+.cluebook-lettering > main { grid-template-columns: 300px minmax(0, 1fr); }
+.cluebook-moves .layout { grid-template-columns: 170px minmax(240px, 1fr) minmax(290px, 330px); }
+.cluebook-tools .card, .cluebook-moves .library { border: 2px solid #fff; background: #e2fabc; padding: 12px; box-shadow: none; }
+.cluebook-moves .modebar button { font-size: 19px; padding: 7px 6px; }
+.cluebook-moves .character { border: 0; border-bottom: 1px dotted #96af6e; background: transparent; box-shadow: none; padding: 7px 5px; }
+.cluebook-moves .character.active { background: #326717; color: #fff; border-bottom: 2px solid #bf2325; }
+.cluebook-moves .move { background: #567d17; color: #fff; border: 1px solid #fbfff5; box-shadow: none; }
+.cluebook-moves .move:hover { background: #6e9d23; }
+.cluebook-moves .move.selected { background: #4a6b16; border: 2px solid #bf2325; }
+.cluebook-moves .token { box-shadow: none; }
+.cluebook-moves .edit-sequence .token:hover { background: #4c6524; color: #fff; }
+.cluebook-moves .palette button { height: 44px; }
+.cluebook-tools footer {
+  max-width: 1180px; margin: 0 auto 12px; border: 4px solid #a7d75a; border-top: 0;
+  padding: 10px; background: #203d11; color: #e1f0c9; font: 10px/1.6 'Courier New', monospace;
+}
+@media (max-width: 980px) {
+  .cluebook-moves .layout { grid-template-columns: minmax(0, 1fr) minmax(280px, 330px); }
+}
+@media (max-width: 800px) {
+  .cluebook-tools .tool-masthead { margin-top: 0; }
+  .cluebook-lettering > main { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .cluebook-moves .layout { display: flex; }
+}
+@media (max-width: 500px) {
+  .cluebook-tools .tool-masthead { padding: 8px; }
+  .cluebook-tools .tool-masthead nav { gap: 3px 0; }
+  .cluebook-tools .tool-masthead nav a { padding: 5px 7px; font-size: 11px; }
+  .cluebook-tools .tool-brand span { font-size: 10px; }
+  .cluebook-tools .tool-intro { padding-inline: 11px; padding-bottom: 11px; }
+  .cluebook-tools .issue-line { font-size: 9px; }
+  .cluebook-tools h1 { font-size: 31px; }
+  .cluebook-tools .tool-title-row { padding-top: 11px; }
+  .cluebook-tools .tool-issue { margin-top: 10px; }
+  .cluebook-lettering > main, .cluebook-moves .layout { border-width: 4px; padding: 6px; gap: 9px; }
+  .cluebook-tools .card, .cluebook-moves .library { padding: 10px; }
+}
+
+.cluebook-tools h1,.cluebook-tools h2,.cluebook-tools .tool-brand,.cluebook-tools .tool-issue strong,.cluebook-moves .modebar button{font-family:'MS Gothic',sans-serif;font-weight:400;letter-spacing:0}
+.cluebook-tools h1{line-height:1.3}.cluebook-tools h2{line-height:1.35}.cluebook-tools .tool-brand{line-height:1.25}.cluebook-tools .tool-issue strong{line-height:1.3}.cluebook-moves .modebar button{line-height:1.4}
+.cluebook-tools button.active:hover{background:#dbffa2;color:#1e3910}.cluebook-tools .tool-masthead nav a[aria-current]{background:#bf2325;color:#fff;border-color:#dfffab}
+/* Flat, irregular printed edges and stepped fan-site navigation. */
+.cluebook-tools .tool-masthead{border:0;border-left:13px solid #192613;border-bottom:7px solid #192613;border-top:3px solid #bf2325;padding-left:13px}
+.cluebook-tools .tool-brand{display:inline-block;transform:rotate(-2deg);transform-origin:left center;padding:4px 12px 5px 0;border-bottom:3px solid #86cb17}
+.cluebook-tools .tool-masthead nav{border:0;border-top:2px dotted #bfee73;padding-top:8px;gap:0 3px}
+.cluebook-tools .tool-masthead nav a{border:0;border-left:4px solid #bf2325;border-bottom:2px solid #bfee73;padding:6px 12px 5px 8px;background:#557b17}
+.cluebook-tools .tool-masthead nav a:nth-child(even){margin-top:5px;margin-bottom:-5px}
+.cluebook-tools .tool-masthead nav a[aria-current]{background:#bf2325;color:#fff;border-left-color:#edf7de;border-bottom-color:#192613}
+.cluebook-tools .tool-intro{border-left:13px solid #192613;border-right:3px solid #192613;padding-top:3px}
+.cluebook-tools .issue-line{border-bottom:0;padding-bottom:5px;gap:6px 12px}
+.cluebook-tools .issue-line span:last-child{background:#192613;color:#edf7de;padding:3px 10px 3px 14px;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}
+.cluebook-tools .tool-title-row{border-top:6px solid #192613;border-bottom:2px solid #bf2325;padding:10px 0 12px;gap:18px}
+.cluebook-tools .kicker{display:inline-block;border:0;border-left:8px solid #bf2325;transform:rotate(-1.5deg);padding:3px 9px}
+.cluebook-tools .tool-issue{border:0;border-top:4px solid #192613;border-bottom:1px dashed #192613;background:#edf7de;padding:7px 9px 9px 15px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 8px)}
+.cluebook-lettering>main,.cluebook-moves .layout{border-width:5px 3px 11px 13px;border-style:solid;border-color:#192613}
+.cluebook-tools .card,.cluebook-moves .library{border:0;border-left:3px solid #192613;border-top:3px solid #fff;border-bottom:1px dashed #192613}
+.cluebook-lettering>main>.card>h2,.cluebook-moves .editor>h2,.cluebook-moves .listhead>h2{border-left:7px solid #bf2325;border-right:14px solid #86cb17;margin-right:8px}
+.cluebook-moves .sequence>.token:last-child::after{color:#fff}
+@media(max-width:500px){.cluebook-tools .tool-masthead nav a{padding:6px 8px 5px 6px}.cluebook-tools .tool-masthead nav a:nth-child(even){margin-top:0;margin-bottom:0}.cluebook-tools .tool-intro{border-left-width:7px}.cluebook-lettering>main,.cluebook-moves .layout{border-left-width:7px;border-bottom-width:8px}.cluebook-tools .tool-issue{clip-path:none;border-left:3px solid #bf2325}}

@@ -1,0 +1,170 @@
+/* Combos and Simulator reuse the viewer's square workbench controls. */
+.sequence-caption {
+  margin: 0 0 6px;
+  padding: 4px 6px;
+  border-left: 4px solid #bf2325;
+  background: #f0ffd9;
+  font: bold 12px 'Courier New', monospace;
+}
+.sequence-grid {
+  border: 1px solid #5e7835;
+  background: #fafff1;
+  margin-bottom: 6px;
+}
+.sequence-grid-heading, button.sequence-level {
+  display: grid;
+  grid-template-columns: 2.65em repeat(8, minmax(0, 1fr));
+  padding: 3px 4px;
+  border: 0;
+  text-align: center;
+  font: bold 11px 'Courier New', monospace;
+}
+.sequence-grid-heading {
+  color: white;
+  background: #254c11;
+}
+button.sequence-level {
+  width: 100%;
+  background: transparent;
+  color: #233a15;
+  border-top: 1px dotted #7e9e4a;
+}
+button.sequence-level > span {
+  display: flex;
+  min-width: 0;
+}
+button.sequence-level > span > span {
+  flex: 1 1 0;
+  min-width: 0;
+  background: #e6f0cf;
+  margin-left: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 10px;
+}
+button.sequence-level .sequence-finish {
+  font-size: 0;
+  color: #6e0d0d;
+  background: #ffe5ac;
+}
+button.sequence-level .sequence-finish::after {
+  content: 'FIN';
+  font-size: 10px;
+}
+button.sequence-level:hover { background: #dcebba; }
+button.sequence-level[aria-pressed=true] { background: #bf2325; color: white; }
+button.sequence-level[aria-pressed=true] > span { color: #233a15; }
+
+.sequence-reference { margin: 6px 0; }
+.sequence-reference summary {
+  padding: 4px 6px;
+  background: #254c11;
+  color: white;
+  cursor: pointer;
+  font: bold 12px 'Courier New', monospace;
+}
+.sequence-reference pre {
+  font: 11px/1.5 'Courier New', monospace;
+  overflow: auto;
+  margin: 0;
+  padding: 6px;
+  border: 1px dotted #5e7835;
+  background: #fafff1;
+}
+.sequence-role-table { max-height: 180px; overflow: auto; }
+.sequence-role-table .sequence-table { table-layout: fixed; }
+.sequence-role-table th:nth-child(1) { width: 37%; }
+.sequence-role-table th:nth-child(2) { width: 4em; }
+.sequence-role-table th { overflow-wrap: anywhere; }
+.sequence-table {
+  width: 100%;
+  table-layout: auto;
+  border-collapse: collapse;
+  font: 11px 'Courier New', monospace;
+  background: #fafff1;
+}
+.sequence-table caption {
+  text-align: left;
+  padding: 5px 0 3px;
+  font-weight: bold;
+}
+.sequence-table th, .sequence-table td {
+  padding: 3px 4px;
+  border: 1px solid #c5d6a4;
+  text-align: left;
+}
+.sequence-table thead { background: #e0e6d6; }
+.sequence-table .sequence-finish { background: #fff6cf; }
+.sequence-table button {
+  text-align: left;
+  font: inherit;
+  font-weight: bold;
+  padding: 3px;
+}
+.sequence-table button[aria-pressed=true] { background: #bf2325; color: white; }
+.sequence-role-table td:last-child {
+  max-width: 9em;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sequence-blocks {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 4px;
+  border: 1px solid #5e7835;
+  background: #e6f0cf;
+}
+.sequence-blocks:empty { display: none; }
+button.sequence-step {
+  flex: 0 0 103px;
+  min-height: 100%;
+  padding: 5px;
+  border: 1px solid #fafff1;
+  background: #567d17;
+  color: white;
+  text-align: left;
+  font: 11px 'MS PGothic', Tahoma, sans-serif;
+}
+.sequence-step b, .sequence-step span, .sequence-step small { display: block; }
+.sequence-step span, .sequence-step small { margin-top: 3px; }
+button.sequence-step:hover { background: #6e9d23; }
+button.sequence-step[aria-pressed=true] { background: #bf2325; border-color: #192613; }
+.sequence-group { flex: 0 0 auto; border: 1px solid #5e7835; padding: 3px; background: #fafff1; }
+.sequence-group h3 {
+  margin: 0 0 2px;
+  padding: 3px;
+  background: #254c11;
+  color: white;
+  font: bold 11px 'Courier New', monospace;
+}
+.sequence-group h3 span { display: inline-block; position: sticky; left: 6px; }
+.sequence-group > div { display: flex; gap: 2px; }
+.sequence-group button.sequence-step { width: 103px; min-height: 66px; }
+.sequence-transport {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+}
+.sequence-transport input, .sequence-speed input { width: 100%; margin: 0; accent-color: #bf2325; }
+.viewer-grid .sequence-speed {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 4em;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+}
+.sequence-readout, .sequence-message { margin: 5px 0; font: 11px/1.35 'Courier New', monospace; }
+.sequence-message:empty { display: none; }
+.sequence-message[data-kind=error] { padding: 5px; border: 1px solid #bf2325; background: #ffe3df; }
+.sequence-message[data-kind=warn] { padding: 5px; border: 1px solid #a07a00; background: #fff6cf; }
+.sequence-message[data-kind=ok] { padding: 5px; border: 1px solid #7e9e4a; background: #f6ffe8; }
+.sequence-edit { padding-top: 5px; border-top: 1px dotted #5e7835; }
+#tabCombos .small, #tabSim .small { margin: 5px 0; }
+.sequence-preview .stage-panel .transport,
+.sequence-preview .stage-panel .transport-options .check:has(#loop),
+.sim-preview .stage-panel .transport-options label:has(#speed) { display: none; }
