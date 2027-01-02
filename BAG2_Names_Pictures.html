@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48"><link rel="icon" href="icon-192.png?v=3" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Names &amp; Portraits for Bust a Groove 2 · BAG Web Tools</title>
+<meta name="description" content="Change dancer names, portraits, and icons on an original or Community Edition Bust a Groove 2 disc, and song titles on Community Edition, in your browser."><meta name="author" content="ZippyVirus"><link rel="canonical" href="https://bagwebtools.databebops.com/BAG2_Names_Pictures.html"><meta name="theme-color" content="#bf2325"><meta property="og:type" content="website"><meta property="og:site_name" content="BAG Web Tools"><meta property="og:title" content="Names &amp; Portraits"><meta property="og:description" content="Change dancer names, portraits, and icons on an original or Community Edition Bust a Groove 2 disc, and song titles on Community Edition, in your browser."><meta property="og:url" content="https://bagwebtools.databebops.com/BAG2_Names_Pictures.html"><meta property="og:image" content="https://bagwebtools.databebops.com/assets/link-preview.png"><meta property="og:image:alt" content="Bust a Groove 2 logo"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/studio.css">
+<link rel="stylesheet" href="assets/logo-theme.css">
+<link rel="stylesheet" href="assets/move-viewer.css">
+<link rel="stylesheet" href="assets/mod-builder.css">
+<link rel="stylesheet" href="assets/names-pictures.css">
+<link rel="stylesheet" href="assets/dark/BAG2_Names_Pictures.css">
+<style>
+.variant-toolbar{margin:12px 0;display:flex;gap:10px;align-items:center}
+.variant-form{margin:14px 0;padding:16px;border:1px solid var(--line,#d8d0c4);border-radius:8px;background:var(--card,rgba(255,255,255,.5))}
+.variant-form-heading{margin:0 0 12px;font-size:1.05rem}
+.variant-base-pickers{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px}
+.variant-art-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:14px}
+.variant-art-box{padding:12px;border:1px solid var(--line,#d8d0c4);border-radius:6px;display:flex;flex-direction:column;gap:8px}
+.variant-art-box h4{margin:0;font-size:.95rem}
+.variant-own-files,.variant-versus{margin:12px 0;padding:10px 12px;border:1px solid var(--line,#d8d0c4);border-radius:6px}
+.variant-own-files summary,.variant-versus summary{cursor:pointer;font-weight:600}
+.variant-own-files-note,.variant-versus-note,.variant-versus-letters{margin:8px 0}
+.variant-versus-actions{margin:8px 0 12px}
+.variant-file-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.variant-file-chosen{font-size:.88rem;opacity:.85}
+.variant-form-actions{display:flex;gap:10px;margin-top:14px}
+.variant-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px}
+.variant-card-base{margin:0 0 8px;font-size:.9rem;opacity:.85}
+</style>
+<script src="assets/i18n.js"></script><script src="assets/theme.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <a href="index.html" class="brand"><img src="assets/bag2-logo.webp" alt="Bust a Groove 2"> <span>BAG WEB TOOLS</span></a>
+  <nav aria-label="Development tools"><a href="BAG2_Mod_Builder.html">ROM Builder</a><button type="button" class="nav-category" aria-expanded="false" aria-controls="navLevel">Level Editing</button><div id="navLevel" class="nav-editors" role="group" aria-label="Level Editing" hidden><a href="BAG2_Song_Audio.html">Song audio</a><a href="BAG2_Song_Charts.html">Song charts</a><a href="BAG2_Stage_Editor.html">Stage Editor</a></div><button type="button" class="nav-category current" aria-expanded="true" aria-controls="navCharacter">Character Editing</button><div id="navCharacter" class="nav-editors" role="group" aria-label="Character Editing"><a href="BAG2_Move_Viewer.html">Character Editor</a><a href="BAG2_Names_Pictures.html" aria-current="page">Names &amp; Portraits</a><a href="BAG2_Lettering_Studio.html">Lettering</a></div><a href="BAG_Asset_Studio.html">Asset Exporter</a><a href="BAG2_Documentation.html">Documentation</a><a href="BAG2_Play_CE.html">Play CE</a><a href="https://discord.gg/y6uJvCR98P" target="_blank" rel="noopener">Get Help</a></nav>
+</header>
+<main>
+  <div class="issue-line"><span>DEVELOPMENT FIELD GUIDE</span><span>NAMES &amp; PORTRAITS / VOL. 01</span></div>
+  <section class="intro">
+    <div>
+      <p class="kicker">COMMUNITY EDITION / DANCERS &amp; SONGS</p>
+      <h1 data-i18n-context="Names">Names &amp; <em>portraits</em></h1>
+      <p class="lede">CHANGE DANCER NAME PLATES, PORTRAITS, ICONS, AND SONG TITLES ON YOUR GAME DISC (.BIN)</p>
+    </div>
+    <div class="format-strip">
+      <div><strong>DANCER ART</strong><span>Replace name plates, portraits, and icons with PNG, JPG, or WebP pictures</span></div>
+      <div><strong>SONG TITLES</strong><span>Type a new song title and preview it in the game's real lettering</span></div>
+      <div><strong>LOCAL BUILD</strong><span>Send all changes together to the ROM Builder in this browser</span></div>
+      <small>Runs entirely in your browser; your game disc never leaves this tab.</small>
+    </div>
+  </section>
+
+  <section class="np-grid" aria-label="Names and portraits editor">
+    <div class="panel np-full" id="discPanel">
+      <h2><span>01</span> Game disc</h2>
+      <div class="actions">
+        <label class="file-button" for="discFile">Choose game disc (.bin)<input id="discFile" type="file" accept=".bin,.cue,application/octet-stream"></label>
+      </div>
+      <div id="gameFilesBar" class="game-files" hidden></div>
+      <div id="discStatus" class="import-check" role="status" aria-live="polite"><p>Choose an unmodified Community Edition or original North American game disc (.bin) to change names and pictures. A disc opened on another tool page is shared here automatically.</p></div>
+      <div id="savedWorkBar" class="import-check" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <div class="panel np-full" id="editorWorkspace" hidden>
+      <div class="np-tabs" role="tablist" aria-label="Edit dancers or songs">
+        <button id="tabDancers" type="button" class="np-tab" role="tab" aria-selected="true" aria-controls="panelDancers">Dancers</button>
+        <button id="tabSongs" type="button" class="np-tab" role="tab" aria-selected="false" aria-controls="panelSongs" tabindex="-1">Songs</button>
+        <button id="tabVariants" type="button" class="np-tab" role="tab" aria-selected="false" aria-controls="panelVariants" tabindex="-1" hidden>New costumes</button>
+      </div>
+
+      <section id="panelDancers" class="np-tabpanel" role="tabpanel" aria-labelledby="tabDancers">
+        <div class="dancers-layout">
+          <div class="dancer-list-wrap">
+            <h2 class="np-subhead">Dancers</h2>
+            <div id="dancerList" class="dancer-list" role="region" aria-label="Dancer list"></div>
+          </div>
+          <div class="dancer-detail">
+            <div id="dancerStatus" class="import-check" role="status" aria-live="polite"><p>Choose a dancer to see and change their pictures.</p></div>
+            <div id="dancerGroups" class="picture-groups"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panelSongs" class="np-tabpanel" role="tabpanel" aria-labelledby="tabSongs" hidden>
+        <p class="small songs-note">A song sent from Song audio brings its own title along. Change titles here for songs you are keeping on the disc.</p>
+        <div id="songsStatus" class="import-check" role="status" aria-live="polite"></div>
+        <div id="songsList" class="songs-list"></div>
+      </section>
+
+      <section id="panelVariants" class="np-tabpanel" role="tabpanel" aria-labelledby="tabVariants" hidden>
+        <div id="variantsRoot"></div>
+      </section>
+
+      <div id="sendBar" class="send-bar" aria-label="Send changes to the ROM Builder">
+        <div class="send-bar-main">
+          <span id="changeCount" class="change-count" role="status" aria-live="polite">0 changes</span>
+          <div class="send-bar-actions">
+            <button id="undoAllBtn" type="button" disabled>Undo all</button>
+            <button id="sendToBuilderBtn" type="button" class="primary" disabled>Send to the ROM Builder</button>
+          </div>
+        </div>
+        <div id="sendStatus" class="import-check send-status" role="status" aria-live="polite" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bottom-grid">
+    <div>
+      <h2 class="section-title">Scope and current limits</h2>
+      <ul class="np-notes">
+        <li>Works with an unmodified original North American disc (.bin), and with an unmodified Community Edition disc that this site knows.</li>
+        <li>Song titles and new costumes in this tool need a Community Edition disc. The original game shows no song titles in a match.</li>
+        <li>Previews show how each picture will look in the game, using the game's screen shape and colours.</li>
+        <li>Changes are saved in this browser for your disc until you undo them or start over.</li>
+      </ul>
+    </div>
+    <aside class="scope">
+      <h2>Local only</h2>
+      <p>Your game disc (.bin) and pictures stay in this browser tab with no uploads.</p>
+    </aside>
+  </section>
+</main>
+<footer>BAG2 CE DEVELOPMENT TOOLS <span>Native assets · explicit provenance · browser-local files</span><span>Author: ZippyVirus</span></footer>
+<script src="assets/disc-image.js"></script>
+<script src="assets/bag2-archive-edit.js"></script>
+<script src="assets/lzb-encode.js"></script>
+<script src="assets/bpe-codec.js"></script>
+<script src="assets/local-bust2.js"></script>
+<script src="assets/game-file.js"></script>
+<script src="assets/remembered-files.js"></script>
+<script src="assets/game-files-bar.js"></script>
+<script src="assets/game-version.js"></script><script src="assets/disc-access.js"></script>
+<script src="assets/build-queue.js"></script>
+<script src="assets/saved-work.js"></script>
+<script src="assets/saved-work-bar.js"></script>
+<script src="assets/ce-title-slots.js"></script>
+<script src="assets/ce-identity.js"></script>
+<script src="assets/ce-identity-source.js"></script>
+<script src="assets/ce-variant-slots.js"></script>
+<script src="assets/ce-variant-editor.js"></script>
+<script src="assets/names-pictures-page.js"></script>
+<script src="assets/site-stats.js"></script><script src="assets/page-tabs.js"></script>
+</body>
+</html>

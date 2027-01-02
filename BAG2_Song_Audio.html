@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48"><link rel="icon" href="icon-192.png?v=3" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Song Audio for Bust a Groove 2 · BAG Web Tools</title>
+<meta name="description" content="Put your own music in Bust a Groove 2: prepare a song, find its speed and rests, and convert it for the PlayStation."><meta name="author" content="ZippyVirus"><link rel="canonical" href="https://bagwebtools.databebops.com/BAG2_Song_Audio.html"><meta name="theme-color" content="#bf2325"><meta property="og:type" content="website"><meta property="og:site_name" content="BAG Web Tools"><meta property="og:title" content="Song audio"><meta property="og:description" content="Put your own music in Bust a Groove 2: prepare a song, find its speed and rests, and convert it for the PlayStation."><meta property="og:url" content="https://bagwebtools.databebops.com/BAG2_Song_Audio.html"><meta property="og:image" content="https://bagwebtools.databebops.com/assets/link-preview.png"><meta property="og:image:alt" content="Bust a Groove 2 logo"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/studio.css">
+<link rel="stylesheet" href="assets/logo-theme.css">
+<link rel="stylesheet" href="assets/move-viewer.css">
+<link rel="stylesheet" href="assets/mod-builder.css">
+<link rel="stylesheet" href="assets/song-audio.css">
+<style>
+.tempo-row, .section-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.tempo-row input[type="number"] { width: 7.5rem; }
+.chart-sections-list { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.75rem 0; }
+.section-row { padding: 0.4rem 0.5rem; border: 1px solid rgba(128,128,128,0.28); border-radius: 4px; }
+.section-row .sec-num { min-width: 1.75rem; font-weight: 600; }
+.section-row select { min-width: 9rem; flex: 1 1 9rem; }
+.section-row input[type="number"] { width: 5.5rem; }
+.section-row button { padding: 0.3rem 0.55rem; }
+.summary-list { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.75rem; margin: 0.75rem 0; }
+@media (max-width: 640px) {
+  .tempo-row, .section-row { gap: 0.4rem; }
+  .tempo-row input[type="number"], .section-row select, .section-row input[type="number"] { flex: 1 1 100%; width: 100%; }
+}
+.game-files{margin:10px 0 6px;padding:10px 12px;border:1px solid rgba(128,128,128,.35);border-radius:8px;background:rgba(128,128,128,.08)}
+.game-files-heading{margin:0 0 8px;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.game-files-list{display:flex;flex-direction:column;gap:6px}
+.game-files-item{display:flex;gap:8px;align-items:stretch}
+.game-files-open{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px}
+.game-files-name{font-size:.78em;font-weight:400;opacity:.8;word-break:break-all}
+.game-files-forget{flex:0 0 auto}
+</style>
+<link rel="stylesheet" href="assets/dark/BAG2_Song_Audio.css">
+<script src="assets/i18n.js"></script><script src="assets/theme.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <a href="index.html" class="brand"><img src="assets/bag2-logo.webp" alt="Bust a Groove 2"> <span>BAG WEB TOOLS</span></a>
+  <nav aria-label="Development tools"><a href="BAG2_Mod_Builder.html">ROM Builder</a><button type="button" class="nav-category current" aria-expanded="true" aria-controls="navLevel">Level Editing</button><div id="navLevel" class="nav-editors" role="group" aria-label="Level Editing"><a href="BAG2_Song_Audio.html" aria-current="page">Song audio</a><a href="BAG2_Song_Charts.html">Song charts</a><a href="BAG2_Stage_Editor.html">Stage Editor</a></div><button type="button" class="nav-category" aria-expanded="false" aria-controls="navCharacter">Character Editing</button><div id="navCharacter" class="nav-editors" role="group" aria-label="Character Editing" hidden><a href="BAG2_Move_Viewer.html">Character Editor</a><a href="BAG2_Names_Pictures.html">Names &amp; Portraits</a><a href="BAG2_Lettering_Studio.html">Lettering</a></div><a href="BAG_Asset_Studio.html">Asset Exporter</a><a href="BAG2_Documentation.html">Documentation</a><a href="BAG2_Play_CE.html">Play CE</a><a href="https://discord.gg/y6uJvCR98P" target="_blank" rel="noopener">Get Help</a></nav>
+</header>
+<main>
+  <div class="issue-line"><span>DEVELOPMENT FIELD GUIDE</span><span>SONG AUDIO / VOL. 01</span></div>
+  <section class="intro">
+    <div>
+      <p class="kicker">PLAYSTATION CD-ROM XA / 37800 HZ ADPCM</p>
+      <h1 data-i18n-context="Song Audio">Song <em>audio</em></h1>
+      <p class="lede">PREPARE AND CONVERT SONG AUDIO TO PLAYSTATION XA ADPCM</p>
+    </div>
+    <div class="format-strip">
+      <div><strong>37800 HZ STEREO</strong><span>4-bit XA ADPCM Mode 2 Form 2 sectors (2336 bytes each)</span></div>
+      <div><strong>10 MIN LIMIT</strong><span>Caps input length to protect browser memory</span></div>
+      <div><strong>ORIGINAL GAME &amp; CE</strong><span>Send complete songs to the builder or export a .zip</span></div>
+      <small>Runs entirely in your browser; your audio file never leaves this tab.</small>
+    </div>
+  </section>
+
+  <section class="audio-grid" aria-label="Song audio converter">
+    <div class="panel">
+      <h2><span>01</span> Game disc and song to replace</h2>
+      <div class="actions">
+        <label class="file-button" for="discFile">Choose game disc (.bin)<input id="discFile" type="file" accept=".bin,.cue,application/octet-stream"></label>
+      </div>
+      <div id="gameFilesBar" class="game-files" hidden></div>
+      <div id="discStatus" class="import-check" role="status" aria-live="polite"><p>Optional: choose a Bust a Groove 2 game disc (.bin) to replace a song on an original North American or Community Edition disc. A disc opened on another tool page is shared here automatically.</p></div>
+      <div id="origSongWrap" class="audio-field" hidden>
+        <label for="origSongSelect">Song to replace on game disc</label>
+        <select id="origSongSelect" disabled></select>
+        <small id="origSongHint">The list shows the longest each song can be. A new song can be longer than the one it replaces. Several long songs share the free space on the disc.</small>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2><span>02</span> Your song file</h2>
+      <div class="actions">
+        <label class="file-button" for="audioFile">Choose audio file<input id="audioFile" type="file" accept="audio/*"></label>
+      </div>
+      <div id="openStatus" class="import-check" role="status" aria-live="polite"><p>Choose an audio file (WAV, MP3, OGG, FLAC, or M4A) to begin.</p></div>
+      <div id="savedWorkBar" class="import-check" role="status" aria-live="polite" hidden></div>
+      <p class="small">Decoded in your browser at 44100 Hz. Mono files are copied to both stereo channels; files with more than 2 channels or longer than 10 minutes are refused.</p>
+    </div>
+
+    <div class="panel audio-full" id="stepCheckPanel" hidden>
+      <h2><span>03</span> Check and adjust</h2>
+
+      <div class="audio-fields">
+        <div class="audio-field">
+          <label for="songTitle">Title</label>
+          <input id="songTitle" type="text" maxlength="120" disabled>
+          <small>Saved in song.json and used for the downloaded .zip file name.</small>
+        </div>
+        <div class="audio-field">
+          <label for="trimStart">Trim start (seconds)</label>
+          <input id="trimStart" type="number" step="0.01" min="0" disabled>
+          <small>Start time in the opened audio file.</small>
+        </div>
+        <div class="audio-field">
+          <label for="trimEnd">Trim end (seconds)</label>
+          <input id="trimEnd" type="number" step="0.01" min="0" disabled>
+          <small>End time in the opened audio file.</small>
+          <button id="cutToTrimBtn" type="button" disabled>Cut song to trim</button>
+          <small>Needed for a game disc: cuts the song and finds its tempo again.</small>
+        </div>
+      </div>
+
+      <details id="levelFadesDetails" class="audio-details">
+        <summary>Level and fades</summary>
+        <div class="audio-fields">
+          <div class="audio-field">
+            <label for="gainDb">Level (dB)</label>
+            <input id="gainDb" type="number" step="0.5" disabled>
+            <small>0 dB keeps original level; negative values lower it.</small>
+          </div>
+          <div class="audio-field">
+            <label for="fadeInMs">Fade in (ms)</label>
+            <input id="fadeInMs" type="number" step="10" min="0" disabled>
+            <small>Linear fade-in length at the start of the trim.</small>
+          </div>
+          <div class="audio-field">
+            <label for="fadeOutMs">Fade out (ms)</label>
+            <input id="fadeOutMs" type="number" step="10" min="0" disabled>
+            <small>Linear fade-out length at the end of the trim.</small>
+          </div>
+        </div>
+      </details>
+
+      <div class="audio-stats" aria-label="Converted audio size estimate">
+        <div><strong>Length</strong><span id="statLength">—</span></div>
+        <div><strong>Sectors</strong><span id="statSectors">—</span></div>
+        <div><strong>Size</strong><span id="statSize">—</span></div>
+        <div><strong>Clipped samples</strong><span id="statClipped">—</span></div>
+      </div>
+
+      <div id="settingsStatus" class="import-check" role="status" aria-live="polite"></div>
+
+      <div id="origSongPanel" class="audio-subpanel">
+        <h3>Tempo, beats and chart</h3>
+        <div id="analyzeStatus" class="import-check" role="status" aria-live="polite"><p>Open a song file to find its tempo, first beat, rests, and solo places.</p></div>
+        <div id="steadyWarning" class="import-check" data-kind="warn" role="status" aria-live="polite" hidden></div>
+
+        <div class="audio-fields">
+          <div class="audio-field">
+            <label for="bpmInput">Tempo (BPM)</label>
+            <div class="tempo-row">
+              <input id="bpmInput" type="number" step="0.01" min="10.1" max="400" disabled>
+              <button id="bpmHalfBtn" type="button" disabled>Half</button>
+              <button id="bpmDoubleBtn" type="button" disabled>Double</button>
+            </div>
+            <div id="bpmAlternatives" class="actions" aria-label="Other suggested tempos"></div>
+            <small>Pick a suggested tempo or type the exact BPM.</small>
+          </div>
+          <div class="audio-field">
+            <label for="firstBeatInput">First beat (seconds)</label>
+            <div class="tempo-row">
+              <input id="firstBeatInput" type="number" step="0.001" min="0" disabled>
+              <button id="firstBeatEarlierBtn" type="button" disabled>One beat earlier</button>
+              <button id="firstBeatLaterBtn" type="button" disabled>One beat later</button>
+            </div>
+            <small>Where beat 1 starts in the song.</small>
+          </div>
+          <div class="audio-field" id="origUseUntilWrap" hidden>
+            <label for="origUseUntil">Use until (seconds)</label>
+            <input id="origUseUntil" type="number" step="0.1" min="1" disabled>
+            <small>Ends a long song here with a short fade out so it fits the slot.</small>
+          </div>
+          <div class="audio-field">
+            <label for="origStopSeconds">Music stop time (seconds)</label>
+            <input id="origStopSeconds" type="number" step="1" min="1" max="65535" disabled>
+            <small>Whole second after the chart ends and not after the audio ends.</small>
+          </div>
+        </div>
+
+        <div id="lengthStatus" class="import-check" role="status" aria-live="polite"></div>
+
+        <div class="actions">
+          <button id="playBeatCheckBtn" type="button" disabled>Play with beat click</button>
+          <button id="stopBeatCheckBtn" type="button" disabled>Stop beat check</button>
+        </div>
+        <div id="beatCheckStatus" class="import-check" role="status" aria-live="polite"></div>
+
+        <div class="summary-grid">
+          <div id="restsSummary" class="import-check" role="status" aria-live="polite"><p>Rests will appear here after the song is checked.</p></div>
+          <div id="solosSummary" class="import-check" role="status" aria-live="polite"><p>Solo places will appear here after the song is checked.</p></div>
+        </div>
+
+        <details id="danceSectionsDetails" class="audio-details">
+          <summary id="danceSectionsSummary">Dance sections (0)</summary>
+          <p class="small">The song plays these sections from top to bottom. The number is the length of the section in beats: 4 beats are 1 bar, so 16 is 4 bars.</p>
+          <p id="sectionCountStatus" class="small">0 of 13 sections used</p>
+          <div id="handEditNotice" class="import-check" data-kind="warn" role="status" aria-live="polite" hidden></div>
+          <div id="chartSectionsList" class="chart-sections-list"></div>
+          <div class="actions">
+            <button id="addSectionBtn" type="button" disabled>Add section</button>
+            <button id="suggestAgainBtn" type="button" disabled>Suggest again</button>
+          </div>
+        </details>
+        <div id="chartProblemsStatus" class="import-check" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <details id="advancedDownloads" class="audio-advanced audio-full" hidden>
+      <summary>Download files instead (advanced)</summary>
+      <div class="audio-advanced-body">
+        <div class="panel">
+          <h2>Convert, listen and download</h2>
+          <div class="audio-field">
+            <label for="replaceTrack">Song the .zip replaces</label>
+            <select id="replaceTrack" disabled>
+              <option value="">Open a game disc in step 1 first</option>
+            </select>
+            <small id="replaceTrackHint">Open a North American or Community Edition game disc (.bin) in step 1 to list its songs.</small>
+          </div>
+          <div class="actions">
+            <button id="convertBtn" type="button" class="primary" disabled>Convert to XA audio</button>
+            <button id="playOriginalBtn" type="button" disabled>Play original</button>
+            <button id="playConvertedBtn" type="button" disabled>Play converted</button>
+            <button id="stopBtn" type="button" disabled>Stop</button>
+            <button id="downloadZipBtn" type="button" class="primary" disabled>Download audio .zip</button>
+          </div>
+          <progress id="convertProgress" value="0" max="100" hidden></progress>
+          <div id="convertStatus" class="import-check" role="status" aria-live="polite"></div>
+          <div id="playStatus" class="import-check" role="status" aria-live="polite"></div>
+          <div id="exportStatus" class="import-check" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Check against a chart (optional)</h2>
+          <div class="actions">
+            <label class="file-button" for="chartFile">Choose chart file<input id="chartFile" type="file" accept=".bin,.zip,application/zip,application/octet-stream"></label>
+            <button id="clearChartBtn" type="button" disabled>Clear chart</button>
+          </div>
+          <div id="chartPickerWrap" class="audio-field chart-picker" hidden>
+            <label for="chartSelect">Chart in file</label>
+            <select id="chartSelect" disabled></select>
+          </div>
+          <div id="chartCheckStatus" class="import-check" role="status" aria-live="polite"><p>Optional: choose a chart file (.bin or .zip exported from Song charts) to check whether it fits the trimmed audio.</p></div>
+          <p class="small">You can skip this section: Complete song then uses the chart made from your song in step 3. Findings only warn you; you can still convert and download.</p>
+        </div>
+
+        <div class="panel">
+          <h2>Complete song</h2>
+          <p class="small">Music, chart and timing in one file. The CE disc build cannot use this file yet: for now, put the .zip from Convert, listen and download in its songs folder.</p>
+          <div class="complete-fields">
+            <div class="audio-field">
+              <label for="completeStage">Stage</label>
+              <select id="completeStage"><option value="">Choose a stage</option><option value="0">0 - Heat</option><option value="1">1 - Strike</option><option value="2">2 - Comet</option><option value="3">3 - Tsutomu</option><option value="4">4 - Kelly</option><option value="5">5 - Shorty</option><option value="6">6 - Pander</option><option value="7">7 - Kitty-N</option><option value="8">8 - Hiro</option><option value="9">9 - Bi-O</option><option value="10">10 - Capoeira</option><option value="11">11 - Robo-Z</option></select>
+              <small>Stage whose song is replaced.</small>
+            </div>
+            <div class="audio-field">
+              <label for="completeChartIndex">Chart</label>
+              <select id="completeChartIndex"><option value="">Choose a chart</option><option value="0">0 - Heat</option><option value="1">1 - Strike</option><option value="2">2 - Comet</option><option value="3">3 - Tsutomu</option><option value="4">4 - Kelly</option><option value="5">5 - Shorty</option><option value="6">6 - Pander</option><option value="7">7 - Kitty-N</option><option value="8">8 - Hiro</option><option value="9">9 - Bi-O</option><option value="10">10 - Capoeira</option><option value="11">11 - Robo-Z</option></select>
+              <small>Chart to replace. Normally the same as the stage.</small>
+            </div>
+            <div class="audio-field">
+              <label for="completeXaTrack">XA track (0-223)</label>
+              <input id="completeXaTrack" type="number" step="1" min="0" max="223">
+              <small>XA audio track number to replace. Tracks 0 to 11 are the songs of stages 0 to 11.</small>
+            </div>
+            <div class="audio-field">
+              <label for="completeStopSeconds">Music stop time (seconds)</label>
+              <input id="completeStopSeconds" type="number" step="1" min="1" max="65535">
+              <small>Whole second when the game stops the music.</small>
+            </div>
+            <div class="audio-field">
+              <label for="completeSyncFrames">Sync frames</label>
+              <input id="completeSyncFrames" type="number" step="1" min="-600" max="600" value="0">
+              <small>60 fps offset (-600 to 600) added to the chart's first beat.</small>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="downloadCompleteBtn" type="button" class="primary" disabled>Download complete song .zip</button>
+            <button id="testCompleteBtn" type="button" disabled>Test this song in Character Editor</button>
+          </div>
+          <div id="completeStatus" class="import-check" role="status" aria-live="polite"><p>Convert the audio in Convert, listen and download, then choose a stage here. Check against a chart can stay empty.</p></div>
+        </div>
+      </div>
+    </details>
+
+    <div id="sendBar" class="send-bar audio-full">
+      <div class="send-bar-actions">
+        <button id="sendToBuilderBtn" type="button" class="primary" disabled>Send to the ROM Builder</button>
+        <button id="testSongBtn" type="button" disabled>Test this song in Character Editor</button>
+      </div>
+      <progress id="sendProgress" value="0" max="100" hidden></progress>
+      <div id="sendStatus" class="import-check" role="status" aria-live="polite"><p>Open a North American or Community Edition game disc (.bin) and a song file to send a custom song to the builder.</p></div>
+    </div>
+  </section>
+
+  <section class="bottom-grid">
+    <div>
+      <h2 class="section-title">Scope and current limits</h2>
+      <ul class="audio-notes">
+        <li>Disc build: the CE disc build reads the .zip from its songs folder and replaces the track named by the number at the start of the file name. The song's step chart and length are not replaced yet, so the new song must fit the old one's tempo and length.</li>
+        <li>Unverified playback: the converted audio has not been played on a console or in an emulator.</li>
+        <li>Rights: use only audio you have the right to use.</li>
+        <li>Format: exports stereo 37800 Hz 4-bit XA ADPCM sectors (audio.xa) plus metadata (song.json); this archive is not a BUST2.BIN mod package.</li>
+      </ul>
+    </div>
+    <aside class="scope">
+      <h2>Local only</h2>
+      <p>Your audio file is decoded, converted, played back, and zipped inside this browser tab with no uploads or external libraries.</p>
+    </aside>
+  </section>
+</main>
+<footer>BAG2 CE DEVELOPMENT TOOLS <span>Native assets · explicit provenance · browser-local files</span><span>Author: ZippyVirus</span></footer>
+<script src="xa-adpcm.js"></script>
+<script src="assets/disc-image.js"></script>
+<script src="assets/local-bust2.js"></script>
+<script src="assets/bag2-archive-edit.js"></script>
+<script src="assets/ce-archive-save.js"></script>
+<script src="assets/game-file.js"></script>
+<script src="assets/game-version.js"></script><script src="assets/disc-access.js"></script>
+<script src="assets/remembered-files.js"></script>
+<script src="assets/game-files-bar.js"></script>
+<script src="assets/build-queue.js"></script>
+<script src="assets/song-audio-tool.js"></script>
+<script src="assets/song-chart.js"></script>
+<script src="assets/song-check.js"></script>
+<script src="assets/song-export.js"></script>
+<script src="assets/song-disc.js"></script><script src="assets/xa-room.js"></script>
+<script src="assets/song-analyze.js"></script>
+<script src="assets/saved-work.js"></script>
+<script src="assets/saved-work-bar.js"></script>
+<script src="assets/song-practice-load.js"></script>
+<script src="assets/song-practice-source.js"></script>
+<script src="assets/song-audio-page.js"></script>
+<script src="assets/site-stats.js"></script><script src="assets/page-tabs.js"></script></body>
+</html>

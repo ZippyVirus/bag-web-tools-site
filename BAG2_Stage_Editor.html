@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48"><link rel="icon" href="icon-192.png?v=3" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage Editor for Bust a Groove 2 · BAG Web Tools</title>
+<meta name="description" content="Edit camera shots and event times for every Bust a Groove 2 stage directly in your browser using your own game disc."><meta name="author" content="ZippyVirus"><link rel="canonical" href="https://bagwebtools.databebops.com/BAG2_Stage_Editor.html"><meta name="theme-color" content="#bf2325"><meta property="og:type" content="website"><meta property="og:site_name" content="BAG Web Tools"><meta property="og:title" content="Stage editor"><meta property="og:description" content="Edit camera shots and event times for every Bust a Groove 2 stage directly in your browser using your own game disc."><meta property="og:url" content="https://bagwebtools.databebops.com/BAG2_Stage_Editor.html"><meta property="og:image" content="https://bagwebtools.databebops.com/assets/link-preview.png"><meta property="og:image:alt" content="Bust a Groove 2 logo"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/studio.css">
+<link rel="stylesheet" href="assets/logo-theme.css">
+<link rel="stylesheet" href="assets/move-viewer.css">
+<link rel="stylesheet" href="assets/mod-builder.css">
+<link rel="stylesheet" href="assets/stage-editor.css">
+<style>.game-files{margin:10px 0 6px;padding:10px 12px;border:1px solid rgba(128,128,128,.35);border-radius:8px;background:rgba(128,128,128,.08)}.game-files-heading{margin:0 0 8px;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}.game-files-list{display:flex;flex-direction:column;gap:6px}.game-files-item{display:flex;gap:8px;align-items:stretch}.game-files-open{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px}.game-files-name{font-size:.78em;font-weight:400;opacity:.8;word-break:break-all}.game-files-forget{flex:0 0 auto}</style>
+<link rel="stylesheet" href="assets/dark/BAG2_Stage_Editor.css">
+<script src="assets/i18n.js"></script><script src="assets/theme.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <a href="index.html" class="brand"><img src="assets/bag2-logo.webp" alt="Bust a Groove 2"> <span>BAG WEB TOOLS</span></a>
+  <nav aria-label="Development tools"><a href="BAG2_Mod_Builder.html">ROM Builder</a><button type="button" class="nav-category current" aria-expanded="true" aria-controls="navLevel">Level Editing</button><div id="navLevel" class="nav-editors" role="group" aria-label="Level Editing"><a href="BAG2_Song_Audio.html">Song audio</a><a href="BAG2_Song_Charts.html">Song charts</a><a href="BAG2_Stage_Editor.html" aria-current="page">Stage Editor</a></div><button type="button" class="nav-category" aria-expanded="false" aria-controls="navCharacter">Character Editing</button><div id="navCharacter" class="nav-editors" role="group" aria-label="Character Editing" hidden><a href="BAG2_Move_Viewer.html">Character Editor</a><a href="BAG2_Names_Pictures.html">Names &amp; Portraits</a><a href="BAG2_Lettering_Studio.html">Lettering</a></div><a href="BAG_Asset_Studio.html">Asset Exporter</a><a href="BAG2_Documentation.html">Documentation</a><a href="BAG2_Play_CE.html">Play CE</a><a href="https://discord.gg/y6uJvCR98P" target="_blank" rel="noopener">Get Help</a></nav>
+</header>
+<main>
+  <div class="issue-line"><span>DEVELOPMENT FIELD GUIDE</span><span>STAGE EDITOR / VOL. 01</span></div>
+  <section class="intro">
+    <div>
+      <p class="kicker">BUST A MOVE / CAMERA &amp; EVENTS</p>
+      <h1 data-i18n-context="Stage Editor">Stage <em>editor</em></h1>
+      <p class="lede">EDIT CAMERA SHOTS AND EVENT TIMES FROM YOUR GAME DISC (.BIN)</p>
+    </div>
+    <div class="format-strip">
+      <div><strong>CAMERA SHOTS</strong><span>Preview each shot through the camera and from above, then drag or type its points</span></div>
+      <div><strong>EVENT TIMES</strong><span>Adjust when hype level cues, effects, and holds happen in beats</span></div>
+      <div><strong>LOCAL BUILD</strong><span>Sends changed stages straight to the ROM Builder in this browser</span></div>
+      <small>Runs entirely in your browser with your own game disc (.bin).</small>
+    </div>
+  </section>
+
+  <section class="stage-grid" aria-label="Stage editor">
+    <div class="panel" id="discPanel">
+      <h2><span>01</span> Game disc</h2>
+      <div class="actions">
+        <label class="file-button" for="bust2File">Choose game disc (.bin)<input id="bust2File" type="file" accept=".bin"></label>
+      </div>
+      <div id="gameFilesBar" class="game-files" hidden></div>
+      <div id="openStatus" class="import-check" role="status" aria-live="polite"><p>Choose a game disc (.bin) to load its stages.</p></div>
+      <div id="savedWorkBar" class="import-check" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <div class="panel" id="stageWorkspace" hidden>
+      <h2><span>02</span> Edit a stage</h2>
+      <div class="stage-pick">
+        <label for="stageSelect">Stage</label>
+        <select id="stageSelect" disabled></select>
+        <p class="small">On a Community Edition disc the stages it added are listed too.</p>
+      </div>
+      <p id="stageNotice" class="stage-notice" role="status" aria-live="polite"></p>
+
+      <div class="stage-tabs" role="tablist" aria-label="What to edit">
+        <button id="tabShots" type="button" class="stage-tab" role="tab" aria-selected="true" aria-controls="panelShots">Camera shots</button>
+        <button id="tabEvents" type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="panelEvents" tabindex="-1">Event times</button>
+      </div>
+
+      <section id="panelShots" role="tabpanel" aria-labelledby="tabShots">
+        <div class="shots-layout">
+          <div class="shots-side">
+            <h3 class="stage-subhead">Choose a shot</h3>
+            <div id="shotGroups" class="shot-groups" aria-label="Camera shots"></div>
+          </div>
+
+          <div class="shots-main">
+            <h3 id="shotTitle" class="shot-title">Shot</h3>
+            <p id="shotAbout" class="shot-about" role="status" aria-live="polite">Open a game disc (.bin) to browse camera shots.</p>
+
+            <div class="stage-views">
+              <div class="stage-view-card">
+                <h4>Through the camera</h4>
+                <canvas id="cameraCanvas" class="stage-camera-canvas" width="320" height="240" aria-label="Preview through the camera"></canvas>
+              </div>
+              <div class="stage-view-card">
+                <h4>From above: drag the dots</h4>
+                <canvas id="topCanvas" class="stage-top-canvas" width="320" height="240" tabindex="0" aria-label="View from above. Drag any camera or look-at dot to move it."></canvas>
+                <p class="stage-legend"><span class="legend-dot legend-selected"></span>Selected <span class="legend-dot legend-camera"></span>Camera <span class="legend-dot legend-target"></span>Looks at</p>
+              </div>
+            </div>
+
+            <div class="playback-bar" aria-label="Shot playback">
+              <button id="playBtn" type="button" disabled>Play</button>
+              <div class="playback-scrub-wrap">
+                <label id="scrubLabel" for="scrubBar">Position</label>
+                <input id="scrubBar" type="range" min="0" max="1000" step="1" value="0" disabled>
+                <div id="scrubEnds" class="playback-ends" hidden><span>Player 1 leads</span><span>Player 2 leads</span></div>
+              </div>
+              <span id="keyReadout" class="key-readout">Point -</span>
+              <div id="showForBar" class="show-for-bar" hidden>
+                <span class="show-for-label">This shot follows a dancer. Show it for:</span>
+                <label class="show-for-option" for="showForP1"><input id="showForP1" type="radio" name="showFor" value="1" checked> Player 1</label>
+                <label class="show-for-option" for="showForP2"><input id="showForP2" type="radio" name="showFor" value="2"> Player 2</label>
+              </div>
+              <span id="playbackNote" class="stage-view-note playback-note" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="point-editor">
+              <div class="point-head">
+                <label for="keySelect">Camera point</label>
+                <button id="prevKeyBtn" type="button" disabled aria-label="Previous point">&lt;</button>
+                <select id="keySelect" disabled></select>
+                <button id="nextKeyBtn" type="button" disabled aria-label="Next point">&gt;</button>
+                <button id="addKeyBtn" type="button" disabled>Add point</button>
+                <button id="removeKeyBtn" type="button" disabled>Remove point</button>
+              </div>
+              <div class="point-about">
+                <p class="stage-view-note">A shot is a path of points. The camera moves from each point to the next.</p>
+                <span id="cameraBytes" class="camera-bytes" aria-live="polite">Free space: -</span>
+              </div>
+              <div class="point-parts">
+                <fieldset id="eyeFields" class="point-part" data-active="true">
+                  <legend>Camera position</legend>
+                  <div class="key-field"><label for="eyeX">Side (X)</label><input id="eyeX" type="number" step="1" disabled></div>
+                  <div class="key-field"><label for="eyeY">Height (Y)</label><input id="eyeY" type="number" step="1" disabled></div>
+                  <div class="key-field"><label for="eyeZ">Depth (Z)</label><input id="eyeZ" type="number" step="1" disabled></div>
+                </fieldset>
+                <fieldset id="targetFields" class="point-part" data-active="false">
+                  <legend id="targetLegend">Looks at</legend>
+                  <div class="key-field"><label for="targetX">Side (X)</label><input id="targetX" type="number" step="1" disabled></div>
+                  <div class="key-field"><label for="targetY">Height (Y)</label><input id="targetY" type="number" step="1" disabled></div>
+                  <div class="key-field"><label for="targetZ">Depth (Z)</label><input id="targetZ" type="number" step="1" disabled></div>
+                </fieldset>
+              </div>
+              <div class="height-control">
+                <label id="pointHeightLabel" for="pointHeightSlider">Camera height</label>
+                <input id="pointHeightSlider" type="range" min="-4000" max="4000" step="10" value="0" disabled>
+                <span id="pointHeightValue" class="key-readout">0</span>
+              </div>
+            </div>
+
+            <details class="stage-more">
+              <summary>Whole shot: tilt, zoom, copy, reverse, restore</summary>
+              <div class="key-fields-extra">
+                <div class="key-field">
+                  <label for="rollDeg">Tilt of this point (degrees)</label>
+                  <input id="rollDeg" type="number" step="any" disabled>
+                  <small id="rollNote">Full turn is 360 degrees.</small>
+                </div>
+                <div class="key-field">
+                  <label for="shotLens">Zoom of the shot (lens)</label>
+                  <input id="shotLens" type="number" step="1" min="0" max="4095" disabled>
+                  <small>0 uses the game's normal lens. A higher number zooms in.</small>
+                </div>
+              </div>
+              <div class="key-actions">
+                <button id="spreadBtn" type="button" disabled>Space points evenly from first to last</button>
+                <button id="reverseBtn" type="button" disabled>Reverse the path</button>
+              </div>
+              <div class="key-actions">
+                <div class="copy-shot-wrap">
+                  <label for="copyShotSelect">Copy this shot over</label>
+                  <select id="copyShotSelect" disabled></select>
+                  <button id="copyShotBtn" type="button" disabled>Copy</button>
+                </div>
+                <button id="restoreShotBtn" type="button" disabled>Restore this shot</button>
+              </div>
+            </details>
+
+            <details class="stage-more">
+              <summary>Preview settings (these do not change the game)</summary>
+              <div class="stage-view-toggle">
+                <input id="showStageModel" type="checkbox" checked>
+                <label for="showStageModel">Show the real stage</label>
+              </div>
+              <p id="cameraViewNote" class="stage-view-note">Only the floor grid, axis marks, and dancer figures are drawn here, not the real stage.</p>
+
+              <div class="dancer-bar" aria-label="Preview dancer positions">
+                <div class="dancer-group">
+                  <span class="dancer-group-title">Where Player 1 stands</span>
+                  <div class="dancer-coords">
+                    <div><label for="p1X">Side (X)</label><input id="p1X" type="number" step="10" value="-500"></div>
+                    <div><label for="p1Z">Depth (Z)</label><input id="p1Z" type="number" step="10" value="0"></div>
+                  </div>
+                </div>
+                <div class="dancer-group">
+                  <span class="dancer-group-title">Where Player 2 stands</span>
+                  <div class="dancer-coords">
+                    <div><label for="p2X">Side (X)</label><input id="p2X" type="number" step="10" value="500"></div>
+                    <div><label for="p2Z">Depth (Z)</label><input id="p2Z" type="number" step="10" value="0"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="tempoPanel" class="tempo-panel" aria-label="Tempo changes">
+                <div class="tempo-controls">
+                  <div class="tempo-start">
+                    <label for="bpmInput">Beats per minute</label>
+                    <input id="bpmInput" type="number" min="20" max="300" step="any" value="120">
+                  </div>
+                  <div class="tempo-start">
+                    <label for="shotStartBeat">Shot starts at beat</label>
+                    <input id="shotStartBeat" type="number" min="1" max="432" step="any" value="1">
+                  </div>
+                  <button id="addTempoChange" type="button">Add tempo change</button>
+                  <span id="tempoReadout" class="tempo-readout" aria-live="polite"></span>
+                </div>
+                <div id="tempoChanges" class="tempo-changes"></div>
+                <p class="small">Tempo changes affect the preview only, so you can see how a shot fits your song. The game plays each song at one tempo, set by its chart in Song Charts.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="panelEvents" role="tabpanel" aria-labelledby="tabEvents" hidden>
+        <p class="stage-events-about">Drag a mark on a ruler, or type its beat. The game decides how many cues an event has and what each one does; here you change when they happen.</p>
+        <p class="stage-legend"><span class="legend-dot legend-selected"></span>Cue <span class="legend-dot legend-target"></span>Effect <span class="legend-dot legend-hold"></span>Hold: when the event ends</p>
+        <div id="eventsMessage" class="import-check" role="status" aria-live="polite" hidden></div>
+        <div id="eventsList" class="events-list"></div>
+      </section>
+
+      <div id="sendBar" class="send-bar" aria-label="Undo changes or send them to the ROM Builder">
+        <div id="editError" class="import-check" role="status" aria-live="polite" hidden></div>
+        <div id="problemBox" class="import-check" role="status" aria-live="polite" hidden>
+          <p>Fix these problems before sending:</p>
+          <ul id="problemList" class="problem-list"></ul>
+        </div>
+        <div class="send-bar-main">
+          <div class="send-bar-actions">
+            <button id="undoBtn" type="button" disabled>Undo</button>
+            <button id="redoBtn" type="button" disabled>Redo</button>
+            <button id="restoreStageBtn" type="button" disabled>Restore the whole stage</button>
+          </div>
+          <span id="changeCount" class="change-count" role="status" aria-live="polite">No stages changed yet</span>
+          <button id="sendToBuilder" type="button" class="primary" disabled>Send to the ROM Builder</button>
+        </div>
+        <div id="sendStatus" class="import-check" role="status" aria-live="polite"></div>
+      </div>
+      <p class="small">In the ROM Builder your stage can replace the one on the disc. On an original North American disc you can also add it as a new version and keep the original: press L1 at the 2-player VERSUS stage select to pick it.</p>
+    </div>
+  </section>
+
+  <section class="bottom-grid">
+    <div>
+      <h2 class="section-title">Scope and current limits</h2>
+      <ul class="stage-notes">
+        <li>Supports the North American Bust a Groove 2 disc (original and Community Edition). On a Community Edition disc you can also replace the camera shots and event times of the stages it added.</li>
+        <li>All camera shots of a stage together must fit in the space they have on the disc. The free space is shown next to the camera points.</li>
+        <li>The preview shows the real stage from your disc, with its dance floor, but standing still. The dancers are simple figures. Untick &ldquo;Show the real stage&rdquo; in the preview settings to see only a floor grid.</li>
+      </ul>
+    </div>
+    <aside class="scope">
+      <h2>Local only</h2>
+      <p>Your game disc (.bin) stays in this browser tab and is shared locally with the other tool pages.</p>
+    </aside>
+  </section>
+</main>
+<footer>BAG2 CE DEVELOPMENT TOOLS <span>Native assets · explicit provenance · browser-local files</span><span>Author: ZippyVirus</span></footer>
+<script src="assets/disc-image.js"></script>
+<script src="assets/bag2-archive-edit.js"></script>
+<script src="assets/local-bust2.js"></script>
+<script src="assets/local-catalog.js"></script>
+<script src="assets/game-file.js"></script>
+<script src="assets/game-version.js"></script><script src="assets/disc-access.js"></script>
+<script src="assets/remembered-files.js"></script>
+<script src="assets/game-files-bar.js"></script>
+<script src="assets/build-queue.js"></script>
+<script src="assets/saved-work.js"></script>
+<script src="assets/saved-work-bar.js"></script>
+<script src="assets/stage-camera.js"></script>
+<script src="assets/stage-events.js"></script>
+<script src="assets/stage-editor-model.js"></script>
+<script src="assets/stage-slots.js"></script>
+<script src="assets/stage-view.js"></script>
+<script src="assets/stage-tempo.js"></script>
+<script src="assets/bag2-model.js"></script>
+<script src="assets/stage-floor.js"></script>
+<script src="assets/stage-mesh.js"></script>
+<script src="assets/zip-writer.js"></script>
+<script src="assets/bag1-stage.js"></script>
+<script src="assets/stage-render.js"></script>
+<script src="assets/stage-editor-scene.js"></script>
+<script src="assets/stage-editor-page.js"></script>
+<script src="assets/site-stats.js"></script><script src="assets/page-tabs.js"></script></body>
+</html>

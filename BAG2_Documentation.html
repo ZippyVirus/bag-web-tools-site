@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48"><link rel="icon" href="icon-192.png?v=3" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to Mod Bust a Groove 2 · BAG Web Tools</title>
+<meta name="description" content="Learn how to mod Bust a Groove 2: change the look, moves, songs and text, then save a copy of your disc and play it. No programming needed."><meta name="author" content="ZippyVirus"><link rel="canonical" href="https://bagwebtools.databebops.com/BAG2_Documentation.html"><meta name="theme-color" content="#bf2325"><meta property="og:type" content="website"><meta property="og:site_name" content="BAG Web Tools"><meta property="og:title" content="Documentation"><meta property="og:description" content="Learn how to mod Bust a Groove 2: change the look, moves, songs and text, then save a copy of your disc and play it. No programming needed."><meta property="og:url" content="https://bagwebtools.databebops.com/BAG2_Documentation.html"><meta property="og:image" content="https://bagwebtools.databebops.com/assets/link-preview.png"><meta property="og:image:alt" content="Bust a Groove 2 logo"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/studio.css"><link rel="stylesheet" href="assets/logo-theme.css"><link rel="stylesheet" href="assets/documentation.css">
+<link rel="stylesheet" href="assets/dark/BAG2_Documentation.css">
+<script src="assets/i18n.js"></script><script src="assets/theme.js"></script>
+</head>
+<body><header class="masthead"><a href="index.html" class="brand"><img src="assets/bag2-logo.webp" alt="Bust a Groove 2"> <span>BAG WEB TOOLS</span></a><nav aria-label="Development tools"><a href="BAG2_Mod_Builder.html">ROM Builder</a><button type="button" class="nav-category" aria-expanded="false" aria-controls="navLevel">Level Editing</button><div id="navLevel" class="nav-editors" role="group" aria-label="Level Editing" hidden><a href="BAG2_Song_Audio.html">Song audio</a><a href="BAG2_Song_Charts.html">Song charts</a><a href="BAG2_Stage_Editor.html">Stage Editor</a></div><button type="button" class="nav-category" aria-expanded="false" aria-controls="navCharacter">Character Editing</button><div id="navCharacter" class="nav-editors" role="group" aria-label="Character Editing" hidden><a href="BAG2_Move_Viewer.html">Character Editor</a><a href="BAG2_Names_Pictures.html">Names &amp; Portraits</a><a href="BAG2_Lettering_Studio.html">Lettering</a></div><a href="BAG_Asset_Studio.html">Asset Exporter</a><a href="BAG2_Documentation.html" aria-current="page">Documentation</a><a href="BAG2_Play_CE.html">Play CE</a><a href="https://discord.gg/y6uJvCR98P" target="_blank" rel="noopener">Get Help</a></nav></header>
+<main class="docs"><div class="issue-line"><span>START HERE</span><span>QUICK START &amp; TUTORIALS</span></div>
+<section class="intro"><div><p class="kicker">NEW TO THIS SITE?</p><h1>Docu<em>mentation</em></h1><p class="lede">Change the look, moves and text of Bust a Groove 2, then save a copy of your disc and play it. No programming needed.</p></div><div class="format-strip"><div><strong>YOU NEED</strong><span>Your own Bust a Groove 2 disc image (.bin) and a computer browser</span></div><div><strong>PRIVATE</strong><span>Your disc stays on your computer. Nothing is uploaded.</span></div><div><strong>SAFE</strong><span>You always save a new copy. Your original file is not changed.</span></div></div></section>
+
+<nav class="doc-toc" aria-label="On this page"><a href="#quick-start">Quick start</a><a href="#goals">What do you want to do?</a><a href="#tutorials">Tutorials</a><a href="#tabs">The tabs</a><a href="#saving">Saving &amp; sharing</a><a href="#problems">Problems</a><a href="#words">Word list</a></nav>
+
+<section id="quick-start" class="doc-section"><h2 class="section-title">Quick start</h2>
+<p>Every change follows the same four steps.</p>
+<ol class="doc-steps">
+<li><b>Open your disc.</b> Go to the <a href="BAG2_Mod_Builder.html">ROM Builder</a> and click <b class="ui">Open your game disc (.bin)</b>. Do this once: the other tabs use the same disc.</li>
+<li><b>Make a change.</b> Replace a picture or costume in the builder, or use another tab for moves and lettering.</li>
+<li><b>Check your list.</b> Everything you add appears in the builder under <b class="ui">My changes</b>. You can remove anything there.</li>
+<li><b>Save and play.</b> Click <b class="ui">Save game disc (.bin)</b>, then <b class="ui">Save .cue file</b>. Keep both files in one folder and open the .cue file in your PlayStation emulator.</li>
+</ol>
+<p class="doc-note"><b>First time?</b> Try <a href="#first-mod">Your first mod: repaint a costume</a>. It uses all four steps.</p>
+<div class="doc-table"><table><caption>What works with your disc</caption><thead><tr><th scope="col">Your disc</th><th scope="col">Look and make changes</th><th scope="col">Save a playable disc</th></tr></thead><tbody>
+<tr><th scope="row">Original North American</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Original Japanese</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Community Edition (CE)</th><td>Yes</td><td>Yes, with replaced models, textures, moves, stages and songs.</td></tr>
+</tbody></table></div></section>
+
+<section id="goals" class="doc-section"><h2 class="section-title">What do you want to do?</h2>
+<ul class="doc-goals">
+<li><a href="BAG2_Play_CE.html"><b>Play the Community Edition</b><span>Approved users only. The launcher makes the disc from your own USA disc</span></a></li>
+<li><a href="#first-mod"><b>Repaint a costume</b><span>Edit its pictures in any paint program</span></a></li>
+<li><a href="#costume"><b>Put a new character in the game</b><span>Use a 3D model (.glb)</span></a></li>
+<li><a href="#animations"><b>Change bones or animations</b><span>Edit a game costume in Blender</span></a></li>
+<li><a href="#moves"><b>Watch or swap dance moves</b><span>See every dancer in 3D</span></a></li>
+<li><a href="#commands"><b>Change button inputs</b><span>Edit what the player has to press</span></a></li>
+<li><a href="#stage"><b>Change a stage's camera</b><span>Camera shots and event times</span></a></li>
+<li><a href="#song"><b>Put your own song in the game</b><span>Music, rests and solos</span></a></li>
+<li><a href="#lettering"><b>Make game lettering</b><span>Write your own text in the game's style</span></a></li>
+<li><a href="#names"><b>Change names, portraits and song titles</b><span>On original and Community Edition discs</span></a></li>
+<li><a href="#voices"><b>Replace a dancer's voices</b><span>Attack, getting hurt, the announcer's name call</span></a></li>
+<li><a href="#files"><b>Take files out of the game</b><span>Or put files back in</span></a></li>
+</ul></section>
+
+<section id="tutorials" class="doc-section"><h2 class="section-title">Tutorials</h2>
+
+<article id="first-mod"><h3>Your first mod: repaint a costume</h3>
+<p>You take a costume picture out of the game, paint on it and put it back.</p>
+<ol class="doc-steps">
+<li>Open the <a href="BAG2_Mod_Builder.html">ROM Builder</a> and click <b class="ui">Open your game disc (.bin)</b>. Wait until the page names your version of the game.</li>
+<li>In panel 02, <b class="ui">What to replace</b>, stay on <b class="ui">Dancers</b>. Pick a dancer and a costume, then click one of the textures in the list.</li>
+<li>In panel 03, <b class="ui">Import</b>, click <b class="ui">Download as PNG</b>.</li>
+<li>Paint on the PNG in any paint program. Keep the same width and height, and save it as PNG.</li>
+<li>Back in panel 03, choose your PNG under <b class="ui">SELECT YOUR FILE</b>. Leave <b class="ui">Keep the game's palette (safe)</b> selected and look at the preview.</li>
+<li>Click <b class="ui">Add to my changes</b>.</li>
+<li>In panel 05, click <b class="ui">Save game disc (.bin)</b>, then <b class="ui">Save .cue file</b>. Open the .cue file in your emulator and pick that dancer and costume.</li>
+</ol>
+<details><summary>My colours look wrong</summary><p>Game pictures use a small, fixed set of colours, called a palette. Your picture is matched to the nearest colours in it. To use other colours, choose <b class="ui">New palette for this texture's colour row</b>. Other parts of the costume that share that colour row can change too.</p></details>
+</article>
+
+<article id="costume"><h3>Put a 3D model in the game</h3>
+<p>Use a character you made or downloaded, or edit one of the game's own costumes. The model must be a .glb file.</p>
+<ol class="doc-steps">
+<li>Open your disc in the <a href="BAG2_Mod_Builder.html">ROM Builder</a> and go to panel 04, <b class="ui">Costume from a 3D model (.glb)</b>.</li>
+<li>Under <b class="ui">Costume slot</b>, choose the costume you want to replace.</li>
+<li>Choose your .glb file and click <b class="ui">Check</b>. A character that is not from the game is fitted to the dancer automatically.</li>
+<li>Look at the 3D preview. If it needs work, change <b class="ui">Size</b> or <b class="ui">Turn the model</b> and click <b class="ui">Fit again</b>.</li>
+<li>If the model has no skeleton, the site guesses the joints. When an arm or leg bends in the wrong place, open <b class="ui">Move the joints</b>, drag the dots to the right places and click <b class="ui">Fit with these joints</b>.</li>
+<li>If the pictures on the model are too dark or too light, change <b class="ui">Picture brightness</b> and check again. <b class="ui">Automatic</b> doubles the brightness when the file looks like it came from a PS1 game.</li>
+<li>If skin or other plain colours look too white on the stage, choose <b class="ui">80%</b> or <b class="ui">70%</b> in <b class="ui">Plain colour brightness</b> and check again.</li>
+<li>If parts of the body are missing, set <b class="ui">See-through parts</b> to <b class="ui">Make all solid</b> and check again. If a part that should be open is filled in, choose <b class="ui">As in the file</b>.</li>
+<li>Read the report. It says what was changed to make the model fit, and what to fix if it cannot be used.</li>
+<li>Click <b class="ui">Add to my changes</b>, then save your disc in panel 05.</li>
+</ol>
+<details><summary>Edit one of the game's costumes in Blender</summary><ol class="doc-steps">
+<li>Choose the costume slot and click <b class="ui">Download this costume (.glb)</b>.</li>
+<li>In Blender, use File &gt; Import &gt; glTF 2.0. Change the shape or the pictures.</li>
+<li>Do not rename, add or delete bones. You can move them: see <a href="#animations">Change bones or animations</a>.</li>
+<li>Use File &gt; Export &gt; glTF 2.0 and choose the .glb format. Then follow the steps above with that file.</li>
+</ol></details>
+<details><summary>Tips for a good result</summary><ul>
+<li>Pick a dancer with about the same body shape as your model.</li>
+<li>Models with few faces work best. The PlayStation has little memory.</li>
+<li>Some costumes share a model or pictures. The page tells you which others will change too.</li>
+</ul></details>
+</article>
+
+<article id="animations"><h3>Change bones or animations in Blender</h3>
+<p>Give a dancer longer legs, a bigger head or a new dance. Start from a costume of the game.</p>
+<ol class="doc-steps">
+<li>In panel 04 of the <a href="BAG2_Mod_Builder.html">ROM Builder</a>, choose the <b class="ui">Costume slot</b> and click <b class="ui">Download this costume (.glb)</b>. The file contains the costume's animations.</li>
+<li>In Blender, set the frame rate to 30 first (Output tab, Format, Frame Rate). The game's animations run at 30. Then use File &gt; Import &gt; glTF 2.0.</li>
+<li>To change the body, move bones in Edit Mode and make the model fit them. To change a dance, edit the keyframes of its animation.</li>
+<li>Use File &gt; Export &gt; glTF 2.0, choose .glb and leave Animation switched on.</li>
+<li>Choose that file in panel 04. Keep <b class="ui">Use moved bones</b> and <b class="ui">Use animations from this file</b> switched on, and click <b class="ui">Check</b>.</li>
+<li>Read the report and look at the 3D preview. Click <b class="ui">Add to my changes</b> and save your disc.</li>
+</ol>
+<details><summary>What I must not change</summary><ul>
+<li>Do not add, delete or rename bones, or give them another parent. The game knows them by number.</li>
+<li>Keep the animation names, such as clip_012. The number tells the site which animation to replace.</li>
+</ul></details>
+<details><summary>The report says it does not fit in memory</summary><p>Shorten or remove some of the animations you edited, or use fewer faces. An animation that is not in the file keeps its original version.</p></details>
+</article>
+
+<article id="moves"><h3>Watch and swap dance moves</h3>
+<ol class="doc-steps">
+<li>Open <a href="BAG2_Move_Viewer.html">Character Editor</a>. If you have not opened your disc yet, do it in panel 01.</li>
+<li>Pick a dancer in panel 02 and a move in panel 04. Click <b class="ui">Play</b> to watch it.</li>
+<li>To replace the move you picked, scroll down to <b class="ui">Change this slot</b>.</li>
+<li>Choose a dancer under <b class="ui">Take a clip from</b>, then a <b class="ui">Clip</b>. Click <b class="ui">Preview it here</b> to see it first.</li>
+<li>Click <b class="ui">Put it in this slot</b>. If the clip is too big for the slot, use a shorter clip or cut it.</li>
+<li>Go to the <a href="BAG2_Mod_Builder.html">ROM Builder</a> and save your disc. Your move changes are included automatically.</li>
+</ol>
+<p id="add-dances">On an original North American disc you can also keep the original dances and give your new ones to an added costume. In the ROM Builder, panel 00 shows a card named <b class="ui">Dances</b> for each costume whose moves you changed. Type a name and click <b class="ui">Add as new costume</b>, or click the button that names a costume you added before. In the game, press SQUARE at Character Select to pick it. The dancer's ending keeps the original dances.</p>
+<p class="doc-note">The <b class="ui">Commands</b> tab shows each dancer's sequences per level and all moves. The <b class="ui">Play</b> tab follows the Options theme when the music is on in Options.</p>
+<p class="doc-note">To turn the dancer, right-drag with the mouse or use one finger. Scroll or pinch to zoom.</p>
+<details><summary>Practice a dancer's commands</summary><p>Open your disc, pick a dancer and open the <b class="ui">Play</b> tab in panel 04. Click <b class="ui">Start practice</b>. Press the buttons shown under the dancer, the last one on beat 4. The keys are W, A, S and D for the arrows, I for triangle, J for square, K for cross and L for circle. On a phone, use the buttons under the dancer. It works with North American and Community Edition discs.</p></details>
+<details id="test-a-song"><summary>Play a song, or test your own</summary><p>Your own song: click <b class="ui">Test this song in Character Editor</b> on the Song Audio tab, or <b class="ui">Test this chart in Character Editor</b> on the Song Charts tab. The <b class="ui">Play</b> tab opens with that song. You do not need to save a file first.</p><p>Any other song: in the <b class="ui">Play</b> tab, set <b class="ui">Play with</b> to <b class="ui">Song</b> and pick one. The list has the songs you sent to the builder and the songs on your disc. <b class="ui">Open a song file</b> opens a song .zip from the Song Audio tab.</p><p>Click <b class="ui">Start practice</b>. The commands follow the song's chart. When it is the other player's turn, you press nothing. <b class="ui">Play as</b> changes which player you are, and <b class="ui">Start at bar</b> skips ahead. Your score stays on the screen when the song ends.</p></details>
+</article>
+
+<article id="commands"><h3>Change button inputs</h3>
+<ol class="doc-steps">
+<li>Open <a href="BAG2_Move_Viewer.html">Character Editor</a> and open your game disc (.bin) in panel 01.</li>
+<li>Pick a Bust a Groove 2 dancer in panel 02 and open the <b class="ui">Commands</b> tab in panel 04.</li>
+<li>Pick a move in a sequence, under <b class="ui">All moves</b>, or inside <b class="ui">All commands of this dancer</b>. Its button inputs appear under <b class="ui">Inputs</b> from left to right.</li>
+<li>Choose <b class="ui">Easy</b>, <b class="ui">Normal</b> or <b class="ui">Mix</b>, click a step and choose another button, or use <b class="ui">+ Add step</b> and <b class="ui">Remove step</b>.</li>
+<li>Click <b class="ui">Simulate</b> to try the move in the <b class="ui">Play</b> tab, or click <b class="ui">Simulate</b> on a sequence to watch it in the <b class="ui">Simulator</b> with your edited inputs.</li>
+<li>Click <b class="ui">Send changes to the ROM Builder</b>.</li>
+<li>In the <a href="BAG2_Mod_Builder.html">ROM Builder</a>, add the changes from panel 00, <b class="ui">Sent from other tools</b>, and save your disc.</li>
+</ol>
+<p class="doc-note">The ROM Builder can refuse inputs that are longer than the original or shared with another command, unless the same inputs already exist for that dancer.</p>
+</article>
+
+<article id="stage"><h3>Change a stage's camera and event times</h3>
+<ol class="doc-steps">
+<li>Open the <a href="BAG2_Stage_Editor.html">Stage Editor</a>, open your disc and choose a stage.</li>
+<li>Pick a camera shot in the list. The left picture shows it through the camera, the right picture shows it from above.</li>
+<li>Drag a dot in the view from above, or type numbers for the camera, the point it looks at, the tilt and the lens.</li>
+<li>Under <b class="ui">Events</b>, drag a dot (a cue) to another beat to make it happen earlier or later.</li>
+<li>Click <b class="ui">Send to the ROM Builder</b>. In the builder, add the stage from panel 00, <b class="ui">Sent from other tools</b>, and save your disc.</li>
+</ol>
+<p id="add-stage">On an original North American disc you can also keep the original stage and add yours as another version of it. In the ROM Builder, type a name under <b class="ui">Name in the game</b> and click <b class="ui">Add as a new stage version</b>. In the game, start a 2-player VERSUS match and press L1 at the stage select to step through the versions of a stage. The camera shots and event times are yours; the look and the song stay the same. Other game modes use the original stage.</p>
+<p class="doc-note">The page shows the real stage from your disc standing still, with its dance floor, and simple figures for the dancers. The game decides how many cues an event has and what each one does.</p>
+</article>
+
+<article id="song"><h3>Put your own song in the game</h3>
+<p>Your song replaces one of the 12 stage songs on an original North American disc, or any song on a Community Edition disc. The page finds the speed, the rests and places for solos. On a Community Edition disc, each song has its own length limit based on its space on the disc.</p>
+<ol class="doc-steps">
+<li>In <a href="BAG2_Song_Audio.html">Song audio</a>, open your disc in step 1 and choose the song to replace.</li>
+<li>Open your music file in step 2. Step 3 appears. WAV, MP3, OGG, FLAC and M4A work.</li>
+<li>If the song is too long, set <b class="ui">Trim start</b> and <b class="ui">Trim end</b> in step 3 and click <b class="ui">Cut song to trim</b>.</li>
+<li>In step 3, click <b class="ui">Play with beat click</b>. The clicks must fall on the beat of the music.</li>
+<li>Check the rests and the solos. Open <b class="ui">Dance sections</b> to see each part of the dance. Change what you do not like.</li>
+<li>Click <b class="ui">Send to the ROM Builder</b>. In the builder, add the song from panel 00, <b class="ui">Sent from other tools</b>, and save your disc.</li>
+</ol>
+<p>On an original North American disc you can also keep all the game's songs and add yours as an extra one, up to 8. In the ROM Builder, type a name under <b class="ui">Name in the game</b> and click <b class="ui">Add as a new song</b>. In the game, start a 2-player VERSUS match and press SQUARE at the stage select to step through the added songs. The song select is added to the disc with your songs. To leave it out, untick <b class="ui">Add the song select to 2-player VERSUS</b> under My changes; the songs are then stored on the disc, but the game cannot pick them.</p>
+<p>On an original North American disc you can also play VERSUS against the computer. In the ROM Builder, tick <b class="ui">Add a computer opponent to 2-player VERSUS</b> under My changes and save your disc; no other change is needed. In the game, start VERSUS with one controller: player 1 picks both dancers, and the computer dances for player 2. At Character Select, L1 and R1 change the computer's level from 10 to 100. A second player can join with any button on controller 2. With this option the disc has room for 19 added costumes, songs and stages instead of 43. It is off unless you tick it.</p>
+<details><summary>Which number is which stage?</summary><p>The game uses the same number for a stage, its song and its chart.</p>
+<div class="doc-table"><table id="stageNumbers"><thead><tr><th scope="col">Number</th><th scope="col">Stage</th><th scope="col">Song</th></tr></thead><tbody>
+<tr><td>0</td><td>Heat</td><td>The Heat Is On</td></tr><tr><td>1</td><td>Strike</td><td>Here Comes Trouble</td></tr><tr><td>2</td><td>Comet</td><td>Magic Tower</td></tr>
+<tr><td>3</td><td>Tsutomu</td><td>Got to Be Happy</td></tr><tr><td>4</td><td>Kelly</td><td>Moon Light Party</td></tr><tr><td>5</td><td>Shorty</td><td>Happy Heart in the Sunshine</td></tr>
+<tr><td>6</td><td>Pander</td><td>Enka 1</td></tr><tr><td>7</td><td>Kitty-N</td><td>Hello Kitty</td></tr><tr><td>8</td><td>Hiro</td><td>Let the Music Take Control</td></tr>
+<tr><td>9</td><td>Bi-O</td><td>Zombie Hopper</td></tr><tr><td>10</td><td>Capoeira</td><td>Allegretto Break</td></tr><tr><td>11</td><td>Robo-Z</td><td>Acid-Line</td></tr>
+</tbody></table></div></details>
+<details><summary>The clicks do not fit the music</summary><ul>
+<li>Clicks twice as fast or half as fast as the beat: use <b class="ui">Half</b> or <b class="ui">Double</b>.</li>
+<li>The beat fits, but bars start in the wrong place: use <b class="ui">One beat earlier</b> or <b class="ui">One beat later</b>. The page often needs help with this.</li>
+<li>If you know the exact speed, type it under <b class="ui">Tempo (BPM)</b>.</li>
+</ul></details>
+<details><summary>What are rests and solos?</summary><p>In a rest, nobody dances. In a solo, only one player dances. Solos in the original songs last 8, 16 or 20 beats.</p></details>
+<details><summary>What do the numbers in Dance sections mean?</summary><p>Each number is the length of that section in beats. 4 beats are 1 bar, so 16 is 4 bars. The song plays the sections from top to bottom.</p></details>
+<details><summary>Change only the rests and solos of a game song</summary><p>Use <a href="BAG2_Song_Charts.html">Song charts</a>. Open your disc, choose the song, change its sections, click <b class="ui">Apply to this chart</b> and then <b class="ui">Send to the ROM Builder</b>. In the builder, click <b class="ui">Add to my changes</b> in panel 00 and save your disc. The builder asks for your disc again when you save. The section lengths must add up to the beats of the song.</p></details>
+</article>
+
+<article id="lettering"><h3>Make game lettering</h3>
+<ol class="doc-steps">
+<li>Open <a href="BAG2_Lettering_Studio.html">Lettering</a> and type under <b class="ui">Your text</b>.</li>
+<li>Under <b class="ui">Texture preset</b>, choose where the text belongs, such as a menu heading or a name on the character select screen.</li>
+<li>For the real game colours, open a North American or Community Edition disc.</li>
+<li>To use it as a picture, click <b class="ui">Download PNG (4×)</b>. To use it in the game, click <b class="ui">Send to the ROM Builder</b>.</li>
+</ol>
+<p id="add-lettering">On an original North American disc your text can also name a costume you added. Add the costume in the ROM Builder first. Then pick it on the lettering's card in panel 00 and click <b class="ui">Use as VERSUS name</b> or <b class="ui">Use as name in a match</b>.</p>
+<details><summary>The builder cannot find a place for my lettering</summary><p>Lettering can only replace a game picture with the same size and the same place in video memory. Set these under <b class="ui">Texture placement</b>. New text in a new place needs changes to the game's code, which this site does not make.</p></details>
+</article>
+
+<article id="names"><h3>Change names, portraits and song titles</h3>
+<p>This works with an unmodified original North American disc and with the newest version of Community Edition. Song titles can be changed on Community Edition only, because the original game shows no song title in a match.</p>
+<ol class="doc-steps">
+<li>Open <a href="BAG2_Names_Pictures.html">Names &amp; Portraits</a> and choose your game disc (.bin).</li>
+<li>Under <b class="ui">Dancers</b>, choose a dancer. You see the name plates, portraits and icons the game uses for them.</li>
+<li>Replace a picture with your own PNG, JPG or WebP file. The page shows how it will look in the game.</li>
+<li>On a Community Edition disc, you can also type a new song title under <b class="ui">Songs</b>. The page shows it in the game's lettering, and how many letters there is room for.</li>
+<li>Click <b class="ui">Send to the ROM Builder</b>. In the builder, add the changes from panel 00, <b class="ui">Sent from other tools</b>, and save your disc.</li>
+</ol>
+<p class="doc-note">Some costumes use the same picture. When you change one, the page shows which others change with it. All song titles share one small space on the disc, so a long title can make the others' room smaller.</p>
+<details><summary>My own song still shows the old title</summary><p>A song from Song audio brings its own title. If the disc has no room for that title, the builder keeps the old one, saves the disc and tells you. Try a shorter title.</p></details>
+</article>
+
+<article id="voices"><h3>Replace a dancer's voices</h3>
+<p>This works with an original North American disc and with Community Edition.</p>
+<ol class="doc-steps">
+<li>Open the <a href="BAG2_Move_Viewer.html">Character Editor</a>, choose your game disc (.bin) and pick a dancer.</li>
+<li>Open the <b class="ui">Voices</b> tab. Click <b class="ui">Play</b> to hear a voice, for example the attack or the announcer saying the name.</li>
+<li>Choose your own recording for it. <b class="ui">Play new</b> lets you hear it.</li>
+<li>Under <b class="ui">Change the voices of</b>, choose all costumes or only one.</li>
+<li>Click <b class="ui">Send to the ROM Builder</b>. In the builder, add the change from panel 00, <b class="ui">Sent from other tools</b>, and save your disc.</li>
+</ol>
+<p class="doc-note">The new recordings share the space of the old ones. Short recordings sound best: a long one is stored at a lower quality so that it fits.</p>
+</article>
+
+<article id="files"><h3>Take files out of the game, or put them back</h3>
+<ol class="doc-steps">
+<li>In the <a href="BAG2_Mod_Builder.html">ROM Builder</a>, use panel 02 to pick a dancer or stage part. <b class="ui">Any row</b> lists everything in the game archive.</li>
+<li>In panel 03, click <b class="ui">Download this file</b>, or <b class="ui">Download as PNG</b> for a picture.</li>
+<li>To put a file back, pick the same part, choose your file and click <b class="ui">Add to my changes</b>.</li>
+</ol>
+<p class="doc-note">To save many files at once, open <a href="BAG_Asset_Studio.html">Asset Exporter</a>, choose your disc and click a button in the table. <b class="ui">Everything</b> puts all of them in one .zip.</p>
+<p class="doc-note">Use <b class="ui">Single files</b> on the same page to look inside other game archives or to pack one file with a name and type to share it.</p>
+</article></section>
+
+<section id="tabs" class="doc-section"><h2 class="section-title">The tabs</h2>
+<p>Each tab makes one kind of change. The builder puts them together. Switching tabs keeps your work open.</p>
+<dl class="doc-defs">
+<dt><a href="BAG2_Mod_Builder.html">ROM Builder</a></dt><dd>The main page. Open your disc, replace pictures, models, stages and costumes, and save the finished disc.</dd>
+<dt><a href="BAG2_Song_Audio.html">Song audio</a></dt><dd>Prepare your own music and find its speed, rests and solos.</dd>
+<dt><a href="BAG2_Song_Charts.html">Song charts</a></dt><dd>See and change when each player dances in a song.</dd>
+<dt><a href="BAG2_Move_Viewer.html">Character Editor</a></dt><dd>Watch every dancer and move in 3D, with or without a <b class="ui">Floor</b>. Swap moves, edit button inputs and replace voices.</dd>
+<dt><a href="BAG2_Stage_Editor.html">Stage Editor</a></dt><dd>Change the camera shots of a stage and the moments its events happen.</dd>
+<dt><a href="BAG2_Lettering_Studio.html">Lettering</a></dt><dd>Turn your text into a picture in the style of the game.</dd>
+<dt><a href="BAG2_Names_Pictures.html">Names &amp; Portraits</a></dt><dd>Change name plates, portraits and icons on an original North American or Community Edition disc, and song titles on a Community Edition disc.</dd>
+<dt><a href="BAG_Asset_Studio.html">Asset Exporter</a></dt><dd>Save all models, animations, stages, textures, moves, songs or original files of your games in one .zip. For advanced users: look inside game archives and pack single files to share.</dd>
+
+<dt><a href="BAG2_Play_CE.html">Play CE</a></dt><dd>Download the launcher that turns your original North American disc into the newest Community Edition. Only a handful of approved users can unlock it.</dd>
+<dt><a href="https://discord.gg/y6uJvCR98P" target="_blank" rel="noopener">Get Help</a></dt><dd>Opens our Discord server in a new browser tab. Ask questions and report problems there.</dd>
+</dl></section>
+
+<section id="saving" class="doc-section"><h2 class="section-title">Saving &amp; sharing</h2>
+<p class="doc-note"><b>Your unfinished work is kept in this browser.</b> After a reload, the builder's My changes, Song audio, Song charts, Character Editor, Lettering and the Asset Exporter continue where you stopped. The builder, Song charts, Character Editor and the Asset Exporter show the work again when the same disc is open. Where a page shows <b class="ui">Start over</b>, that button deletes the kept work.</p>
+<p class="doc-note doc-warn"><b>Still save the work you want to keep.</b> Clearing your browser data, or using a private window or another computer, loses it. In the builder, click <b class="ui">Save mod file (.bust2)</b>, and use <b class="ui">Load a mod file</b> to continue later. Song audio does not keep songs over 150 MB.</p>
+<div class="doc-table"><table><caption>Which save button do I need? All but the first are under <b class="ui">Other files</b>.</caption><thead><tr><th scope="col">I want to</th><th scope="col">Button</th></tr></thead><tbody>
+<tr><td>Play my changes</td><td><b class="ui">Save game disc (.bin)</b> and <b class="ui">Save .cue file</b></td></tr>
+<tr><td>Continue later, or give my work to someone with the same game version</td><td><b class="ui">Save mod file (.bust2)</b></td></tr>
+<tr><td>Prepare changes for the Community Edition</td><td><b class="ui">Download mod package</b></td></tr>
+<tr><td>Get only the changed game archive, for other tools</td><td><b class="ui">Save BUST2.BIN only (does not boot)</b></td></tr>
+</tbody></table></div>
+<p>Share mod files, not discs: a saved disc contains the whole game.</p>
+<p>Your game files are never uploaded. This site counts page visits with Cloudflare Web Analytics, which uses no cookies.</p></section>
+
+<section id="problems" class="doc-section"><h2 class="section-title">Problems</h2>
+<details><summary>The site does not accept my disc</summary><p>Choose the large .bin file, not only the .cue file. It must be Bust a Groove 2 or the Japanese version, Bust a Move 2. If your disc is in a .zip or .7z file, unpack it first. A .chd file must be converted to .bin.</p></details>
+<details><summary>Save game disc is grey</summary><p>Open your disc and add at least one change first. Custom songs work on original North American and Community Edition discs (not Japanese discs). The note below the buttons tells you the reason and what to do next.</p></details>
+<details><summary>The page asks for my disc again</summary><p>After a reload the site still knows the game data but not the whole disc. Choose the same .bin file again and the save continues.</p></details>
+<details><summary>My saved game does not start</summary><p>Open the .cue file, with the .bin in the same folder and its name unchanged. The file from <b class="ui">Save BUST2.BIN only (does not boot)</b> is one part of the game and cannot be played.</p></details>
+<details><summary>I see no change in the game</summary><p>Check that you picked the same dancer and costume, and that your emulator opened the new file. Start the game from the beginning: an old save state brings back the old pictures.</p></details>
+<details><summary>What can I replace on a Community Edition disc?</summary><p>Every dancer listed after you open the disc: the 3D models and textures of all costumes (also the third costumes of Comet, Bi-O and Frida), the Fever dances, the ending models of the original dancers and the dancers' stages. Anything without a name is under <b class="ui">Any row</b>. To play it, click <b class="ui">Save game disc (.bin)</b>. The disc has a few megabytes of free space, so many large replacements may not fit; the page tells you by how much. Everything else on the disc stays as it is. <b class="ui">Download mod package</b> is for sending your work to the Community Edition team.</p></details>
+<details><summary>Why can I not save something from a Community Edition disc?</summary><p>New dancers, costumes, pictures and stages in the Community Edition belong to the people who made them. You can look at them and replace them, but this site does not save them as files. Everything from the original game can be saved as before.</p></details>
+<details><summary>Can I add songs, stages or extra dancers?</summary><p>On an original North American disc, you can add new costumes in the ROM Builder with <b class="ui">Add as new costume</b>, then press SQUARE at Character Select in the game to step through them. To give a new costume its own name during a match, click <b class="ui">Name in a match…</b> beside it in the list of changes and choose a picture. The buttons beside it give a new costume its own picture and name on the VERSUS screen and its own picture at Character Select. The big name at Character Select stays the dancer's, and the new costume's name is written at the bottom of that screen. The VERSUS screen turns player 2's picture around, as the game does with its own, so letters in it read backwards there. When both players pick the same new costume, player 2 dances in the original one. You can add up to 8 songs with <b class="ui">Add as a new song</b>; press SQUARE at the stage select of a 2-player VERSUS match to pick one. A new costume can have <a href="#add-dances">its own dances</a>, and a changed stage can be added as <a href="#add-stage">another version of that stage</a>. New costumes, songs and stage versions share 43 places on the disc. The game shows their names in capital letters. New dancers cannot be added. On a Community Edition disc, everything is replaced, except that new costumes for some dancers can be added under <a href="BAG2_Names_Pictures.html">Names &amp; Portraits</a>. You can <a href="#song">replace a song with your own</a> on an original North American or Community Edition disc; custom songs, new songs, new costumes and new stage versions are saved on the disc copy, not in the .bust2 mod file.</p></details>
+<details><summary>Something says "Not included in this version of the site."</summary><p>That part needs game data the site does not provide, such as the dancers from Bust a Groove and Dance Summit 2001. Everything made from your own disc still works.</p></details>
+</section>
+
+<section id="words" class="doc-section"><h2 class="section-title">Word list</h2>
+<dl class="doc-defs">
+<dt>.bin and .cue</dt><dd>A copy of a game disc. The .bin holds the game, and the small .cue tells the emulator how to read it.</dd>
+<dt>BUST2.BIN</dt><dd>One big file inside the disc with the dancers, stages, pictures and moves. This site changes that file for you.</dd>
+<dt>Community Edition (CE)</dt><dd>A fan-made version of Bust a Groove 2 with extra content.</dd>
+<dt>Texture</dt><dd>A picture used in the game, such as the clothes on a dancer. The game's own format is called TIM.</dd>
+<dt>Clip and slot</dt><dd>A clip is one animation. A slot is the place where the game looks for it, such as "win pose".</dd>
+<dt>BPM</dt><dd>Beats per minute: the speed of a song.</dd>
+<dt>Chart</dt><dd>The plan of a song: when both players dance, when one has a solo and when nobody dances.</dd>
+<dt>.glb</dt><dd>A common file type for 3D models. Blender can open and save it.</dd>
+<dt>.bust2</dt><dd>This site's own file type for mods and single game files.</dd>
+<dt>Row</dt><dd>One numbered entry in BUST2.BIN. You only need this under Any row.</dd>
+</dl></section>
+</main><footer>BAG2 CE DEVELOPMENT TOOLS <span>Native assets · explicit provenance · browser-local files</span><span>Author: ZippyVirus</span></footer>
+<script src="assets/documentation.js"></script><script src="assets/profile-headings.js"></script><script src="assets/site-stats.js"></script><script src="assets/page-tabs.js"></script></body></html>

@@ -1,0 +1,16 @@
+{
+ "maps": [
+  {
+   "archive_sha256": "2d222a75368d6ab5171251aa38394480e9214ae9a7936cec00436968c3842116",
+   "exe_sha256": "2f8235642209dfd83276f5a2edb56d0289a888a875772f1347fbaaf3c4a408fd",
+   "build": "0d85804b",
+   "file": "2d222a75368d6ab5171251aa38394480e9214ae9a7936cec00436968c3842116.json"
+  },
+  {
+   "archive_sha256": "e2d32cf59ea7b911d18ec945000f58378b01852ba89b90745dab34aeb1be0cf5",
+   "exe_sha256": "9b30dfd0b3a9c1caf30397d83ea718b2638931004dd12c1518aeaea68a5d22ab",
+   "build": "original-usa",
+   "file": "e2d32cf59ea7b911d18ec945000f58378b01852ba89b90745dab34aeb1be0cf5.json"
+  }
+ ]
+}

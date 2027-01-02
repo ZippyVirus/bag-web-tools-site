@@ -1,0 +1,3620 @@
+{
+ "format": "bag2-added-content",
+ "version": 1,
+ "disc": "Bust A Groove 2 (USA) SLUS-01159, untouched",
+ "files": {
+  "SLUS_011.59": {
+   "first_sector": 24,
+   "bytes": 323584,
+   "sha256": "9b30dfd0b3a9c1caf30397d83ea718b2638931004dd12c1518aeaea68a5d22ab"
+  },
+  "BUST2.BIN": {
+   "first_sector": 182,
+   "bytes": 80300032,
+   "sha256": "e2d32cf59ea7b911d18ec945000f58378b01852ba89b90745dab34aeb1be0cf5"
+  },
+  "DUMMY.BIN": {
+   "first_sector": 246729,
+   "bytes": 27648000,
+   "sha256": null
+  }
+ },
+ "edits": [
+  {
+   "file": "SLUS_011.59",
+   "offset": 64596,
+   "address": "8001F454",
+   "old": "68efbd278410b1af218880001200a427212800004e0006240180023c8010b0af9410bfaf9010b4af8c10b3af8810b2afb402492400002381010027811000a3a31100a7a3732d010c1000b02721200002572d010c212820020680033c6000a227219860006010b1277810b2271000a4930680143c0b008010f0e762ac9fff82241a00422c02004010e0008224000002a2010010260000049200000000f8ff80149fff82241000a4270180053c572d010cb802a52421202002f303010c1000a527010042240200422cfbff4014212020020200042421282002d70f010c2130000002000424f0e7658e9b12010c80000624010004240213010c21284002fdff401c01000424ecff401421202002f0e7648e2d7e000c00000000e7ff4010212020020680103cf8e7102621200002f0e7658e6010a28f6410a38f6810a78f6c10a88f7010a98f7410aa8fb00f0624d8e782aed8e78226040043ac080047ac0c0048ac100049ac0e7c000c14004aac0400028e9410bf8f9010b48ff0e770ae8c10b38f8810b28f8410b18f8010b08f0800e0039810bd27",
+   "new": "325f063ce8ffbd274446c62402000524252000001400bfaf397d000c1000b0af0880053c0580043cb00f0624c0f6a534f8e784340e7c000c0980103c4431023c7006038e4144422408006214495f063c7806058e7406048e397d000c4442c62458be0526f87d000cc0f604261400bf8f0580023cf8e742340680033c1000b08ff0e762ac0400428c0800e0031800bd27c8ffbd272400b5af2000b4af1000b0af0280143c0980103c0680153c3000beaf2c00b7af2800b6af1c00b3af1800b2af1400b1af3400bfaf2588c000c0920400c09a0500d4f59426d8e7b5260680163cc0361726c0f61e2625288002f303010c2520a002010042240200422cfbff401425288002c83612aecc3613ae2528c003252000007a7d000cf0e7d7ae252800000213010c01000424fdff401c25280000eeff4014252880020880023cc0f642340000428c00000000e8ff5114000000003400bf8f3000be8f2c00b78f2800b68f2400b58f2000b48f1c00b38f1800b28f1400b18f1000b08f0800e0033800bd275c42555354322e42494e3b310000000000000000",
+   "why": "Archive_OpenToc: also installs the module"
+  },
+  {
+   "file": "SLUS_011.59",
+   "offset": 149432,
+   "address": "80033FB8",
+   "old": "7a7d000c",
+   "new": "962f020c",
+   "why": "call of 8001F5E8 to vector 0"
+  },
+  {
+   "file": "SLUS_011.59",
+   "offset": 149728,
+   "address": "800340E0",
+   "old": "7a7d000c",
+   "new": "962f020c",
+   "why": "call of 8001F5E8 to vector 0"
+  },
+  {
+   "file": "SLUS_011.59",
+   "offset": 150192,
+   "address": "800342B0",
+   "old": "7a7d000c",
+   "new": "962f020c",
+   "why": "call of 8001F5E8 to vector 0"
+  },
+  {
+   "file": "SLUS_011.59",
+   "offset": 150516,
+   "address": "800343F4",
+   "old": "7a7d000c",
+   "new": "962f020c",
+   "why": "call of 8001F5E8 to vector 0"
+  },
+  {
+   "file": "SLUS_011.59",
+   "offset": 149456,
+   "address": "80033FD0",
+   "old": "a77d000c",
+   "new": "982f020c",
+   "why": "call of 8001F69C to vector 1"
+  },
+  {
+   "file": "SLUS_011.59",
+   "offset": 149744,
+   "address": "800340F0",
+   "old": "a77d000c",
+   "new": "982f020c",
+   "why": "call of 8001F69C to vector 1"
+  },
+  {
+   "file": "SLUS_011.59",
+   "offset": 150216,
+   "address": "800342C8",
+   "old": "a77d000c",
+   "new": "982f020c",
+   "why": "call of 8001F69C to vector 1"
+  },
+  {
+   "file": "SLUS_011.59",
+   "offset": 150540,
+   "address": "8003440C",
+   "old": "a77d000c",
+   "new": "982f020c",
+   "why": "call of 8001F69C to vector 1"
+  },
+  {
+   "file": "BUST2.BIN",
+   "offset": 520872,
+   "address": "8009015C",
+   "old": "1347020c",
+   "new": "9a2f020c",
+   "why": "call of 80091C4C to vector 2"
+  },
+  {
+   "file": "BUST2.BIN",
+   "offset": 520908,
+   "address": "80090180",
+   "old": "1347020c",
+   "new": "9a2f020c",
+   "why": "call of 80091C4C to vector 2"
+  },
+  {
+   "file": "BUST2.BIN",
+   "offset": 521328,
+   "address": "80090324",
+   "old": "2e52020c",
+   "new": "9c2f020c",
+   "why": "call of 800948B8 to vector 3"
+  },
+  {
+   "file": "BUST2.BIN",
+   "offset": 526908,
+   "address": "800918F0",
+   "old": "6646020c",
+   "new": "9e2f020c",
+   "why": "call of 80091998 to vector 4"
+  },
+  {
+   "file": "BUST2.BIN",
+   "offset": 526468,
+   "address": "80091738",
+   "old": "6646020c",
+   "new": "9e2f020c",
+   "why": "call of 80091998 to vector 4"
+  },
+  {
+   "file": "BUST2.BIN",
+   "offset": 518468,
+   "address": "8008F7F8",
+   "old": "ad49020c",
+   "new": "a02f020c",
+   "why": "call of 800926B4 to vector 5"
+  },
+  {
+   "file": "BUST2.BIN",
+   "offset": 522356,
+   "address": "80090728",
+   "old": "1744020c",
+   "new": "a22f020c",
+   "why": "call of 8009105C to vector 6"
+  },
+  {
+   "file": "BUST2.BIN",
+   "offset": 497272,
+   "address": "80099D2C",
+   "old": "6766020c",
+   "new": "a42f020c",
+   "why": "call of 8009999C to vector 7"
+  },
+  {
+   "file": "SLUS_011.59",
+   "offset": 146352,
+   "address": "800333B0",
+   "old": "b07d000c",
+   "new": "a62f020c",
+   "why": "call of 8001F6C0 to vector 8"
+  },
+  {
+   "file": "SLUS_011.59",
+   "offset": 146460,
+   "address": "8003341C",
+   "old": "b07d000c",
+   "new": "a62f020c",
+   "why": "call of 8001F6C0 to vector 8"
+  },
+  {
+   "file": "BUST2.BIN",
+   "offset": 518452,
+   "address": "8008F7E8",
+   "old": "074a020c",
+   "new": "a82f020c",
+   "why": "call of 8009281C to vector 9"
+  },
+  {
+   "file": "SLUS_011.59",
+   "offset": 149912,
+   "address": "80034198",
+   "old": "7a7d000c",
+   "new": "ac2f020c",
+   "why": "call of 8001F5E8 to vector 11"
+  },
+  {
+   "file": "SLUS_011.59",
+   "offset": 149956,
+   "address": "800341C4",
+   "old": "7a7d000c",
+   "new": "ac2f020c",
+   "why": "call of 8001F5E8 to vector 11"
+  },
+  {
+   "file": "BUST2.BIN",
+   "offset": 520352,
+   "address": "8008FF54",
+   "old": "4048020c",
+   "new": "aa2f020c",
+   "why": "call of 80092100 to vector 10"
+  },
+  {
+   "file": "BUST2.BIN",
+   "offset": 520360,
+   "address": "8008FF5C",
+   "old": "4048020c",
+   "new": "aa2f020c",
+   "why": "call of 80092100 to vector 10"
+  },
+  {
+   "file": "BUST2.BIN",
+   "offset": 520628,
+   "address": "80090068",
+   "old": "4048020c",
+   "new": "aa2f020c",
+   "why": "call of 80092100 to vector 10"
+  },
+  {
+   "file": "BUST2.BIN",
+   "offset": 520636,
+   "address": "80090070",
+   "old": "4048020c",
+   "new": "aa2f020c",
+   "why": "call of 80092100 to vector 10"
+  },
+  {
+   "file": "BUST2.BIN",
+   "offset": 521028,
+   "address": "800901F8",
+   "old": "4048020c",
+   "new": "aa2f020c",
+   "why": "call of 80092100 to vector 10"
+  },
+  {
+   "file": "BUST2.BIN",
+   "offset": 521148,
+   "address": "80090270",
+   "old": "4048020c",
+   "new": "aa2f020c",
+   "why": "call of 80092100 to vector 10"
+  },
+  {
+   "file": "BUST2.BIN",
+   "offset": 521728,
+   "address": "800904B4",
+   "old": "4048020c",
+   "new": "aa2f020c",
+   "why": "call of 80092100 to vector 10"
+  },
+  {
+   "file": "BUST2.BIN",
+   "offset": 521736,
+   "address": "800904BC",
+   "old": "4048020c",
+   "new": "aa2f020c",
+   "why": "call of 80092100 to vector 10"
+  },
+  {
+   "file": "BUST2.BIN",
+   "offset": 528728,
+   "address": "8009200C",
+   "old": "4048020c",
+   "new": "aa2f020c",
+   "why": "call of 80092100 to vector 10"
+  },
+  {
+   "file": "BUST2.BIN",
+   "offset": 4016,
+   "address": null,
+   "old": "000000000000000000000000",
+   "new": "4144443113c3030003000000",
+   "why": "where the module is"
+  }
+ ],
+ "module": {
+  "file": "DUMMY.BIN",
+  "offset": 0,
+  "old_fill": 0,
+  "address": "8008BE58",
+  "bytes": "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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+ },
+ "computer_opponent": {
+  "edits": [
+   {
+    "file": "BUST2.BIN",
+    "offset": 388308,
+    "address": "80098B88",
+    "old": "15004014",
+    "new": "11000010",
+    "why": "VERSUS can be chosen with one controller"
+   },
+   {
+    "file": "BUST2.BIN",
+    "offset": 518952,
+    "address": "8008F9DC",
+    "old": "f3b3000c",
+    "new": "ae2f020c",
+    "why": "a frame of Character Select"
+   },
+   {
+    "file": "BUST2.BIN",
+    "offset": 500936,
+    "address": "8009AB7C",
+    "old": "a4e68385",
+    "new": "b22f020c",
+    "why": "does a person play side 1?"
+   },
+   {
+    "file": "BUST2.BIN",
+    "offset": 502016,
+    "address": "8009AFB4",
+    "old": "a4e66284",
+    "new": "bd2f020c",
+    "why": "does the computer make this move?"
+   },
+   {
+    "file": "BUST2.BIN",
+    "offset": 481536,
+    "address": "80095FB4",
+    "old": "e15c020c",
+    "new": "b02f020c",
+    "why": "the pause check"
+   },
+   {
+    "file": "BUST2.BIN",
+    "offset": 486884,
+    "address": "80097498",
+    "old": "e15c020c",
+    "new": "b02f020c",
+    "why": "the pause check"
+   },
+   {
+    "file": "BUST2.BIN",
+    "offset": 487072,
+    "address": "80097554",
+    "old": "e15c020c",
+    "new": "b02f020c",
+    "why": "the pause check"
+   }
+  ],
+  "module_bytes": "REJJX5gUAAAAAAAAFTACCAAAAAACMQIIAAAAAD8yAggAAAAAfzICCAAAAAC0MgIIAAAAANIyAggAAAAALzMCCAAAAABIMwIIAAAAAHQxAggAAAAAqDECCAAAAAC9MQIIAAAAAFExAggAAAAAkTMCCAAAAAB1MwIIAAAAAAmAATxw0CGQpOaDhQUAIBAAAAAAAwBiFAAAAADpagIIAAAAAAgA4AMAAAAACYABPHDQIZCk5mKEBgAgEAIAASQEAEEUAQABJAIAoRYAAAAAJRAAAAgA4AMAAAAACYADPIjQY4wJgAI8ISCDAMAiBAD6fwM8UNBErMAqBQBQ0EIkABhjJAQARawhEEMACADgA8MQAgDAKAUABoACPOj/vSchEEUABOhGjBQAv6/JLwIMJSgAABQAv48JgAM8VNBmrAgA4AMYAL0nBoACPKTmQ4QAAAAAKwBgECUQAAABAAIkBwBiFAaAAjy4+0OAAAAAACQAZBQlEAAACAAAECUQgAAFAAIk/P9iFAAAAAAdAIAUJRAAAAaAAjy4+0KACYADPFDQYyQBAEIwIRBDAAgAQ5AAAAAAEwBgECUQAAD//2MkCYAGPHzQxiRAGQMAIRDDABYARZAVAEKQQCkFACUoogAJgAI8GKNCJCEgggAAAISQAAAAAAMApBQlEAAAFABjJCEQwwAIAOADAAAAAAmAAjzdokiQ4P+9J/4ACDECAAIkJTiAABwAv68YALCvAwACEQEABCQIAAQ5AQCELAmAEDwQAKWv5C8CDFDQECYQAKWPBgBAFAoAAKIcAL+PGACwjyUg4AB6fQAIIAC9JwEAAyQKAAOiBgADKQEAZDgUAAKuCQBgEAsABKIYAAWuen0ADCUg4AAcAL+PHAACrhgAsI8IAOADIAC9JwoAQ5QAAAAA/39kMIAgBAAAHAMAIUikAAMcAwAbAGEEGAAJrgaAAzyk5mSEBQADJBYAgxAAAAAABABDkAgARJQAAAAAISCDAAgAAyQMAAMVAAAAAAEAQ5ADAAIkCABiFMAYBwAGgAI8IRBDAAToQowAAAAA/wdCJMISAgAhIIIA1y8CDCUo4AAlOEAA1f8AECUoIAHA/70nCYACPCQAsq9U0FKMOAC3rzQAtq8wALWvLAC0rygAs68gALGvPAC/rxwAsK8loIAAJYigACGQsgAQALMkJagAAAEA1iT8/xckBAAijgAAAAArEKICDABAFCUoQAI8AL+POAC3jzQAto8wALWPLAC0jygAs48kALKPIACxjxwAsI8IAOADQAC9JwAAcI4IAGSOIYDQAsCAEAAQAKYncdcADCEgJAIhgJACIxBUAgAAAq4EAGKOAQC1JgQAAq4DAEIkJBBXACGQQgLf/wAQEABzJgmAAjxk0EKMgP+9J1gAsK8KAFCUZACzrwQAk4z/fxAyaAC0r2AAsq+AgBAAEACyJ8CgEwBwALavbAC1ryOAkAAlqIAAJRCAAHwAv694AL6vdAC3r1wAsa8lsKAAISCUACUYQAIeAEQUCABjJFNfAjxERkIkAAACrgQAE64IAJQmCAAeJiW4AAAcAPMWJRAAAAmAAjzdokKQCYADPMIQAgB8AL+PgBACAOSiYyQhEEMAeAC+j3QAt49wALaPbAC1j2QAs49gALKPXACxj1gAsI8AAFSsaAC0jwgA4AOAAL0nCABFjAAAAAD4/2WsDABFjAgAQiTb/wAQ/P9lrAQAUY4EAMOOEADEJgUAYhAAAAAAAACFjAAAAAAZALcUEACEJCsYQwAYAGAQISAUAgEAQyQAEQIAIRDCAhgAQowAGQMAIRjDAiUogABQAKYnBABxjHHXAAwhIMICBADRr/z/AiQDADEmJIgiAgAA1K8BAPcmIaCRAggA3ifD/wAQCABSJuH/ABABAEIkAABFjgAAAAAhKKUC8P+kEAMAJib8/wIkDnwADCQwwgDs/wAQBADRr+D/vScQALCvCYAQPFDQECYYALKvFACxrxQAEo4cAL+vp30ADAAAAAAliEAACgACkgAAAAAcAEAQAAAAABoAIBb8/wMkHAAHjhgABI4DAOckJDjjAAEAAyQeAEMUITiHAFNfAjwAAIOMREZCJA4AYhT//xEkAgACJAoAAqILAAKSAAAAAA8AQBAAAAAABABFkggARJbJLwIMAQARJCUgQAB6fQAMJSjgABwAv48YALKPEACwjyUQIAIUALGPCADgAyAAvScDAEWSBgBElvH/ABAAAAAAUDECPAAA44xBREIkFABiFAAAAAALAAKSAAAAAAUAQBAKAACiljACDCUo4ADp/wAQAAAAAAgAgowlKOAAIRCCAAAARoy2oAI8vL1CNCEwwgBhMAIMKzAGAN7/ABAAAAAA3P8AEP//ESQGgAI8pOZDhAIAAiQdAGIUJTigAAmAAjxg0EKMAAAAABYAQBAlKOAA//9DJAmAAjxAGQMAfNBCJCEQQwAJgAM8FQBFkAijY5AAAAAADQCjFAAAAAAlKIAAGgBElOj/vScUAL+v1y8CDAAAAAAlIEAAFAC/jyUo4AAYAL0nen0ACAAAAAD9/wAQJSjgANj/vScUALCvJYCAAAEAEDIgALOvHACyryQAv68YALGvsH0ADCWYoAABAAc6JSDgAOQvAgwlkEAAHQBAEAAAAAAOAEWQAAAAABkAoBD8/wMkAwBRJiSIIwIPAEOQDABClBgAZwAhiHECEiAAAMkvAgwhIIIAJSBAALB9AAwlKCACUDECPAAAI45BREIkCABiFAAAAAADAAASJTAAAgMAECQlMAACJSggAmEwAgwlIGACJAC/jyAAs48YALGPFACwjyUQQAIcALKPCADgAygAvSfo/70nFAC/rwdKAgwAAAAACYACPHzQQiQSAEWUAAAAAAgAoBAAAAAAEABElMkvAgwAAAAACYAFPMxvpSSwfQAMJSBAABQAv48BAAIkCADgAxgAvSfQ/70nKAC0ryQAs68gALKvHACxrywAv68YALCvJaCAABkAhJAJgAI8GgCGggEAhDBQ0EIkIRCCAAgAQ5BAEAYAIRBGAAARAgAJgBM8GABCJGBhcyYhmGICAAByjgQAcY4pAGAQ//9jJAmABTx80KUkQBkDACEYowAZAGKQAAAAACEAQBAAAAAAFQBjkAAAAAAdAMMUCYAGPMxvwyQDAGeIAAAAAMxvx5hQMQY8QUTGJBUA5hQAAAAAEgCwlAAAAADAghAAAwCAECGAcAAAlAQ0IYAEAv//QiQAEQIAIRBiABsARIglKAACGABEmBAApidx1wAMISBkABQAAiYgAhAmAABirgQAcK5ASAIMJSCAAiwAv48AAHKuBABxrigAtI8kALOPIACyjxwAsY8YALCPAQACJAgA4AMwAL0nCYACPHzQQiRAGQYACABHlCEQQwAqGMcAAwBgFAAAAAAIAOADJRAAABQAQ5AAAAAABwBkFAEAxiQVAEOQAAAAAAMAZRQAAAAACADgAyUQwADw/wAQIABCJND/vScYAKAQLAC/r0ApBQAJgAI8BAClJHzQQiQhEEUAgAAGJCAAoq8BAAIkHACirwMAAiQUAKKvACIEANwAAiQYAKCvEACirxAAhyQlKMAAXH4ADCUgwAAsAL+PAAAAAAgA4AMwAL0nJRDAAO3/ABBQAAYk2P+9JxwAsq8YALGvFACwryQAv68gALOvGQCDgAaAAjwBAHIwYP1CJMAYAwAhEEMAAgBClAmAETzgAEIwgAADJBoAk4AlgIAAEABDFFDQMSYhQDICCAAJkSUoYAIlMCABDDICDAEABCQIACIRAAIEJP//ByT//wYk//8FJIy0AAwIAAKhvTECDCUgAAITRwIMJSAAAhoAA4IAAAAACQBzECGIMgIIACCiJAC/jyAAs48cALKPGACxjxQAsI8IAOADKAC9JwgAI5IAAAAA9v9gEAAAAAAeAAWCAQAEJPL/pBD//2MkCYAEPEAZAwB80IQkIRiDABYAY5Dr/wAQHAADotD/vScYALGvFACwrwmAETwJgBA8KAC1ryQAtK8gALOvHACyrywAv68lkIAAJZigACWgwAD8bhAmUNAxJiWoAAAeAAKCAAAAABEAQBAAAAAACAAokgAAAAAIAAAVAQADJAsAQxQlMAAAGgAFggwyAgwBAAQkBgBAEAAAAAAJgAY8HNDGJCUoAAEiMgIMJSCgAiAAECYNAKASAQAxJiwAv48oALWPGACxjxQAsI8lMIACJShgAiQAtI8gALOPJSBAAhwAso8uUgIIMAC9J9z/ABABABUkCYADPPxuYyQeAGSACYACPAIAgBRQ0EIkCABAoD4AY4AAAAAAAgBgFAAAAAAJAECgCABEkAkAQ5AAAAAADABkFAAAAAADAGAUCYADPGZGAggAAAAA1GxkJAQAhIzUbGOMAAAAACoYZAAhEEMACABAoAgA4AMBAAIkBoACPHH7RYAJgAM8BoACPLj7QoAEAKAUUNBjJAEARDAhIGQACACAoCcQAgABAEIwIRBiAAgAQKAGgAI8pOZEhBAAYKwMAGCsAgADJAIAgxQlEAAAAQCiLAmAAzytSQIIcNBioNj/vScYALGvFACwrwIAkSQJgBA8HACyrwaAAjwlkIAAUNAQJoAgEQBg/UIkISAEAgIASZQKAEqUBACCjCAAs68kAL+vJUDAAAsAQBAlmOAA//9CJAmAAzxAEQIAfNBjJCEQYgAVAEKQAAAAAAMARRAlMAAABACArCUwAAAMMgIMJSAgAhsAQBBgAAI1JUgqASQQSQALAEgUgEARACFACAIEAAaNDDICDAAAAAD//wck//8GJP//BSQAAgQkjLQADAQAAq2AiBEAIYARAgQABY4kAL+PGACxjxQAsI8lMGACJSBAAiAAs48cALKPIjICCCgAvSckAL+PIACzjxwAso8YALGPFACwjwgA4AMoAL0nBoACPKTmQ4To/70nAgACJBAAsK8UAL+vDQBiFCWAgAAJgAc8LNDnJIAABiQlKAAA6zICDCUgAAAJgAc8HQAFgkDQ5yQEAAYk6zICDAEABCQUAL+PJSAAAhAAsI8XRAIIGAC9J+D/vScGgAM8EACwrwWAEDyk5maEFACxr4DyECaAiAQACYACPCEoMAICAAMkGACyr1zQQowAALKMFQDDFBwAv68LAEAQ//9DJAmAAjxAGQMAfNBCJCEQQwAgAEOMAAAAAAAAo6wWAEOQCYACPAijQ6AJgAI8cNBDkAAAAAAEAGAQcNBCJAEAQ5AGgAI8UftDoGdmAgwhgBECHAC/jwAAEq4UALGPGACyjxAAsI8IAOADIAC9J+j/vScUAL+v4VwCDAAAAAAJgAM8cNBjkAAAAAAQAGAQBoADPKTmZIQCAAMkDACDFAaAAzz8BmOUAAAAAP8AZDAHAIAUAyMDAJAAAyQGGIMAAQBjMAIAYBAAAAAAAQACJBQAv48AAAAACADgAxgAvSfI/70nCYAEPHDQhpAwALKvBoASPCwAsa8oALCvCYACPDQAv69g/VEmcNCDJLxsRYwCADCWAQBikAYAwBAAAAAACgAmlgAAAAAzAMAQAAAAAHDQgKA0AL+PMACyjywAsY8oALCP87MACDgAvScLAEUoFwCgEAAAAAA1AIAQCgBCJP8ARTAwAAQkBgBkoAoABCQaAEQAAQBloP//ByT//wYk//8FJBIQAAAAAAAAAAAAABoARAAAAgQkEBAAADAAQiSMtAAMBwBioCIAABAJgAI8BACAEPb/QiRkAEQoHACAFAAAAABkAAQk5f9EFGQABSTl/wAQMQAEJAMAAiQmAKIUCYACPBAAAjLv/xAyCgAipiAAABACADCmBoAEPKTmhoQCAAQky//EFAEABCTy/6QUAAAAAAQABTLM/6AUCAAEMgMAgBBkAEQo5v+AFAoAQiQJgAI8/G5CJB4ARIADAAMkDACDFBAAAzIFAGAQAAAAAD4AQ4ABAAIkBwBiEAmAAjxg/UKWCgAwpggAIqYCACCmYP1ApgmAAjxy0EIkIACirwEAAiQcAKKvAwACJBQAoq8KAAIkGACgrxAAoq9sAQckgAAGJIAABSRcfgAMgAAEJKD/ABAAAAAAU1FVQVJFIEZPUiBNT1JFAFNRVUFSRSBGT1IgU09OR1MAAAAATDEgRk9SIFNUQUdFUwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADJDT00gMDUwAAAAQURUMQEAIAAAABMAE8MDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+  "table_offset": 4656,
+  "max_entries": 19
+ },
+ "table": {
+  "offset": 3892,
+  "magic": "ADT1",
+  "count_at": 8,
+  "entries_at": 20,
+  "entry_size": 32,
+  "max_entries": 43,
+  "fields": [
+   "u8 kind",
+   "u8 dancer",
+   "u8 base",
+   "u8 tex_sectors",
+   "u8 model_sectors",
+   "u8 portrait",
+   "u16 tex_sector",
+   "u16 model_sector",
+   "u16 room/4",
+   "u16 versus_sector",
+   "u8 versus_sectors",
+   "u8 versus_step",
+   "char name[16]"
+  ],
+  "art_sector_at": 16,
+  "art_sectors_at": 18
+ },
+ "versus": {
+  "first_child": [
+   3,
+   0
+  ],
+  "own_p2": [
+   9,
+   10,
+   11
+  ],
+  "dancers": [
+   {
+    "dancer": 0,
+    "rows": [
+     61,
+     62
+    ],
+    "parts": [
+     {
+      "part": 0,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        128,
+        240
+       ]
+      ]
+     },
+     {
+      "part": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        35,
+        29
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "dancer": 1,
+    "rows": [
+     81,
+     82
+    ],
+    "parts": [
+     {
+      "part": 0,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        128,
+        240
+       ]
+      ]
+     },
+     {
+      "part": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        43,
+        28
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "dancer": 2,
+    "rows": [
+     59,
+     60
+    ],
+    "parts": [
+     {
+      "part": 0,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        128,
+        240
+       ]
+      ]
+     },
+     {
+      "part": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        42,
+        25
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "dancer": 3,
+    "rows": [
+     85,
+     86
+    ],
+    "parts": [
+     {
+      "part": 0,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        128,
+        240
+       ]
+      ]
+     },
+     {
+      "part": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        47,
+        40
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "dancer": 4,
+    "rows": [
+     65,
+     66
+    ],
+    "parts": [
+     {
+      "part": 0,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        128,
+        240
+       ]
+      ]
+     },
+     {
+      "part": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        35,
+        31
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "dancer": 5,
+    "rows": [
+     79,
+     80
+    ],
+    "parts": [
+     {
+      "part": 0,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        128,
+        240
+       ]
+      ]
+     },
+     {
+      "part": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        43,
+        28
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "dancer": 6,
+    "rows": [
+     75,
+     76
+    ],
+    "parts": [
+     {
+      "part": 0,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        128,
+        240
+       ]
+      ]
+     },
+     {
+      "part": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        42,
+        28
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "dancer": 7,
+    "rows": [
+     67,
+     68
+    ],
+    "parts": [
+     {
+      "part": 0,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        128,
+        240
+       ]
+      ]
+     },
+     {
+      "part": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        48,
+        28
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "dancer": 8,
+    "rows": [
+     63,
+     64
+    ],
+    "parts": [
+     {
+      "part": 0,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        128,
+        240
+       ]
+      ]
+     },
+     {
+      "part": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        35,
+        34
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "dancer": 9,
+    "rows": [
+     51,
+     52
+    ],
+    "parts": [
+     {
+      "part": 0,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        128,
+        240
+       ]
+      ]
+     },
+     {
+      "part": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        33,
+        32
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "dancer": 10,
+    "rows": [
+     53,
+     54
+    ],
+    "parts": [
+     {
+      "part": 0,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        128,
+        240
+       ]
+      ]
+     },
+     {
+      "part": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        46,
+        30
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "dancer": 11,
+    "rows": [
+     77,
+     78
+    ],
+    "parts": [
+     {
+      "part": 0,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        128,
+        240
+       ]
+      ]
+     },
+     {
+      "part": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        41,
+        49
+       ]
+      ]
+     },
+     {
+      "part": 2,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        57,
+        96
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "dancer": 12,
+    "rows": [
+     57,
+     58
+    ],
+    "parts": [
+     {
+      "part": 0,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        128,
+        240
+       ]
+      ]
+     },
+     {
+      "part": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        44,
+        28
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "dancer": 13,
+    "rows": [
+     83,
+     84
+    ],
+    "parts": [
+     {
+      "part": 0,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        128,
+        240
+       ]
+      ]
+     },
+     {
+      "part": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        36,
+        56
+       ]
+      ]
+     },
+     {
+      "part": 2,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        100,
+        124
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "dancer": 14,
+    "rows": [
+     55,
+     56
+    ],
+    "parts": [
+     {
+      "part": 0,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        128,
+        240
+       ]
+      ]
+     },
+     {
+      "part": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        40,
+        60
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "dancer": 15,
+    "rows": [
+     73,
+     74
+    ],
+    "parts": [
+     {
+      "part": 0,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        128,
+        240
+       ]
+      ]
+     },
+     {
+      "part": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        48,
+        44
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "dancer": 16,
+    "rows": [
+     71,
+     72
+    ],
+    "parts": [
+     {
+      "part": 0,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        128,
+        240
+       ]
+      ]
+     },
+     {
+      "part": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        45,
+        28
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "dancer": 17,
+    "rows": [
+     69,
+     70
+    ],
+    "parts": [
+     {
+      "part": 0,
+      "shape": [
+       9,
+       [
+        256,
+        1
+       ],
+       [
+        128,
+        240
+       ]
+      ]
+     },
+     {
+      "part": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        45,
+        48
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "portraits": {
+  "row": 13,
+  "first_child": 11,
+  "shape": [
+   9,
+   [
+    256,
+    1
+   ],
+   [
+    76,
+    240
+   ]
+  ],
+  "room_bytes": 37888,
+  "row_bytes": 400683
+ },
+ "songs": {
+  "tracks": [
+   17,
+   19,
+   22,
+   24,
+   25,
+   26,
+   27,
+   29
+  ],
+  "lengths_file": "SLUS_011.59",
+  "lengths_at": 291720,
+  "old_length": 1,
+  "max_seconds": 265,
+  "max_beats": 432,
+  "max_sections": 200
+ },
+ "dances": {
+  "room_flag": 32768,
+  "two_rows": [
+   3
+  ]
+ },
+ "stages": [
+  {
+   "stage": 0,
+   "rows": [
+    234
+   ],
+   "bytes": 471688
+  },
+  {
+   "stage": 1,
+   "rows": [
+    243
+   ],
+   "bytes": 427148
+  },
+  {
+   "stage": 2,
+   "rows": [
+    233
+   ],
+   "bytes": 470252
+  },
+  {
+   "stage": 3,
+   "rows": [
+    244
+   ],
+   "bytes": 434524
+  },
+  {
+   "stage": 4,
+   "rows": [
+    236
+   ],
+   "bytes": 458172
+  },
+  {
+   "stage": 5,
+   "rows": [
+    242
+   ],
+   "bytes": 477132
+  },
+  {
+   "stage": 6,
+   "rows": [
+    238,
+    239,
+    240
+   ],
+   "bytes": 517844
+  },
+  {
+   "stage": 7,
+   "rows": [
+    237
+   ],
+   "bytes": 481248
+  },
+  {
+   "stage": 8,
+   "rows": [
+    235
+   ],
+   "bytes": 463740
+  },
+  {
+   "stage": 9,
+   "rows": [
+    231
+   ],
+   "bytes": 440296
+  },
+  {
+   "stage": 10,
+   "rows": [
+    232
+   ],
+   "bytes": 409820
+  },
+  {
+   "stage": 11,
+   "rows": [
+    241
+   ],
+   "bytes": 420752
+  }
+ ],
+ "space": {
+  "file": "DUMMY.BIN",
+  "first_free_sector": 8,
+  "sectors": 13500,
+  "old_fill": 0
+ },
+ "limits": {
+  "dancer_window": 488092,
+  "loading_window": 457484,
+  "packet_bytes": [
+   20,
+   24,
+   32,
+   40,
+   40,
+   52,
+   28,
+   36,
+   64,
+   88,
+   32,
+   40,
+   60,
+   76,
+   52,
+   64,
+   20,
+   24,
+   28,
+   32,
+   36,
+   44,
+   28,
+   32,
+   28,
+   36,
+   40,
+   52,
+   68,
+   88,
+   36,
+   44
+  ],
+  "node_bytes": 176,
+  "prop_node_bytes": 208,
+  "max_packed_sectors": 255,
+  "costumes": [
+   {
+    "dancer": 0,
+    "base": 0,
+    "free_bytes": 912,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        10
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        5
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 3,
+      "shape": [
+       8,
+       [
+        16,
+        6
+       ],
+       [
+        64,
+        128
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 60308,
+      "prop_copies": 0,
+      "memory": 139024
+     }
+    ],
+    "rows": {
+     "pictures": [
+      93,
+      94
+     ],
+     "models": [
+      129,
+      130
+     ],
+     "ending": 338
+    }
+   },
+   {
+    "dancer": 0,
+    "base": 1,
+    "free_bytes": 6512,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        11
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        5
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 3,
+      "shape": [
+       8,
+       [
+        16,
+        6
+       ],
+       [
+        64,
+        128
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 59604,
+      "prop_copies": 0,
+      "memory": 134128
+     }
+    ],
+    "rows": {
+     "pictures": [
+      165,
+      166
+     ],
+     "models": [
+      201,
+      202
+     ],
+     "ending": 339
+    }
+   },
+   {
+    "dancer": 1,
+    "base": 0,
+    "free_bytes": 4388,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        13
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        9
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 63976,
+      "prop_copies": 0,
+      "memory": 140064
+     }
+    ],
+    "rows": {
+     "pictures": [
+      107,
+      108
+     ],
+     "models": [
+      143,
+      144
+     ],
+     "ending": 466
+    }
+   },
+   {
+    "dancer": 1,
+    "base": 1,
+    "free_bytes": 27040,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        13
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        9
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 56884,
+      "prop_copies": 0,
+      "memory": 124504
+     }
+    ],
+    "rows": {
+     "pictures": [
+      179,
+      180
+     ],
+     "models": [
+      215,
+      216
+     ],
+     "ending": 467
+    }
+   },
+   {
+    "dancer": 2,
+    "base": 0,
+    "free_bytes": 15568,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        15
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        5
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 3,
+      "shape": [
+       8,
+       [
+        16,
+        9
+       ],
+       [
+        64,
+        128
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 64652,
+      "prop_copies": 0,
+      "memory": 143912
+     }
+    ],
+    "rows": {
+     "pictures": [
+      91,
+      92
+     ],
+     "models": [
+      127,
+      128
+     ],
+     "ending": 312
+    }
+   },
+   {
+    "dancer": 2,
+    "base": 1,
+    "free_bytes": 1776,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        10
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        7
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 3,
+      "shape": [
+       8,
+       [
+        16,
+        9
+       ],
+       [
+        64,
+        128
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 66700,
+      "prop_copies": 0,
+      "memory": 155656
+     }
+    ],
+    "rows": {
+     "pictures": [
+      163,
+      164
+     ],
+     "models": [
+      199,
+      200
+     ],
+     "ending": 313
+    }
+   },
+   {
+    "dancer": 3,
+    "base": 0,
+    "free_bytes": 8268,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        7
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 62800,
+      "prop_copies": 0,
+      "memory": 141440
+     },
+     {
+      "child": 2,
+      "bytes": 3708,
+      "prop_copies": 1,
+      "memory": 6272
+     }
+    ],
+    "rows": {
+     "pictures": [
+      109,
+      110
+     ],
+     "models": [
+      145,
+      146
+     ],
+     "ending": 499
+    }
+   },
+   {
+    "dancer": 3,
+    "base": 1,
+    "free_bytes": 8268,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        7
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 62800,
+      "prop_copies": 0,
+      "memory": 141440
+     },
+     {
+      "child": 2,
+      "bytes": 3708,
+      "prop_copies": 1,
+      "memory": 6272
+     }
+    ],
+    "rows": {
+     "pictures": [
+      181,
+      182
+     ],
+     "models": [
+      217,
+      218
+     ],
+     "ending": 500
+    }
+   },
+   {
+    "dancer": 4,
+    "base": 0,
+    "free_bytes": 68,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        14
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 3,
+      "shape": [
+       8,
+       [
+        16,
+        2
+       ],
+       [
+        64,
+        128
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 64364,
+      "prop_copies": 0,
+      "memory": 135616
+     },
+     {
+      "child": 2,
+      "bytes": 6628,
+      "prop_copies": 1,
+      "memory": 12288
+     }
+    ],
+    "rows": {
+     "pictures": [
+      97,
+      98
+     ],
+     "models": [
+      133,
+      134
+     ],
+     "ending": 380
+    }
+   },
+   {
+    "dancer": 4,
+    "base": 1,
+    "free_bytes": 6772,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        9
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 3,
+      "shape": [
+       8,
+       [
+        16,
+        2
+       ],
+       [
+        64,
+        128
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 61500,
+      "prop_copies": 0,
+      "memory": 131776
+     },
+     {
+      "child": 2,
+      "bytes": 6628,
+      "prop_copies": 1,
+      "memory": 12288
+     }
+    ],
+    "rows": {
+     "pictures": [
+      169,
+      170
+     ],
+     "models": [
+      205,
+      206
+     ],
+     "ending": 381
+    }
+   },
+   {
+    "dancer": 5,
+    "base": 0,
+    "free_bytes": 1516,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        6
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        6
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 56040,
+      "prop_copies": 0,
+      "memory": 130848
+     },
+     {
+      "child": 2,
+      "bytes": 14876,
+      "prop_copies": 0,
+      "memory": 32344
+     },
+     {
+      "child": 3,
+      "bytes": 4972,
+      "prop_copies": 1,
+      "memory": 7728
+     }
+    ],
+    "rows": {
+     "pictures": [
+      105,
+      106
+     ],
+     "models": [
+      141,
+      142
+     ],
+     "ending": 441
+    }
+   },
+   {
+    "dancer": 5,
+    "base": 1,
+    "free_bytes": 1052,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        7
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        6
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 56768,
+      "prop_copies": 0,
+      "memory": 130584
+     },
+     {
+      "child": 2,
+      "bytes": 14876,
+      "prop_copies": 0,
+      "memory": 32344
+     },
+     {
+      "child": 3,
+      "bytes": 4972,
+      "prop_copies": 1,
+      "memory": 7728
+     }
+    ],
+    "rows": {
+     "pictures": [
+      177,
+      178
+     ],
+     "models": [
+      213,
+      214
+     ],
+     "ending": 442
+    }
+   },
+   {
+    "dancer": 6,
+    "base": 0,
+    "free_bytes": 6132,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        7
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        5
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 3,
+      "shape": [
+       8,
+       [
+        16,
+        1
+       ],
+       [
+        64,
+        128
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 45900,
+      "prop_copies": 0,
+      "memory": 104160
+     },
+     {
+      "child": 2,
+      "bytes": 19244,
+      "prop_copies": 0,
+      "memory": 44912
+     }
+    ],
+    "rows": {
+     "pictures": [
+      101,
+      102
+     ],
+     "models": [
+      137,
+      138
+     ],
+     "ending": 412
+    }
+   },
+   {
+    "dancer": 6,
+    "base": 1,
+    "free_bytes": 3868,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        7
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        7
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 3,
+      "shape": [
+       8,
+       [
+        16,
+        2
+       ],
+       [
+        64,
+        128
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 46652,
+      "prop_copies": 0,
+      "memory": 105672
+     },
+     {
+      "child": 2,
+      "bytes": 19244,
+      "prop_copies": 0,
+      "memory": 44912
+     }
+    ],
+    "rows": {
+     "pictures": [
+      173,
+      174
+     ],
+     "models": [
+      209,
+      210
+     ],
+     "ending": 413
+    }
+   },
+   {
+    "dancer": 7,
+    "base": 0,
+    "free_bytes": 5424,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        15
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        4
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 60580,
+      "prop_copies": 0,
+      "memory": 125592
+     },
+     {
+      "child": 2,
+      "bytes": 2760,
+      "prop_copies": 2,
+      "memory": 7872
+     }
+    ],
+    "rows": {
+     "pictures": [
+      99,
+      100
+     ],
+     "models": [
+      135,
+      136
+     ],
+     "ending": 407
+    }
+   },
+   {
+    "dancer": 7,
+    "base": 1,
+    "free_bytes": 5608,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        15
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        5
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 60412,
+      "prop_copies": 0,
+      "memory": 125576
+     },
+     {
+      "child": 2,
+      "bytes": 2760,
+      "prop_copies": 2,
+      "memory": 7872
+     }
+    ],
+    "rows": {
+     "pictures": [
+      171,
+      172
+     ],
+     "models": [
+      207,
+      208
+     ],
+     "ending": 408
+    }
+   },
+   {
+    "dancer": 8,
+    "base": 0,
+    "free_bytes": 42928,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        14
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        5
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 3,
+      "shape": [
+       8,
+       [
+        16,
+        1
+       ],
+       [
+        32,
+        96
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 59200,
+      "prop_copies": 0,
+      "memory": 130720
+     },
+     {
+      "child": 2,
+      "bytes": 1068,
+      "prop_copies": 1,
+      "memory": 1728
+     }
+    ],
+    "rows": {
+     "pictures": [
+      95,
+      96
+     ],
+     "models": [
+      131,
+      132
+     ],
+     "ending": 360
+    }
+   },
+   {
+    "dancer": 8,
+    "base": 1,
+    "free_bytes": 8692,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        12
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        5
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 3,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        64,
+        128
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 65880,
+      "prop_copies": 0,
+      "memory": 148184
+     },
+     {
+      "child": 2,
+      "bytes": 4176,
+      "prop_copies": 1,
+      "memory": 8712
+     }
+    ],
+    "rows": {
+     "pictures": [
+      167,
+      168
+     ],
+     "models": [
+      203,
+      204
+     ],
+     "ending": 361
+    }
+   },
+   {
+    "dancer": 9,
+    "base": 0,
+    "free_bytes": 672,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        13
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        2
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 70332,
+      "prop_copies": 0,
+      "memory": 154808
+     },
+     {
+      "child": 2,
+      "bytes": 10988,
+      "prop_copies": 1,
+      "memory": 24888
+     }
+    ],
+    "rows": {
+     "pictures": [
+      87,
+      88
+     ],
+     "models": [
+      123,
+      124
+     ],
+     "ending": 268
+    }
+   },
+   {
+    "dancer": 9,
+    "base": 1,
+    "free_bytes": 672,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        13
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        2
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 70332,
+      "prop_copies": 0,
+      "memory": 154808
+     },
+     {
+      "child": 2,
+      "bytes": 10988,
+      "prop_copies": 1,
+      "memory": 24888
+     }
+    ],
+    "rows": {
+     "pictures": [
+      159,
+      160
+     ],
+     "models": [
+      195,
+      196
+     ],
+     "ending": 269
+    }
+   },
+   {
+    "dancer": 10,
+    "base": 0,
+    "free_bytes": 0,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        10
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 33196,
+      "prop_copies": 0,
+      "memory": 69392
+     },
+     {
+      "child": 2,
+      "bytes": 33196,
+      "prop_copies": 0,
+      "memory": 69392
+     },
+     {
+      "child": 3,
+      "bytes": 2192,
+      "prop_copies": 1,
+      "memory": 4920
+     }
+    ],
+    "rows": {
+     "pictures": [
+      89,
+      90
+     ],
+     "models": [
+      125,
+      126
+     ],
+     "ending": 288
+    }
+   },
+   {
+    "dancer": 10,
+    "base": 1,
+    "free_bytes": 0,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        10
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 33196,
+      "prop_copies": 0,
+      "memory": 69392
+     },
+     {
+      "child": 2,
+      "bytes": 33196,
+      "prop_copies": 0,
+      "memory": 69392
+     },
+     {
+      "child": 3,
+      "bytes": 2192,
+      "prop_copies": 1,
+      "memory": 4920
+     }
+    ],
+    "rows": {
+     "pictures": [
+      161,
+      162
+     ],
+     "models": [
+      197,
+      198
+     ],
+     "ending": 289
+    }
+   },
+   {
+    "dancer": 11,
+    "base": 0,
+    "free_bytes": 11316,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        12
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        5
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 3,
+      "shape": [
+       8,
+       [
+        16,
+        16
+       ],
+       [
+        33,
+        56
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 70656,
+      "prop_copies": 0,
+      "memory": 162936
+     },
+     {
+      "child": 2,
+      "bytes": 2752,
+      "prop_copies": 1,
+      "memory": 6648
+     }
+    ],
+    "rows": {
+     "pictures": [
+      103,
+      104
+     ],
+     "models": [
+      139,
+      140
+     ],
+     "ending": 417
+    }
+   },
+   {
+    "dancer": 11,
+    "base": 1,
+    "free_bytes": 11412,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        12
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        5
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 3,
+      "shape": [
+       8,
+       [
+        16,
+        16
+       ],
+       [
+        33,
+        56
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 70560,
+      "prop_copies": 0,
+      "memory": 162936
+     },
+     {
+      "child": 2,
+      "bytes": 2752,
+      "prop_copies": 1,
+      "memory": 6648
+     }
+    ],
+    "rows": {
+     "pictures": [
+      175,
+      176
+     ],
+     "models": [
+      211,
+      212
+     ],
+     "ending": 418
+    }
+   },
+   {
+    "dancer": 12,
+    "base": 0,
+    "free_bytes": 94708,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        6
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        6
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 14876,
+      "prop_copies": 0,
+      "memory": 32344
+     },
+     {
+      "child": 2,
+      "bytes": 4744,
+      "prop_copies": 1,
+      "memory": 11944
+     }
+    ],
+    "rows": {
+     "pictures": [
+      113,
+      114
+     ],
+     "models": [
+      149,
+      150
+     ],
+     "ending": 471
+    }
+   },
+   {
+    "dancer": 12,
+    "base": 1,
+    "free_bytes": 94708,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        7
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        6
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 14876,
+      "prop_copies": 0,
+      "memory": 32344
+     },
+     {
+      "child": 2,
+      "bytes": 4744,
+      "prop_copies": 1,
+      "memory": 11944
+     }
+    ],
+    "rows": {
+     "pictures": [
+      185,
+      186
+     ],
+     "models": [
+      221,
+      222
+     ],
+     "ending": 472
+    }
+   },
+   {
+    "dancer": 13,
+    "base": 0,
+    "free_bytes": 33756,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        15
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        10
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 38972,
+      "prop_copies": 0,
+      "memory": 88856
+     }
+    ],
+    "rows": {
+     "pictures": [
+      121,
+      122
+     ],
+     "models": [
+      157,
+      158
+     ],
+     "ending": 479
+    }
+   },
+   {
+    "dancer": 13,
+    "base": 1,
+    "free_bytes": 33580,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        15
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        10
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 39148,
+      "prop_copies": 0,
+      "memory": 88856
+     }
+    ],
+    "rows": {
+     "pictures": [
+      193,
+      194
+     ],
+     "models": [
+      229,
+      230
+     ],
+     "ending": 480
+    }
+   },
+   {
+    "dancer": 14,
+    "base": 0,
+    "free_bytes": 37684,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        12
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        12
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 18600,
+      "prop_copies": 0,
+      "memory": 40648
+     },
+     {
+      "child": 2,
+      "bytes": 18072,
+      "prop_copies": 0,
+      "memory": 39224
+     },
+     {
+      "child": 3,
+      "bytes": 2192,
+      "prop_copies": 1,
+      "memory": 4920
+     }
+    ],
+    "rows": {
+     "pictures": [
+      111,
+      112
+     ],
+     "models": [
+      147,
+      148
+     ],
+     "ending": 469
+    }
+   },
+   {
+    "dancer": 14,
+    "base": 1,
+    "free_bytes": 37684,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        12
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        12
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 18600,
+      "prop_copies": 0,
+      "memory": 40648
+     },
+     {
+      "child": 2,
+      "bytes": 18072,
+      "prop_copies": 0,
+      "memory": 39224
+     },
+     {
+      "child": 3,
+      "bytes": 2192,
+      "prop_copies": 1,
+      "memory": 4920
+     }
+    ],
+    "rows": {
+     "pictures": [
+      183,
+      184
+     ],
+     "models": [
+      219,
+      220
+     ],
+     "ending": 470
+    }
+   },
+   {
+    "dancer": 15,
+    "base": 0,
+    "free_bytes": 43108,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        4
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        9
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 54912,
+      "prop_copies": 0,
+      "memory": 124440
+     },
+     {
+      "child": 2,
+      "bytes": 2744,
+      "prop_copies": 2,
+      "memory": 7872
+     }
+    ],
+    "rows": {
+     "pictures": [
+      119,
+      120
+     ],
+     "models": [
+      155,
+      156
+     ],
+     "ending": 477
+    }
+   },
+   {
+    "dancer": 15,
+    "base": 1,
+    "free_bytes": 39276,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        4
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        9
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 55624,
+      "prop_copies": 0,
+      "memory": 127560
+     },
+     {
+      "child": 2,
+      "bytes": 2744,
+      "prop_copies": 2,
+      "memory": 7872
+     }
+    ],
+    "rows": {
+     "pictures": [
+      191,
+      192
+     ],
+     "models": [
+      227,
+      228
+     ],
+     "ending": 478
+    }
+   },
+   {
+    "dancer": 16,
+    "base": 0,
+    "free_bytes": 12280,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        4
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 3,
+      "shape": [
+       8,
+       [
+        16,
+        2
+       ],
+       [
+        64,
+        128
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 50452,
+      "prop_copies": 0,
+      "memory": 111256
+     },
+     {
+      "child": 2,
+      "bytes": 7960,
+      "prop_copies": 1,
+      "memory": 16424
+     }
+    ],
+    "rows": {
+     "pictures": [
+      117,
+      118
+     ],
+     "models": [
+      153,
+      154
+     ],
+     "ending": 475
+    }
+   },
+   {
+    "dancer": 16,
+    "base": 1,
+    "free_bytes": 12280,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        3
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        4
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 3,
+      "shape": [
+       8,
+       [
+        16,
+        2
+       ],
+       [
+        64,
+        128
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 50452,
+      "prop_copies": 0,
+      "memory": 111256
+     },
+     {
+      "child": 2,
+      "bytes": 7960,
+      "prop_copies": 1,
+      "memory": 16424
+     }
+    ],
+    "rows": {
+     "pictures": [
+      189,
+      190
+     ],
+     "models": [
+      225,
+      226
+     ],
+     "ending": 476
+    }
+   },
+   {
+    "dancer": 17,
+    "base": 0,
+    "free_bytes": 1192,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        5
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        5
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 3,
+      "shape": [
+       8,
+       [
+        16,
+        2
+       ],
+       [
+        64,
+        128
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 53284,
+      "prop_copies": 0,
+      "memory": 130008
+     }
+    ],
+    "rows": {
+     "pictures": [
+      115,
+      116
+     ],
+     "models": [
+      151,
+      152
+     ],
+     "ending": 473
+    }
+   },
+   {
+    "dancer": 17,
+    "base": 1,
+    "free_bytes": 2356,
+    "pictures": [
+     {
+      "child": 1,
+      "shape": [
+       8,
+       [
+        16,
+        6
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 2,
+      "shape": [
+       8,
+       [
+        16,
+        5
+       ],
+       [
+        64,
+        256
+       ]
+      ]
+     },
+     {
+      "child": 3,
+      "shape": [
+       8,
+       [
+        16,
+        2
+       ],
+       [
+        64,
+        128
+       ]
+      ]
+     }
+    ],
+    "models": [
+     {
+      "child": 0,
+      "bytes": 53056,
+      "prop_copies": 0,
+      "memory": 129072
+     }
+    ],
+    "rows": {
+     "pictures": [
+      187,
+      188
+     ],
+     "models": [
+      223,
+      224
+     ],
+     "ending": 474
+    }
+   }
+  ]
+ }
+}

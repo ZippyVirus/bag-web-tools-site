@@ -1,0 +1,8 @@
+.play-ce .panel{padding:14px 16px}
+.play-ce .ce-facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:10px 0 14px}
+.play-ce .ce-facts dt{font-weight:bold}
+.play-ce .ce-facts dd{margin:0}
+.play-ce label{display:block;font-weight:bold;margin:0 0 4px}
+.play-ce .actions{margin:14px 0}
+.play-ce progress{width:100%;height:18px;accent-color:#bf2325}
+.play-ce [hidden]{display:none}

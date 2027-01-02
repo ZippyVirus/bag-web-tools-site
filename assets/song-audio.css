@@ -1,0 +1,36 @@
+/* Extra styles for BAG2_Song_Audio.html. Builds on studio.css, logo-theme.css, move-viewer.css, and mod-builder.css. */
+.audio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px;border:7px solid #203d11;border-width:5px 3px 11px 8px;background-color:#8acf1b;background-image:radial-gradient(#bfe97c 1px,transparent 1px);background-size:6px 6px;align-items:start}
+.audio-grid .panel{display:flex;flex-direction:column;min-width:0}
+.audio-grid label{display:block}
+.audio-grid input[type=number],.audio-grid input[type=text],.audio-grid select{width:100%;max-width:100%;box-sizing:border-box}
+.audio-full{grid-column:1/-1}
+.audio-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.audio-field{min-width:0}
+.audio-field.wide{grid-column:1/-1}
+.audio-field small{display:block;color:#4a5832;font-size:11px;margin-top:2px}
+.audio-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0;padding:8px;background:#fafff1;border:2px solid #192613}
+.audio-stats div{font-size:12px;min-width:0}
+.audio-stats strong{display:block;font:bold 10px 'Courier New',monospace;color:#4a5832;text-transform:uppercase}
+.audio-stats span{font:bold 14px 'Courier New',monospace;word-break:break-word}
+.audio-notes{margin:8px 0 0;padding-left:18px;font-size:12px}
+.audio-notes li{margin:3px 0}
+.chart-picker{margin:8px 0;max-width:420px}
+.chart-findings{margin:6px 0 0;padding-left:18px;font-size:12px}
+.chart-findings li{margin:4px 0}
+.chart-finding-level{font:bold 11px 'Courier New',monospace;text-transform:uppercase;margin-right:4px}
+@media(max-width:900px){.audio-grid{grid-template-columns:1fr}.audio-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.complete-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
+.audio-subpanel{margin-top:12px;padding-top:12px;border-top:2px solid #7e9e4a}
+.audio-subpanel h3{margin:0 0 8px;font-size:15px;color:#192613}
+.audio-details{margin:8px 0;padding:6px 10px;background:#fafff1;border:2px solid #7e9e4a}
+.audio-details>summary{cursor:pointer;font-weight:700;color:#192613;padding:2px 0}
+.audio-details[open]>summary{margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #dcf2b9}
+.audio-advanced{padding:8px 10px;background:#dcf2b9;border:2px solid #192613}
+.audio-advanced>summary{cursor:pointer;font-weight:700;color:#192613;padding:4px 2px}
+.audio-advanced-body{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.send-bar{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;background:#fafff1;border:2px solid #192613;border-top:4px solid #bf2325}
+.send-bar-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.send-bar #sendStatus{flex:1 1 240px;margin:0}
+.send-bar #sendProgress{width:100%}
+.audio-grid [hidden],.audio-grid .panel[hidden]{display:none}
+@media(max-width:600px){.audio-grid{padding:6px;border-width:4px}.audio-fields,.audio-stats,.complete-fields{grid-template-columns:1fr}.send-bar{position:static}}

@@ -1,0 +1,16 @@
+/* Trim, companion and comparison controls of the 3D Move Viewer. */
+#trimSlot h3{font:bold 13px 'Courier New',monospace;background:#254c11;color:#fff;padding:3px 6px;margin:12px 0 6px}
+.trim-bar{position:relative;height:16px;border:2px solid #192613;background:#2d3748;margin:8px 0 4px}
+.trim-bar span{position:absolute;top:0;bottom:0;background:#3182ce;border:1px solid #90cdf4;box-sizing:border-box}
+.trim-ranges label{display:grid;grid-template-columns:86px 1fr 38px;gap:6px;align-items:center;font-size:12px;margin:2px 0}
+.trim-ranges input{width:100%;margin:0;accent-color:#bf2325}
+.trim-ranges output{font:11px 'Courier New',monospace;text-align:right}
+.trim-info{font:11px/1.5 'Courier New',monospace;margin:6px 0;padding:5px;background:#fafff1;border:1px dotted #5e7835}
+.trim-info[data-kind=error]{background:#ffe3df;border:1px solid #bf2325;color:#6e0d0d}
+.trim-info .ok{color:#256b16}.trim-info .bad{color:#bf2325}
+.extras-box{border:1px dotted #5e7835;background:#fafff1;padding:4px 8px;margin-bottom:6px}
+.extras-box h3{font:bold 12px 'Courier New',monospace;margin:2px 0 4px;color:#2f6116}
+.extras-box label{display:flex;align-items:center;gap:6px;margin:2px 0;font-size:12px}
+.extras-box input[type=range]{flex:1;min-width:0;accent-color:#326717}
+.extras-box output{font:11px 'Courier New',monospace;min-width:30px;text-align:right}
+.compare-note .src{color:#8a4a00}.compare-note .tgt{color:#1c4d8f}

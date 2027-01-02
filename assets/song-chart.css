@@ -1,0 +1,82 @@
+/* Extra styles for BAG2_Song_Charts.html. Builds on studio.css, logo-theme.css, move-viewer.css, and mod-builder.css. */
+.chart-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px;border:7px solid #203d11;border-width:5px 3px 11px 8px;background-color:#8acf1b;background-image:radial-gradient(#bfe97c 1px,transparent 1px);background-size:6px 6px;align-items:start}
+.chart-grid .panel{display:flex;flex-direction:column;min-width:0}
+.chart-grid [hidden]{display:none!important}
+.disc-controls{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,1fr);gap:12px;align-items:start}
+.disc-open-col,.disc-picker-col{min-width:0}
+.disc-open-col .actions{margin-top:0}
+.chart-grid label{display:block}
+.chart-grid select,.chart-grid input[type=number],.chart-grid input[type=text]{width:100%;box-sizing:border-box}
+.chart-full{grid-column:1/-1}
+.chart-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.chart-field small{display:block;color:#4a5832;font-size:11px;margin-top:2px}
+.bpm-helper,.song-length-helper{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin:8px 0;padding:8px;background:#fafff1;border:1px dotted #5e7835}
+.bpm-helper p,.song-length-helper p{grid-column:1/-1;margin:0;font-size:11px;color:#4a5832}
+.chart-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0;padding:8px;background:#fafff1;border:2px solid #192613}
+.chart-stats div{font-size:12px}
+.chart-stats strong{display:block;font:bold 10px 'Courier New',monospace;color:#4a5832;text-transform:uppercase}
+.chart-stats span{font:bold 14px 'Courier New',monospace}
+.section-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:10px 0 6px}
+.section-sum{font:bold 12px 'Courier New',monospace;color:#192613}
+.table-wrap{overflow-x:auto;margin-bottom:8px}
+.section-table{width:100%;border-collapse:collapse;font-size:12px;background:#fafff1}
+.section-table th,.section-table td{border:1px solid #7e9e4a;padding:4px 6px;text-align:left}
+.section-table th{background:#dcf2b9;font-size:11px}
+.chart-sec-input{min-width:64px}
+.chart-type-select{min-width:120px;margin-bottom:0}
+.chart-remove-sec{padding:2px 6px;font-size:11px}
+.solo-block{margin:10px 0 8px}
+.solo-heading{margin:0;font-size:13px;font-family:'Courier New',monospace;text-transform:uppercase;color:#192613}
+.solo-note{margin:0 0 6px;font-size:11px;color:#4a5832}
+.solo-empty{color:#4a5832;font-style:italic}
+.solo-row-msg{display:block;font-size:11px;line-height:1.3}
+.solo-row-msg[data-kind=error]{color:#8f1d1d;font-weight:bold}
+.solo-row-msg[data-kind=warn]{color:#6b4f00}
+.chart-problem-list{margin:4px 0 0;padding-left:18px}
+.chart-problem-list li{margin:2px 0}
+.export-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.chart-notes{margin:8px 0 0;padding-left:18px;font-size:12px}
+.chart-notes li{margin:3px 0}
+.timeline-panel{margin:8px 0 10px;padding:8px;background:#fafff1;border:2px solid #192613;min-width:0;max-width:100%;box-sizing:border-box}
+.timeline-toolbar,.timeline-controls,.timeline-edit-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.timeline-toolbar{margin-bottom:6px}
+.timeline-audio-status{font-size:11px;color:#4a5832;min-width:0;overflow-wrap:anywhere}
+.timeline-controls{margin-bottom:6px}
+.timeline-controls button,.timeline-edit-actions button{padding:3px 8px;font-size:11px}
+.timeline-zoom{display:inline-flex;flex-wrap:wrap;gap:4px}
+.timeline-check{display:inline-flex!important;align-items:center;gap:4px;font-size:12px;margin:0;cursor:pointer}
+.timeline-check input{width:auto;margin:0}
+.timeline-readout{font:bold 12px 'Courier New',monospace;color:#192613;background:#dcf2b9;border:1px solid #7e9e4a;padding:4px 6px;margin-bottom:4px;overflow-wrap:anywhere}
+.timeline-notice{font-size:11px;margin-top:4px}
+.timeline-notice[data-kind=warn]{color:#6b4f00;font-weight:bold}
+.timeline-notice[data-kind=error]{color:#8f1d1d;font-weight:bold}
+.timeline-scroll{position:relative;overflow-x:auto;overflow-y:hidden;max-width:100%;border:1px solid #7e9e4a;background:#fafff1;-webkit-overflow-scrolling:touch}
+.timeline-spacer{position:relative;height:156px}
+.timeline-canvas{display:block;position:sticky;left:0;height:156px;touch-action:pan-x pan-y}
+.timeline-canvas:focus{outline:2px solid #bf2325;outline-offset:-2px}
+.timeline-edit-bar{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.timeline-selection-info{font-size:11px;color:#4a5832}
+.timeline-edit-actions button[data-active=true]{background:#192613;color:#fafff1;border-color:#192613}
+.chart-switch{margin:8px 0;padding:10px;background:#fafff1;border:2px solid #192613}
+.chart-switch[hidden]{display:none}
+.chart-switch-title{margin:0 0 4px;font-weight:bold;color:#192613}
+.chart-switch-text{margin:0 0 6px;font-size:12px;color:#192613}
+.chart-switch-problems{margin:4px 0 8px;font-size:12px}
+.chart-switch-problems[data-kind=error]{color:#8f1d1d}
+.chart-switch-problems[data-kind=warn]{color:#6b4f00}
+.chart-switch-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chart-switch-actions button{max-width:100%;white-space:normal;text-align:left}
+.chart-switch-actions button:focus-visible{outline:2px solid #bf2325;outline-offset:2px}
+.chart-details{margin:8px 0;padding:0;border:1px solid #7e9e4a;background:#fafff1}
+.chart-details>summary{padding:8px 10px;background:#dcf2b9;color:#192613;font:bold 12px 'Courier New',monospace;cursor:pointer;list-style-position:inside}
+.chart-details>summary:focus-visible{outline:2px solid #bf2325;outline-offset:-2px}
+.chart-details[open]>summary{border-bottom:1px solid #7e9e4a}
+.chart-details-body{padding:8px 10px}
+.editor-bar{position:sticky;bottom:0;z-index:5;display:flex;flex-direction:column;gap:6px;margin-top:10px;padding:8px 10px;background:#fafff1;border:2px solid #192613}
+.editor-bar-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.editor-bar-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.editor-bar-count{font:bold 12px 'Courier New',monospace;color:#192613}
+.editor-bar-status{margin:0}
+.editor-bar-status:empty{display:none}
+@media(max-width:900px){.chart-grid,.disc-controls{grid-template-columns:1fr}}
+@media(max-width:600px){.chart-grid{padding:6px;border-width:4px}.chart-fields,.chart-stats,.export-fields,.bpm-helper,.song-length-helper{grid-template-columns:1fr}.editor-bar{position:static}}

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48"><link rel="icon" href="icon-192.png?v=3" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Song Charts for Bust a Groove 2 · BAG Web Tools</title>
+<meta name="description" content="See and edit when each player dances in every Bust a Groove 2 song, and make charts for custom songs."><meta name="author" content="ZippyVirus"><link rel="canonical" href="https://bagwebtools.databebops.com/BAG2_Song_Charts.html"><meta name="theme-color" content="#bf2325"><meta property="og:type" content="website"><meta property="og:site_name" content="BAG Web Tools"><meta property="og:title" content="Song charts"><meta property="og:description" content="See and edit when each player dances in every Bust a Groove 2 song, and make charts for custom songs."><meta property="og:url" content="https://bagwebtools.databebops.com/BAG2_Song_Charts.html"><meta property="og:image" content="https://bagwebtools.databebops.com/assets/link-preview.png"><meta property="og:image:alt" content="Bust a Groove 2 logo"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/studio.css">
+<link rel="stylesheet" href="assets/logo-theme.css">
+<link rel="stylesheet" href="assets/move-viewer.css">
+<link rel="stylesheet" href="assets/mod-builder.css">
+<link rel="stylesheet" href="assets/song-chart.css">
+<style>.game-files{margin:10px 0 6px;padding:10px 12px;border:1px solid rgba(128,128,128,.35);border-radius:8px;background:rgba(128,128,128,.08)}.game-files-heading{margin:0 0 8px;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}.game-files-list{display:flex;flex-direction:column;gap:6px}.game-files-item{display:flex;gap:8px;align-items:stretch}.game-files-open{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px}.game-files-name{font-size:.78em;font-weight:400;opacity:.8;word-break:break-all}.game-files-forget{flex:0 0 auto}</style>
+<link rel="stylesheet" href="assets/dark/BAG2_Song_Charts.css">
+<script src="assets/i18n.js"></script><script src="assets/theme.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <a href="index.html" class="brand"><img src="assets/bag2-logo.webp" alt="Bust a Groove 2"> <span>BAG WEB TOOLS</span></a>
+  <nav aria-label="Development tools"><a href="BAG2_Mod_Builder.html">ROM Builder</a><button type="button" class="nav-category current" aria-expanded="true" aria-controls="navLevel">Level Editing</button><div id="navLevel" class="nav-editors" role="group" aria-label="Level Editing"><a href="BAG2_Song_Audio.html">Song audio</a><a href="BAG2_Song_Charts.html" aria-current="page">Song charts</a><a href="BAG2_Stage_Editor.html">Stage Editor</a></div><button type="button" class="nav-category" aria-expanded="false" aria-controls="navCharacter">Character Editing</button><div id="navCharacter" class="nav-editors" role="group" aria-label="Character Editing" hidden><a href="BAG2_Move_Viewer.html">Character Editor</a><a href="BAG2_Names_Pictures.html">Names &amp; Portraits</a><a href="BAG2_Lettering_Studio.html">Lettering</a></div><a href="BAG_Asset_Studio.html">Asset Exporter</a><a href="BAG2_Documentation.html">Documentation</a><a href="BAG2_Play_CE.html">Play CE</a><a href="https://discord.gg/y6uJvCR98P" target="_blank" rel="noopener">Get Help</a></nav>
+</header>
+<main>
+  <div class="issue-line"><span>DEVELOPMENT FIELD GUIDE</span><span>SONG CHARTS / VOL. 01</span></div>
+  <section class="intro">
+    <div>
+      <p class="kicker">BUST A MOVE / BEAT TIMING</p>
+      <h1 data-i18n-context="Song Charts">Song <em>charts</em></h1>
+      <p class="lede">INSPECT AND EDIT DANCE BEAT CHARTS FROM YOUR GAME DISC (.BIN)</p>
+    </div>
+    <div class="format-strip">
+      <div><strong>ORIGINAL GAME</strong><span>Edits the 12 stage charts and sends them to the ROM Builder</span></div>
+      <div><strong>59.82 FPS</strong><span>First beat and chart length are counted in game frames, 59.82 per second</span></div>
+      <div><strong>COMMUNITY EDITION</strong><span>Replaces charts in place and exports a .zip mod package</span></div>
+      <small>Runs entirely in your browser with your own game disc (.bin).</small>
+    </div>
+  </section>
+
+  <section class="chart-grid" aria-label="Song chart editor">
+    <div id="discPanel" class="panel">
+      <h2><span>01</span> Open game disc (.bin)</h2>
+      <div class="disc-controls">
+        <div class="disc-open-col">
+          <div class="actions">
+            <label class="file-button" for="bust2File">Choose game disc (.bin)<input id="bust2File" type="file" accept=".bin"></label>
+          </div>
+          <div id="gameFilesBar" class="game-files" hidden></div>
+          <div id="openStatus" class="import-check" role="status" aria-live="polite"><p>Choose a game disc (.bin) to open its dance charts and show the editor.</p></div>
+          <div id="savedWorkBar" class="import-check" role="status" aria-live="polite" hidden></div>
+        </div>
+        <div class="disc-picker-col">
+          <div id="rowSelectWrap">
+            <label for="rowSelect">Chart row</label>
+            <select id="rowSelect" disabled></select>
+          </div>
+          <div>
+            <label id="chartSelectLabel" for="chartSelect">Song</label>
+            <select id="chartSelect" disabled></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="chartSwitch" class="chart-switch" role="alertdialog" aria-labelledby="chartSwitchTitle" aria-describedby="chartSwitchText" hidden>
+        <p id="chartSwitchTitle" class="chart-switch-title"></p>
+        <p id="chartSwitchText" class="chart-switch-text"></p>
+        <ul id="chartSwitchProblems" class="chart-problem-list chart-switch-problems" hidden></ul>
+        <div class="actions chart-switch-actions">
+          <button id="chartSwitchMove" type="button" class="primary">Move my chart</button>
+          <button id="chartSwitchLeave" type="button">Leave it</button>
+          <button id="chartSwitchCancel" type="button">Cancel</button>
+        </div>
+      </div>
+
+      <p id="pickerNote" class="small">Open a North American original game disc (.bin) to edit its 12 song charts, or a Community Edition disc to edit chart rows in place.</p>
+    </div>
+
+    <div id="editorPanel" class="panel" hidden>
+      <h2><span>02</span> Edit chart</h2>
+
+      <div id="songTimeline" class="timeline-panel" aria-label="Visual song timeline">
+        <div class="timeline-toolbar">
+          <label class="file-button" for="timelineAudioFile">Show my song (.wav, .mp3, .ogg, .flac)<input id="timelineAudioFile" type="file" accept=".wav,.mp3,.ogg,.flac,audio/*"></label>
+          <span id="timelineAudioStatus" class="timeline-audio-status" role="status" aria-live="polite"></span>
+        </div>
+        <div class="timeline-controls">
+          <button id="timelinePlayBtn" type="button" disabled>Play</button>
+          <label class="timeline-check" for="timelineClickToggle"><input id="timelineClickToggle" type="checkbox" disabled> Click on every beat</label>
+          <div class="timeline-zoom">
+            <button id="timelineZoomWhole" type="button" disabled>Whole song</button>
+            <button id="timelineZoomIn" type="button" disabled>Zoom in</button>
+            <button id="timelineZoomOut" type="button" disabled>Zoom out</button>
+          </div>
+        </div>
+        <div id="timelineReadout" class="timeline-readout" role="status" aria-live="polite">Open a game disc (.bin) to edit its chart on the timeline.</div>
+        <div id="timelineScroll" class="timeline-scroll">
+          <div id="timelineSpacer" class="timeline-spacer">
+            <canvas id="timelineCanvas" class="timeline-canvas" tabindex="0" aria-label="Song timeline canvas. Space plays or pauses, Left and Right move by a bar, Alt+Left and Alt+Right move the selected section border, Ctrl+Z undoes."></canvas>
+          </div>
+        </div>
+        <div id="timelineNotice" class="timeline-notice" role="status" aria-live="polite"></div>
+        <div class="timeline-edit-bar">
+          <span id="timelineSelectionInfo" class="timeline-selection-info" aria-live="polite">No section selected.</span>
+          <div class="timeline-edit-actions">
+            <button id="timelineType0" type="button" disabled>0 Nobody</button>
+            <button id="timelineType1" type="button" disabled>1 Player 1</button>
+            <button id="timelineType2" type="button" disabled>2 Player 2</button>
+            <button id="timelineType3" type="button" disabled>3 Both</button>
+            <button id="timelineSplitBtn" type="button" disabled>Split at playhead</button>
+            <button id="timelineEndBtn" type="button" disabled>End chart here</button>
+            <button id="timelineJoinBtn" type="button" disabled>Join with next</button>
+            <button id="timelineAddBtn" type="button" disabled>Add at end</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-stats" aria-label="Chart timing summary">
+        <div><strong>BPM</strong><span id="statBpm">-</span></div>
+        <div><strong>Start time</strong><span id="statStart">-</span></div>
+        <div><strong>End time</strong><span id="statEnd">-</span></div>
+        <div><strong>Stop time</strong><span id="statStop">-</span></div>
+      </div>
+
+      <details id="timingDetails" class="chart-details">
+        <summary>Timing: first beat, length, BPM</summary>
+        <div class="chart-details-body">
+          <div class="chart-fields">
+            <div class="chart-field">
+              <label for="firstBeat">First beat (frame)</label>
+              <input id="firstBeat" type="number" step="1" disabled>
+              <small>Game frame where bar 1 begins (59.82 frames per second).</small>
+            </div>
+            <div class="chart-field">
+              <label for="frames">Length (frames)</label>
+              <input id="frames" type="number" step="1" disabled>
+              <small>Game frames from the first beat to the charted end (59.82 per second).</small>
+            </div>
+            <div class="chart-field">
+              <label for="beats">Beats</label>
+              <input id="beats" type="number" step="1" disabled>
+              <small>Total charted beats (1 to 416); section beats must add up to this.</small>
+            </div>
+            <div class="chart-field">
+              <label for="introBeats">Intro beats</label>
+              <input id="introBeats" type="number" step="1" disabled>
+              <small>Intro beats before the main routine (0 to total beats).</small>
+            </div>
+          </div>
+
+          <div class="bpm-helper">
+            <div>
+              <label for="bpmInput">Set length from BPM</label>
+              <input id="bpmInput" type="number" step="any" placeholder="e.g. 120.4" disabled>
+            </div>
+            <button id="setBpmBtn" type="button" disabled>Set length from BPM</button>
+            <p id="bpmMessage" role="status" aria-live="polite"></p>
+          </div>
+
+          <div id="songLengthHelper" class="song-length-helper">
+            <div>
+              <label for="songLength">Song length (seconds, optional)</label>
+              <input id="songLength" type="number" step="any" min="0" placeholder="Blank = not checked">
+            </div>
+            <label class="file-button" for="songAudioFile">Read it from a Song Audio package<input id="songAudioFile" type="file" accept=".zip"></label>
+            <p id="songLengthMessage" role="status" aria-live="polite"></p>
+          </div>
+          <div id="songLengthStatus" class="import-check" role="status" aria-live="polite"></div>
+        </div>
+      </details>
+
+      <details id="sectionsDetails" class="chart-details">
+        <summary id="sectionsSummary">Section list (0)</summary>
+        <div class="chart-details-body">
+          <div class="section-bar">
+            <button id="addSection" type="button" disabled>Add section</button>
+            <span id="sectionUsage" class="section-sum" aria-live="polite"></span>
+            <span id="sectionSum" class="section-sum" aria-live="polite">Section beats: -</span>
+          </div>
+          <p id="addSectionMessage" class="small solo-note" role="status" aria-live="polite"></p>
+          <p class="small solo-note">Add section (Add at end on the timeline) puts a new section at the end and makes the chart longer. To get more sections inside the song, click a spot on the timeline and use Split at playhead. To shorten the chart at the playhead, use End chart here; it cuts the chart, not the audio.</p>
+          <p class="small solo-note">The song plays these sections from top to bottom. Beats is the length of each section: 4 beats are 1 bar, so 16 is 4 bars. If you make one section longer, make another one shorter, or change Beats under Timing, so that the totals match.</p>
+          <div class="table-wrap">
+            <table class="section-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Beats</th>
+                  <th>Type</th>
+                  <th>Start beat</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="sectionBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details id="solosRestsDetails" class="chart-details">
+        <summary id="solosRestsSummary">Solos and rests (0 solos, 0 rests)</summary>
+        <div class="chart-details-body">
+          <div class="solo-block">
+            <div class="section-bar">
+              <h3 class="solo-heading">Solos (in bars)</h3>
+              <span id="soloCount" class="section-sum" aria-live="polite">Solos: -</span>
+            </div>
+            <p class="small solo-note">Sections where only one player dances. Bar 1 is the first bar of the song, intro included, and a bar is 4 beats (end bars are inclusive). Retail solos last 8, 16, or 20 beats; other lengths show a warning and are not blocked.</p>
+            <div class="table-wrap">
+              <table class="section-table solo-table" aria-label="Solos in bars">
+                <thead>
+                  <tr>
+                    <th>Section #</th>
+                    <th>Player</th>
+                    <th>Beats</th>
+                    <th>Start bar</th>
+                    <th>End bar</th>
+                    <th>Length</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="soloBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="solo-block rest-block">
+            <div class="section-bar">
+              <h3 class="solo-heading">Rests (nobody dances)</h3>
+              <span id="restCount" class="section-sum" aria-live="polite">Rests: -</span>
+            </div>
+            <p class="small solo-note">Sections where nobody dances. Bar 1 is the first bar of the song, intro included, and a bar is 4 beats.</p>
+            <div class="table-wrap">
+              <table class="section-table rest-table" aria-label="Rests">
+                <thead>
+                  <tr>
+                    <th>Section #</th>
+                    <th>Start bar</th>
+                    <th>Beats</th>
+                    <th>Seconds</th>
+                  </tr>
+                </thead>
+                <tbody id="restBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div id="chartStatus" class="import-check" role="status" aria-live="polite"></div>
+
+      <div id="editorBar" class="editor-bar" aria-label="Chart actions">
+        <div class="editor-bar-row">
+          <div class="editor-bar-group">
+            <button id="timelineUndoBtn" type="button" disabled>Undo</button>
+            <button id="undoChart" type="button" disabled>Undo changes to this chart</button>
+          </div>
+          <span id="changedCount" class="editor-bar-count" role="status" aria-live="polite">0 charts changed</span>
+          <div class="editor-bar-group">
+            <button id="applyChart" type="button" class="primary" disabled>Apply to this chart</button>
+            <button id="sendToBuilder" type="button" class="primary" disabled hidden>Send to the ROM Builder</button>
+          </div>
+        </div>
+        <div id="exportStatus" class="import-check editor-bar-status" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div id="exportPanel" class="panel chart-full" hidden>
+      <h2><span>03</span> Changes &amp; export</h2>
+      <ol id="changedList" class="change-list"><li class="none">No charts changed yet.</li></ol>
+
+      <div id="ceExportFields" class="export-fields">
+        <div>
+          <label for="modName">Mod name</label>
+          <input id="modName" type="text" maxlength="120" value="Song chart mod">
+        </div>
+        <div>
+          <label for="modAuthor">Author (optional)</label>
+          <input id="modAuthor" type="text" maxlength="120">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="testSong" type="button" hidden>Test this chart in Character Editor</button>
+        <button id="downloadMod" type="button" class="primary" disabled>Download mod package</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="bottom-grid">
+    <div>
+      <h2 class="section-title">Scope and current limits</h2>
+      <ul class="chart-notes">
+        <li>Original North American game disc (.bin): edits the 12 stage charts and sends changed songs to the ROM Builder. Each chart must fit its original section count and end before the song stop time.</li>
+        <li>Community Edition disc: On a Community Edition disc songs can only be replaced, not added. Edits replace existing charts inside their existing 64-byte slots and export as a .zip mod package.</li>
+        <li>Section types: 0 = Nobody, 1 = Player 1 only, 2 = Player 2 only, 3 = Both players; unknown values (4 to 255) display as Type N and are kept unchanged when written.</li>
+        <li>Song audio: song audio and song length are not changed here; use the Song Audio page to change music or stop time, or enter a song length in seconds on a Community Edition disc to check chart end time.</li>
+      </ul>
+    </div>
+    <aside class="scope">
+      <h2>Local only</h2>
+      <p>Your game disc (.bin) stays in this browser tab and is shared locally with the other tool pages.</p>
+    </aside>
+  </section>
+</main>
+<footer>BAG2 CE DEVELOPMENT TOOLS <span>Native assets · explicit provenance · browser-local files</span><span>Author: ZippyVirus</span></footer>
+<script src="assets/disc-image.js"></script>
+<script src="assets/bag2-archive-edit.js"></script>
+<script src="assets/local-bust2.js"></script>
+<script src="assets/song-chart.js"></script>
+<script src="assets/song-audio-tool.js"></script><script src="assets/song-disc.js"></script><script src="assets/xa-room.js"></script>
+<script src="assets/mod-package.js"></script>
+<script src="assets/song-chart-tool.js"></script>
+<script src="assets/game-file.js"></script>
+<script src="assets/game-version.js"></script><script src="assets/disc-access.js"></script>
+<script src="assets/remembered-files.js"></script>
+<script src="assets/game-files-bar.js"></script>
+<script src="assets/build-queue.js"></script>
+<script src="assets/saved-work.js"></script>
+<script src="assets/saved-work-bar.js"></script>
+<script src="assets/song-timeline-model.js"></script>
+<script src="assets/song-timeline.js"></script>
+<script src="assets/song-practice-load.js"></script>
+<script src="assets/song-practice-source.js"></script>
+<script src="assets/song-chart-page.js"></script>
+<script src="assets/site-stats.js"></script><script src="assets/page-tabs.js"></script></body>
+</html>

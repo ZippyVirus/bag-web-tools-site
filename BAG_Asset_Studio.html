@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48"><link rel="icon" href="icon-192.png?v=3" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asset Exporter for Bust a Groove 2 · BAG Web Tools</title>
+<meta name="description" content="Save models, animations, stages, textures, moves and songs from your own Bust a Groove 2 disc in one .zip, or take single files out of its archives for your mod."><meta name="author" content="ZippyVirus"><link rel="canonical" href="https://bagwebtools.databebops.com/BAG_Asset_Studio.html"><meta name="theme-color" content="#bf2325"><meta property="og:type" content="website"><meta property="og:site_name" content="BAG Web Tools"><meta property="og:title" content="Asset Exporter"><meta property="og:description" content="Save models, animations, stages, textures, moves and songs from your own Bust a Groove 2 disc in one .zip, or take single files out of its archives for your mod."><meta property="og:url" content="https://bagwebtools.databebops.com/BAG_Asset_Studio.html"><meta property="og:image" content="https://bagwebtools.databebops.com/assets/link-preview.png"><meta property="og:image:alt" content="Bust a Groove 2 logo"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/studio.css">
+<link rel="stylesheet" href="assets/logo-theme.css">
+<link rel="stylesheet" href="assets/move-viewer.css">
+<link rel="stylesheet" href="assets/mod-builder.css">
+<link rel="stylesheet" href="assets/song-audio.css">
+<style>
+.game-files{margin:10px 0 6px;padding:10px 12px;border:1px solid rgba(128,128,128,.35);border-radius:8px;background:rgba(128,128,128,.08)}.game-files-heading{margin:0 0 8px;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}.game-files-list{display:flex;flex-direction:column;gap:6px}.game-files-item{display:flex;gap:8px;align-items:stretch}.game-files-open{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px}.game-files-name{font-size:.78em;font-weight:400;opacity:.8;word-break:break-all}.game-files-forget{flex:0 0 auto}
+.open-games-list { list-style: none; margin: 0.75rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+.open-game-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.45rem 0.65rem; border: 1px solid rgba(128,128,128,0.28); border-radius: 4px; }
+.open-game-meta { display: flex; flex-direction: column; gap: 0.1rem; }
+.open-game-meta small { opacity: 0.8; }
+.downloads-table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+.downloads-table { width: 100%; border-collapse: collapse; }
+.downloads-table th, .downloads-table td { padding: 0.55rem 0.65rem; border-bottom: 1px solid rgba(128,128,128,0.25); text-align: left; vertical-align: middle; }
+.downloads-table th[scope="row"] { min-width: 12rem; }
+.downloads-table th[scope="row"] strong { display: block; }
+.downloads-table th[scope="row"] small { display: block; font-weight: 400; opacity: 0.8; }
+.downloads-table td { text-align: center; }
+.downloads-table thead th:not(:first-child) { text-align: center; }
+.downloads-table .dash { opacity: 0.6; }
+.downloads-table tr.everything-row th, .downloads-table tr.everything-row td { border-top: 2px solid rgba(128,128,128,0.4); font-weight: 600; }
+#progressPanel[hidden] { display: none; }
+.progress-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.5rem; }
+.progress-row progress { flex: 1 1 14rem; }
+.summary-list { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+</style>
+<link rel="stylesheet" href="assets/dark/BAG_Asset_Studio.css">
+<script src="assets/i18n.js"></script><script src="assets/theme.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <a href="index.html" class="brand"><img src="assets/bag2-logo.webp" alt="Bust a Groove 2"> <span>BAG WEB TOOLS</span></a>
+  <nav aria-label="Development tools"><a href="BAG2_Mod_Builder.html">ROM Builder</a><button type="button" class="nav-category" aria-expanded="false" aria-controls="navLevel">Level Editing</button><div id="navLevel" class="nav-editors" role="group" aria-label="Level Editing" hidden><a href="BAG2_Song_Audio.html">Song audio</a><a href="BAG2_Song_Charts.html">Song charts</a><a href="BAG2_Stage_Editor.html">Stage Editor</a></div><button type="button" class="nav-category" aria-expanded="false" aria-controls="navCharacter">Character Editing</button><div id="navCharacter" class="nav-editors" role="group" aria-label="Character Editing" hidden><a href="BAG2_Move_Viewer.html">Character Editor</a><a href="BAG2_Names_Pictures.html">Names &amp; Portraits</a><a href="BAG2_Lettering_Studio.html">Lettering</a></div><a href="BAG_Asset_Studio.html" aria-current="page">Asset Exporter</a><a href="BAG2_Documentation.html">Documentation</a><a href="BAG2_Play_CE.html">Play CE</a><a href="https://discord.gg/y6uJvCR98P" target="_blank" rel="noopener">Get Help</a></nav>
+</header>
+<main>
+  <div class="issue-line"><span>DEVELOPMENT FIELD GUIDE</span><span>ASSET EXPORTER / VOL. 01</span></div>
+  <section class="intro">
+    <div>
+      <p class="kicker">EVERYTHING IN ONE .ZIP, OR ONE FILE</p>
+      <h1>Asset <em>exporter</em></h1>
+      <p class="lede">Save the models, animations, stages, textures, moves, songs and original files of your games. From the first Bust a Groove and from Dance Summit 2001 (Japan): the dancer models and stages. Or look inside the archives and take out a single file.</p>
+    </div>
+    <div class="format-strip">
+      <div><strong>PER CATEGORY OR ALL</strong><span>Download one category, one game, or everything in a single .zip</span></div>
+      <div><strong>MULTIPLE EDITIONS</strong><span>Open US and Community Edition discs side by side</span></div>
+      <div><strong>READ ONLY</strong><span>Never changes or edits your game files</span></div>
+      <small>Runs entirely in your browser; your game files never leave this tab.</small>
+    </div>
+  </section>
+
+  <section class="audio-grid" aria-label="Bulk downloads">
+    <div class="panel audio-full">
+      <h2><span>01</span> Open your games</h2>
+      <div class="actions">
+        <label class="file-button" for="gameFile">Choose game disc (.bin)<input id="gameFile" type="file" accept=".bin,.cue,.iso,.img" multiple></label>
+      </div>
+      <div id="gameFilesBar" class="game-files" hidden></div>
+      <div id="openStatus" class="import-check" role="status" aria-live="polite"><p>Open one or more Bust a Groove, Bust a Groove 2 or Dance Summit 2001 game discs (.bin) to begin. A disc opened on another tool page loads here automatically.</p></div>
+      <ul id="openGames" class="open-games-list" aria-label="Open games"></ul>
+    </div>
+
+    <div class="panel audio-full">
+      <h2><span>02</span> Choose what to download</h2>
+      <div id="tableNote" class="import-check" role="status" aria-live="polite"><p>Open a game disc above to see available downloads.</p></div>
+      <div id="downloadTableWrap" class="downloads-table-wrap"></div>
+      <p class="small">Stages stand still, as they are during a dance: movement, skies, visitors that only pass by, and lights and effects the game draws by itself are left out.</p>
+    </div>
+
+    <div class="panel audio-full" id="progressPanel" hidden>
+      <h2><span>03</span> Progress</h2>
+      <div class="progress-row">
+        <progress id="downloadProgress" value="0" max="1"></progress>
+        <button id="cancelDownloadBtn" type="button" disabled>Cancel</button>
+      </div>
+      <p id="progressText" class="small" role="status" aria-live="polite"></p>
+      <div id="downloadSummary" class="import-check" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+<h2 class="section-title" id="single-files">Single files <small>for advanced users</small></h2>
+<section class="workspace" aria-label="Asset packager"><div class="panel source-panel"><h2><span>A</span> Look inside an archive</h2><p class="small">The Bust a Groove 2 disc you open above is listed here too. To look inside another file, choose it here.</p><label class="drop" for="sourceFile"><strong>CHOOSE ANOTHER FILE</strong><span>DFS, a native asset, a BUST package, or a game disc (.bin)</span><input id="sourceFile" type="file" accept=".bin,.iso,.img,.dfs,.bpe,.bust,.bust2,.bust3,.tim,.mdl,.anm,.cmsp,.dat,.json,.glb"></label><p id="readOnlyNote" class="build-banner" role="status" hidden></p><p class="small">Files stay in your browser. Maximum size for non-disc files: 256 MiB.</p><div id="sourceSummary" class="source-summary">No file selected.</div><div class="actions"><button id="back" disabled>← Parent</button><button id="decode" disabled>Inspect decompressed data</button><button id="forgetFile" hidden>Forget this file</button></div><div id="archive" class="archive"></div></div>
+<div class="panel"><h2><span>B</span> Set type / save file</h2><label for="game">Target game</label><select id="game"><option value="bag2">BAG2 · .bust2</option><option value="bag1">BAG1 · .bust</option><option value="ds2001">Dance Summit 2001 · .bust3</option></select><label for="kind">Asset type</label><select id="kind"></select><label for="name">Asset name</label><input id="name" value="Untitled" maxlength="200"><label for="dependencies">Dependency references <span class="optional">optional, one per line</span></label><textarea id="dependencies" rows="3" placeholder="Strike.textures.bust2&#10;Strike.skeleton.bust2"></textarea><p class="small">References are labels. To include textures, clips, and other dependencies together, package their complete native archive.</p><div class="actions"><button class="primary" id="package" disabled>Download .bust2 package</button><button id="extract" disabled>Extract native bytes</button></div><p id="status" role="status" aria-live="polite">Choose a file to begin.</p><div id="savedWorkBar" class="import-check" role="status" aria-live="polite" hidden></div></div></section>
+<section class="bottom-grid"><div><h2 class="section-title">Package contents</h2><div class="features"><div><b>TYPE</b><span>Model, animation, camera, commands, stage, or another native block.</span></div><div><b>ORIGIN</b><span>Original filename, archive path, and source checksum.</span></div><div><b>INTEGRITY</b><span>Native payload bytes and a SHA-256 checksum, verified when opened.</span></div></div></div><aside class="scope"><h2>Import notes</h2><p>These extensions identify our tool packages. They do not change the game’s original formats or make assets compatible across games.</p><p>GLB conversion and animation retargeting still use the project’s dedicated import workflow.</p><a href="BUST_FORMAT_SPEC.md">Read the v1 format specification ↗</a></aside></section>
+<details><summary>Supported archive inspection</summary><p>PS1 DF2_ / DFS_ directories and BPE decompression; DS2001 DFS directories and LZSS decompression. Native blocks can always be packaged and recovered without interpretation. Model signatures are hints, not full model validation. No disc rewriting occurs here.</p></details>
+</main>
+<footer>BAG2 CE DEVELOPMENT TOOLS <span>Native assets · explicit provenance · browser-local files</span><span>Author: ZippyVirus</span></footer>
+<script src="xa-adpcm.js"></script>
+<script src="assets/disc-image.js"></script>
+<script src="assets/ce-versions.js"></script>
+<script src="assets/game-version.js"></script>
+<script src="assets/disc-access.js"></script>
+<script src="assets/bust-package.js"></script>
+<script src="assets/build-queue.js"></script>
+<script src="assets/local-bust2.js"></script>
+<script src="assets/local-catalog.js"></script>
+<script src="assets/local-source.js"></script>
+<script src="assets/game-file.js"></script>
+<script src="assets/bag2-model.js"></script>
+<script src="assets/bag2-motion.js"></script>
+<script src="assets/bag2-pose.js"></script>
+<script src="assets/glb-reader.js"></script>
+<script src="assets/model-encode.js"></script>
+<script src="assets/texture-page-pack.js"></script>
+<script src="assets/costume-tables.js"></script>
+<script src="assets/costume-textures.js"></script>
+<script src="assets/mesh-simplify.js"></script>
+<script src="assets/texture-fit.js"></script>
+<script src="assets/bone-roles.js"></script>
+<script src="assets/model-source.js"></script>
+<script src="assets/costume-autofit.js"></script>
+<script src="assets/face-copies.js"></script>
+<script src="assets/costume-geometry.js"></script>
+<script src="assets/costume-clips.js"></script>
+<script src="assets/costume-export.js"></script>
+<script src="assets/stage-events.js"></script>
+<script src="assets/stage-floor.js"></script>
+<script src="assets/stage-mesh.js"></script>
+<script src="assets/stage-export.js"></script>
+<script src="assets/bag1-tables.js"></script>
+<script src="assets/bag1-model.js"></script>
+<script src="assets/bag1-stage.js"></script>
+<script src="assets/ds2001-model.js"></script>
+<script src="assets/bag2-archive-edit.js"></script>
+<script src="assets/song-chart.js"></script>
+<script src="assets/song-audio-tool.js"></script><script src="assets/song-disc.js"></script><script src="assets/xa-room.js"></script>
+<script src="assets/zip-writer.js"></script>
+<script src="assets/bulk-assets.js"></script>
+<script src="assets/remembered-files.js"></script>
+<script src="assets/game-files-bar.js"></script>
+<script src="assets/original-content.js"></script><script src="assets/export-guard.js"></script>
+<script src="assets/saved-work.js"></script><script src="assets/saved-work-bar.js"></script>
+<script src="assets/asset-studio.js"></script>
+<script src="assets/downloads-page.js"></script>
+<script src="assets/profile-headings.js"></script>
+<script src="assets/site-stats.js"></script><script src="assets/page-tabs.js"></script></body>
+</html>

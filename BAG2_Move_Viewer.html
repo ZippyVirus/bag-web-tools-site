@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Character Editor for Bust a Groove · BAG Web Tools</title>
+<meta name="description" content="Watch every Bust a Groove dancer and move in 3D, swap dance moves and edit the button commands."><meta name="author" content="ZippyVirus"><link rel="canonical" href="https://bagwebtools.databebops.com/BAG2_Move_Viewer.html"><meta name="theme-color" content="#bf2325"><meta property="og:type" content="website"><meta property="og:site_name" content="BAG Web Tools"><meta property="og:title" content="Character Editor"><meta property="og:description" content="Watch every Bust a Groove dancer and move in 3D, swap dance moves and edit the button commands."><meta property="og:url" content="https://bagwebtools.databebops.com/BAG2_Move_Viewer.html"><meta property="og:image" content="https://bagwebtools.databebops.com/assets/link-preview.png"><meta property="og:image:alt" content="Bust a Groove 2 logo"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48"><link rel="icon" href="icon-192.png?v=3" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3"><link rel="stylesheet" href="assets/studio.css"><link rel="stylesheet" href="assets/logo-theme.css"><link rel="stylesheet" href="assets/move-viewer.css"><link rel="stylesheet" href="assets/move-viewer-combos.css"><link rel="stylesheet" href="assets/move-studio.css"><link rel="stylesheet" href="assets/move-viewer-engine.css"><link rel="stylesheet" href="assets/move-viewer-extras.css"><style>.game-files{margin:10px 0 6px;padding:10px 12px;border:1px solid rgba(128,128,128,.35);border-radius:8px;background:rgba(128,128,128,.08)}.game-files-heading{margin:0 0 8px;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}.game-files-list{display:flex;flex-direction:column;gap:6px}.game-files-item{display:flex;gap:8px;align-items:stretch}.game-files-open{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px}.game-files-name{font-size:.78em;font-weight:400;opacity:.8;word-break:break-all}.game-files-forget{flex:0 0 auto}</style>
+<link rel="stylesheet" href="assets/dark/BAG2_Move_Viewer.css">
+<script src="assets/i18n.js"></script><script src="assets/theme.js"></script>
+</head>
+<body><header class="masthead"><a href="index.html" class="brand"><img src="assets/bag2-logo.webp" alt="Bust a Groove 2"> <span>BAG WEB TOOLS</span></a><nav aria-label="Development tools"><a href="BAG2_Mod_Builder.html">ROM Builder</a><button type="button" class="nav-category" aria-expanded="false" aria-controls="navLevel">Level Editing</button><div id="navLevel" class="nav-editors" role="group" aria-label="Level Editing" hidden><a href="BAG2_Song_Audio.html">Song audio</a><a href="BAG2_Song_Charts.html">Song charts</a><a href="BAG2_Stage_Editor.html">Stage Editor</a></div><button type="button" class="nav-category current" aria-expanded="true" aria-controls="navCharacter">Character Editing</button><div id="navCharacter" class="nav-editors" role="group" aria-label="Character Editing"><a href="BAG2_Move_Viewer.html" aria-current="page">Character Editor</a><a href="BAG2_Names_Pictures.html">Names &amp; Portraits</a><a href="BAG2_Lettering_Studio.html">Lettering</a></div><a href="BAG_Asset_Studio.html">Asset Exporter</a><a href="BAG2_Documentation.html">Documentation</a><a href="BAG2_Play_CE.html">Play CE</a><a href="https://discord.gg/y6uJvCR98P" target="_blank" rel="noopener">Get Help</a></nav></header>
+<main><div class="issue-line"><span>DEVELOPMENT FIELD GUIDE</span><span>CHARACTER EDITOR / VOL. 02</span></div>
+<section class="intro"><div><p class="kicker">BUST A MOVE / DANCER PLAYBACK</p><h1>Character <em>editor</em></h1><p class="lede">PICK A DANCER → WATCH OR CHANGE ITS MOVES, EDIT THE BUTTON COMMANDS → BUILD BUST2.BIN</p></div><div class="format-strip"><div><strong>BAG1</strong><span>Bust a Groove, 14 dancers, USA and Japan</span></div><div><strong>BAG2</strong><span>The CE game archive, editable</span></div><div><strong>DS2001</strong><span>Dance Summit 2001, 32 dancers</span></div><small>Ported from israelocker's BAG2JP Move Viewer, including his BAG1 and Dance Summit conversions. Rendering runs in your browser with WebGL.</small></div></section>
+
+<section class="viewer-grid move-viewer-grid" aria-label="Move viewer">
+<div class="panel data-panel"><h2><span>01</span> Game data</h2>
+<div id="dataSummary" class="source-summary">Loading the hosted CE game data…</div>
+<progress id="dataProgress" hidden></progress>
+<div class="actions"><button id="loadHosted" type="button">Reload hosted data</button><label class="file-button">Open your game disc (.bin)<input id="ownFile" type="file" accept=".bin,.cue,.iso,.img" multiple></label></div>
+<div id="gameFilesBar" class="game-files" hidden></div>
+<p id="readOnlyNote" class="build-banner" role="status" hidden></p>
+<p id="status" role="status" aria-live="polite">Starting…</p></div>
+
+<div class="panel dancer-panel"><h2><span>02</span> Dancer</h2>
+<div class="game-tabs" role="tablist" aria-label="Game"><button type="button" role="tab" data-game="bag1" aria-selected="false">Bust a Groove</button><button type="button" role="tab" data-game="bag2" aria-selected="true">Bust a Groove 2</button><button type="button" role="tab" data-game="ds2001" aria-selected="false">Dance Summit 2001</button></div>
+<p id="gameNote" class="small game-note"></p>
+<label for="search">Find a dancer</label><input id="search" type="search" placeholder="Search dancers…">
+<select id="characterSelect" class="mobile-select" aria-label="Dancer"></select>
+<div id="characters" class="pick-list" aria-label="Dancers"></div>
+<div class="two"><div id="costumeWrap"><label for="costume" id="costumeLabel">Costume</label><select id="costume"></select></div><div id="sideWrap"><label for="side">Player copy</label><select id="side"><option value="0">Player 1</option><option value="1">Player 2</option></select></div></div>
+<div id="dancerDetails" class="details"></div>
+<div class="actions"><button id="exportModel" type="button">Save dancer (.bust2)</button></div></div>
+
+<div class="panel stage-panel"><h2><span>03</span> 3D preview</h2>
+<div class="view-wrap"><canvas id="view" aria-label="3D preview of the selected dancer and move"></canvas>
+<p id="mapNotice" class="map-notice" hidden>This dancer's bone map comes from Community Edition code that the viewer cannot replay yet, so it shows the rest pose.</p></div>
+<script defer src="assets/bag2-effects.js"></script>
+<p class="clip-title"><strong id="clipTitle">No clip selected</strong> <span id="clipMeta"></span> <span id="clipEffect" hidden></span></p>
+<div class="transport"><button id="play" type="button" class="primary" disabled>Play</button><input id="frame" type="range" min="0" max="0" value="0" step="1" aria-label="Frame" disabled><span id="frameReadout" class="readout">No clip selected</span></div>
+<div class="transport-options">
+<label title="Tempo of the dance. Each clip is stretched to its bars at this tempo, as the game does with a song's beat.">BPM <input id="bpm" type="number" min="40" max="240" step="any" value="113" style="width:5em"></label>
+<label class="check" title="Play dances in time with the Options theme. Turn the music on in Options to use it."><input id="themeSync" type="checkbox" checked> In time with the Options theme</label>
+<label class="check"><input id="loop" type="checkbox" checked> Loop</label>
+<label class="check" title="Perspective 3D camera. Untick for the flat (orthographic) view of the original desktop viewer."><input id="perspective" type="checkbox" checked> 3D perspective</label>
+<label class="check" title="Show the ground the dancer stands on."><input id="showFloor" type="checkbox" checked> Floor</label>
+<label class="check" title="Off: the pose changes 30 times per second. On: 60 times per second, with in-between poses blended. The clip takes the same time either way."><input id="fps60" type="checkbox"> 60 fps (off = 30 fps)</label>
+</div>
+<div class="actions camera"><button id="viewFront" type="button">Front</button><button id="viewBack" type="button">Back</button><button id="viewLeft" type="button">Left</button><button id="viewRight" type="button">Right</button><button id="resetCamera" type="button">Reset view</button><button id="copyLink" type="button">Copy link</button><span id="cameraReadout" class="readout"></span></div>
+<div id="extrasControls" class="extras-controls"></div>
+<div class="sliders"><label>Turn <input id="yawSlider" type="range" min="0" max="359" step="1" value="180"></label><label>Tilt <input id="pitchSlider" type="range" min="-75" max="75" step="1" value="0"></label><label>Zoom <input id="zoomSlider" type="range" min="0.35" max="3.5" step="0.05" value="1"></label></div>
+<details class="view-help"><summary>Mouse, touch and keys</summary><p class="small">Mouse: left drag moves the dancer, right drag (or Shift + drag) turns and tilts, wheel zooms, double-click resets. Touch: one finger turns, two fingers pinch and move. Keys: Space plays or pauses, comma and period step one frame.</p></details></div>
+
+<div class="panel moves-panel"><h2><span>04</span> Moves</h2>
+<div class="panel-tabs" role="tablist" aria-label="Moves views"><button type="button" role="tab" data-tab="tabMoves" aria-selected="true">Moves</button><button type="button" role="tab" data-tab="tabCommands" aria-selected="false">Commands</button><button type="button" role="tab" data-tab="tabSim" aria-selected="false">Simulator</button><button type="button" role="tab" data-tab="tabVoices" aria-selected="false">Voices</button></div>
+<div id="tabVoices" class="tab-pane" role="tabpanel" hidden><p id="voiceNote" class="small" role="status">Open your game disc (.bin) to hear and replace the voices.</p>
+<div id="voiceBody" hidden><label for="voiceCostume">Change the voices of</label><select id="voiceCostume"></select>
+<div id="voiceList" class="voice-list" aria-label="Voices"></div>
+<div class="actions"><button id="voiceApply" type="button" class="primary" disabled>Send to the ROM Builder</button></div>
+<div id="voiceReport" class="voice-report" role="status" aria-live="polite"></div>
+<p class="small">Silence at both ends is cut and the loudness follows the original voice. The new recordings share the space of the old ones, so short recordings sound best. Your recordings stay on this page until you send them. A costume you add as a new one in the ROM Builder uses the voices of its dancer.</p></div></div>
+<div id="tabCommands" class="tab-pane" role="tabpanel" hidden><p class="small">Loading the commands…</p></div>
+<div id="tabSim" class="tab-pane" role="tabpanel" hidden><p class="small">Loading the simulator…</p></div>
+<div id="tabMoves" class="tab-pane" role="tabpanel">
+<div class="two"><div><label for="role">Show</label><select id="role"><option value="">All clips</option></select></div><div><label for="moveSearch">Find</label><input id="moveSearch" type="search" placeholder="WAIT, FEVER, 42…"></div></div>
+<div class="view-toggle" role="radiogroup" aria-label="List order"><label class="check"><input type="radio" name="moveView" value="role" checked> By role</label><label class="check"><input type="radio" name="moveView" value="slot"> By slot</label><span class="readout cols">Request · Slot · Frames</span></div>
+<div id="moves" class="move-list" aria-label="Clips"></div>
+<div class="actions"><button id="exportClip" type="button" disabled>Save this clip (.bust2)</button></div>
+<p class="small">Clip names come from the game's own motion tables, kept only where the clip's length matches this archive.</p>
+</div></div>
+
+<div class="panel edit-box change-panel" id="editBox">
+<div class="edit-cols">
+<div class="edit-col">
+<h3>Change this slot</h3>
+<p id="editTarget" class="edit-target">Pick a clip in the Moves list to choose the slot.</p>
+<label for="sourceBank">Take a clip from</label><select id="sourceBank"></select>
+<label for="sourceClip">Clip</label><select id="sourceClip"></select>
+<div class="actions"><button id="previewSource" type="button">Preview it here</button><button id="assignCopy" type="button" class="primary">Put it in this slot</button><button id="assignSwap" type="button" title="Trade places with the selected clip of this dancer">Swap the two</button></div>
+<p id="editCheck" class="edit-check" role="status" aria-live="polite"></p>
+</div>
+<div class="edit-col">
+<h3>Changes for this costume</h3>
+<ol id="editList" class="edit-list"></ol>
+<p id="editMargin" class="small"></p>
+<div class="actions"><button id="undoEdit" type="button">Undo last</button><button id="clearEdits" type="button">Clear this costume</button></div>
+<p class="small">Banks keep their exact size, so a clip only fits where the bank has room. Copies from another dancer need the same skeleton and bone map; hits, sounds and root movement come with the clip and are unverified in game.</p>
+</div>
+</div>
+<div id="trimSlot"></div>
+</div>
+
+<div class="panel save-panel"><h2><span>05</span> Save and share</h2>
+<p id="editSummary" class="small">No move changes yet.</p>
+<div class="save-fields"><div><label for="modName">Mod name</label><input id="modName" type="text" maxlength="60" placeholder="Move changes"></div><div><label for="modAuthor">Author (optional)</label><input id="modAuthor" type="text"></div></div>
+<div class="actions"><button id="download" class="primary" type="button" disabled>Download BUST2.BIN</button><button id="downloadMod" class="primary" type="button" disabled>Download mod package</button></div>
+<div class="actions"><button id="saveEdits" type="button" disabled>Save changes (.json)</button><label class="file-button">Load changes<input id="loadEdits" type="file" accept=".json,application/json"></label></div>
+<p class="small">Move changes are saved in this browser and the ROM Builder picks them up automatically. They replace the dances of the costume you changed, or on an original North American disc the ROM Builder can give them to an added costume instead. The download here is only a quick BUST2.BIN with your move changes, and nothing you open is uploaded.</p></div>
+</section>
+
+<section class="bottom-grid"><div><h2 class="section-title">What this shows</h2><div class="features"><div><b>MODEL</b><span>The dancer's native model, textures and colours, decoded from BUST2.BIN without conversion.</span></div><div><b>MOTION</b><span>The clip's compressed rotation and root tracks, applied through the bone map the character's own code sets up.</span></div><div><b>LIMITS</b><span>Lighting is an approximation tuned against gameplay footage. Hand and prop swaps, clip blending and the stage are not shown yet.</span></div></div></div><aside class="scope"><h2>Credits and notes</h2><p>The model, motion and pose decoders and the renderer are a web port of israelocker's BAG2JP Move Viewer, checked against its Python output on the CE archive.</p><p>The hosted data is the current CE candidate build. Saved .bust2 files open in the Asset Exporter.</p><a href="BUST_FORMAT_SPEC.md">Read the .bust2 format specification ↗</a></aside></section>
+</main><footer>BAG2 CE DEVELOPMENT TOOLS <span>Native assets · explicit provenance · browser-local files</span><span>Author: ZippyVirus</span></footer>
+<script src="assets/bust-package.js"></script><script src="assets/local-bust2.js"></script><script src="assets/local-catalog.js"></script><script src="assets/local-source.js"></script><script src="assets/build-queue.js"></script><script src="assets/disc-image.js"></script><script src="assets/ce-versions.js"></script><script src="assets/game-version.js"></script><script src="assets/disc-access.js"></script><script src="assets/game-file.js"></script><script src="assets/remembered-files.js"></script><script src="assets/game-files-bar.js"></script><script src="assets/bag2-model.js"></script><script src="assets/bag2-motion.js"></script><script src="assets/bag2-pose.js"></script><script src="assets/bag2-viewport.js"></script><script src="assets/bag2-motion-edit.js"></script><script src="assets/mod-package.js"></script><script src="assets/move-engine-data.js"></script><script src="assets/original-content.js"></script><script src="assets/export-guard.js"></script><script src="assets/theme-sync.js"></script><script src="assets/move-viewer.js"></script><script src="assets/move-viewer-extras.js"></script><script src="assets/move-viewer-combos.js"></script><script src="assets/move-catalog.js"></script><script src="assets/move-studio-core.js"></script><script src="assets/move-studio.js"></script><script src="assets/profile-headings.js"></script><script src="xa-adpcm.js"></script><script src="assets/bag2-archive-edit.js"></script><script src="assets/ce-archive-save.js"></script><script src="assets/song-chart.js"></script><script src="assets/song-check.js"></script><script src="assets/song-export.js"></script><script src="assets/song-audio-tool.js"></script><script src="assets/song-disc.js"></script><script src="assets/xa-room.js"></script><script src="assets/song-practice.js"></script><script src="assets/song-practice-load.js"></script><script src="assets/song-practice-source.js"></script><script src="assets/song-practice-player.js"></script><script src="assets/song-practice-picker.js"></script><script type="module" src="assets/move-viewer-engine.js"></script><script src="assets/model-encode.js"></script><script src="assets/voice-bank.js"></script><script src="assets/voice-page.js"></script><script src="assets/site-stats.js"></script><script src="assets/page-tabs.js"></script></body></html>
